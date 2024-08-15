@@ -66,3 +66,7 @@ struct Dog{
 ## 優先級隊列(Priority Queue)
 ## 字符串(String)
 ## 排序(Sorting)
+
+# Reference
+- [演算法與資料結構](https://alrightchiu.github.io/SecondRound/mu-lu-yan-suan-fa-yu-zi-liao-jie-gou.html)
+- 大話資料結構
