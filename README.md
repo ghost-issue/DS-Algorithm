@@ -1,0 +1,67 @@
+# 資料結構與算法 筆記 
+## 從數學(Math)到計算機科學(CS)，都離不開抽象(Abstract)。
+## 簡介
+資料類型(**ADT**, Abstract Data Type)是構成資料結構(**Data structure**)的Interface
+
+- 存在著**最小不可分割的抽象類型**，像是int, float, char(這就像是化學中的原子)
+- 由上述**抽象原子類型組成各種資料結構**，像是array(int), array(float), string(char), linked list...等(這就像是化學中的原子構成的元素)
+- 再把它經過更高的抽象成所謂的**物件(object)**，像是dog1的物件
+```c
+//example dog1
+struct Dog{
+    name(char*):"John Wick'dog"
+    age(int):4
+    size(char*):"small"
+}
+```
+再從**物件概念結合了method(function)和物件間的傳遞**，就形成了物件導向(Object Orient)的概念。
+
+**資料結構**分成兩種方面：
+1. **邏輯結構**(**problem space**, ex:bussiness(業務需求)) 
+    - set
+    - linear
+    - tree
+    - graph
+    - table
+2. **物理結構**(**solution space**, ex:computer(電腦資料儲存方式))
+    - array(連續的記憶體區塊)
+    - Linked list(鏈結資料結構)
+
+## 算法(Algorithm)
+### 什麼是算法？
+**找到問題的規律,提取出通用性方法，讓它可以被機械式執行, 這個通用性方法就稱為算法。**
+**大多時候程式工程師，不是在寫算法，而是在寫業務邏輯程式。**
+### 算法的特性
+- **輸入(input)**:0~無窮輸入
+- **輸出(output)**:1~無窮輸出(0個輸出是要解決什麼問題)
+- **有窮性(finiteness)**:任何算法都應該在有限的步驟下結束
+- **確定性**:分解的小步驟都可以確定其正確，即相同輸入不會有分歧的輸出(f:a -> b)
+- **可行性**:可以把問題分解成電腦支持的基本操作
+### 算法的要求(Low -> High)
+- **正確性(correctness)**:輸出還應該能夠始終輸出符合問題的輸出
+- **可讀性(readable)**:程式簡潔易讀
+- **健壯性(robustness)**:在極端的輸入情況下，異常處理能力。
+- **高效率(performance)**:滿足時間效率和空間儲存
+### 算法分析方法
+- **Big-O**:最壞情況
+- **Big-theta**:平均情況
+- **Big-Omega**:最佳情況
+### 漸近線分析的重點*
+- **省略了係數**，因為太依賴系統
+- **省略了低階變數**，因為輸入規模很大可以可以忽略它
+## 序列(List)
+### 分類
+- Dynamic arrays 
+- Signly Linked list
+- Doubly Linked list
+- Circularly Linked list
+### ADT
+
+## 堆疊(Stack) and 隊列(Queue)
+## 樹(Tree)
+## 圖(Graph)
+## 搜尋(Searching)
+## 表(Table)
+## 優先級隊列(Priority Queue)
+## 字符串(String)
+## 排序(Sorting)
