@@ -46,7 +46,7 @@ class DoubleCircular {
         cout << "\n";
     };
 
-    void Push_front(int x) {
+    void PushFront(int x) {
         ListNode *node = new ListNode(x);
 
         node->next = head->next;
@@ -55,7 +55,7 @@ class DoubleCircular {
         node->next->prev = node;
     };
 
-    void Push_back(int x) {
+    void PushBack(int x) {
         ListNode *node = new ListNode(x);
 
         node->next = head;
@@ -64,7 +64,7 @@ class DoubleCircular {
         head->prev = node;
     };
 
-    int Pop_front() {
+    int PopFront() {
         ListNode *node = head->next;
         int value = -1;
 
@@ -79,7 +79,7 @@ class DoubleCircular {
         return value;
     };
 
-    int Pop_back() {
+    int PopBack() {
         ListNode *node = head->prev;
         int value = -1;
 
@@ -132,7 +132,7 @@ class DoubleCircular {
 
     void Append(DoubleCircular *l2) {
         while (!l2->isEmpty()) {
-            this->Push_back(l2->Pop_front());
+            this->PushBack(l2->PopFront());
         }
     };
     
@@ -143,40 +143,40 @@ int main(void) {
     DoubleCircular list1; // 建立LinkedList的object
     list.PrintList();     // 目前list是空的
     list.Delete(4);       // list是空的, 沒有4
-    list.Push_back(5);    // list: 5
-    list.Push_back(3);    // list: 5 3
-    list.Push_front(9);   // list: 9 5 3
+    list.PushBack(5);    // list: 5
+    list.PushBack(3);    // list: 5 3
+    list.PushFront(9);   // list: 9 5 3
     list.PrintList();     // 印出:  9 5 3
-    list.Push_back(4);    // list: 9 5 3 4
+    list.PushBack(4);    // list: 9 5 3 4
     list.Delete(9);       // list: 5 3 4
     list.PrintList();     // 印出:  5 3 4
-    list.Push_front(8);   // list: 8 5 3 4
+    list.PushFront(8);   // list: 8 5 3 4
     list.PrintList();     // 印出:  8 5 3 4
     list.PrintRevList();  // list: 4 3 5 8
     list.PrintList();     // 印出:  4 3 5 8
     list.Clear();         // 清空list
     list.PrintList();     // 印出: List is empty.
-    list.Push_back(5);    // list: 5
-    list.Push_back(3);    // list: 5 3
-    list.Push_back(5);    // list: 5 3 5
+    list.PushBack(5);    // list: 5
+    list.PushBack(3);    // list: 5 3
+    list.PushBack(5);    // list: 5 3 5
     list.Delete(3);       // list: 3 5
     list.PrintList();     // 印出: 5 5
-    list.Pop_front();     // list: 5
-    list.Pop_front();     // list:
-    list.Push_front(8);   // list: 8
-    list.Pop_back();      // list:
-    list.Push_back(3);    // list: 3
-    list.Push_front(9);   // list: 9 3
+    list.PopFront();     // list: 5
+    list.PopFront();     // list:
+    list.PushFront(8);   // list: 8
+    list.PopBack();      // list:
+    list.PushBack(3);    // list: 3
+    list.PushFront(9);   // list: 9 3
     list.PrintList();     // 印出: 9 3
     list.Clear();         // 清空list
     list.Clear();         // 清空list
-    list1.Push_back(5);   // list1: 5
-    list1.Push_back(3);   // list1: 5 3
-    list1.Push_front(9);  // list1: 9 5 3
+    list1.PushBack(5);   // list1: 5
+    list1.PushBack(3);   // list1: 5 3
+    list1.PushFront(9);  // list1: 9 5 3
     list.Append(&list1);  // list: 9 5 3, list1:
     list.PrintList();     // 印出: 9 5 3
     list.Delete(8);       // delete unknow
     list.PrintList();     // 印出: 9 5 3
-    list1.Push_front(3);  // list1: 3
+    list1.PushFront(3);  // list1: 3
     list1.PrintList();    // 印出: 3
 }
