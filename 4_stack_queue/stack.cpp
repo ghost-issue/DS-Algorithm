@@ -67,6 +67,22 @@ class Stack{
             top = node;
             size++;
         };
+
+        void Clear() {
+            StackNode *current = top;
+
+            while (current != nullptr) {
+                top = top->next;
+                delete current;
+                current = top;
+            }
+
+            if (isEmpty()) {
+                cout << "Emptylist" << endl;
+            } else {
+                cout << "Clear() is not working" << endl;
+            }
+        };
 };
 
 
@@ -84,4 +100,10 @@ int main(){
     cout << a1.getSize() << endl;
     a1.listStack();
     cout << a1.Pop() << endl;
+    a1.Push(13);
+    a1.Push(25);
+    a1.listStack();
+    a1.Clear();
+    a1.listStack();
+    a1.Clear();
 }
