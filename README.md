@@ -51,16 +51,81 @@ struct Dog{
 - **省略了係數**，因為太依賴系統
 - **省略了低階變數**，因為輸入規模很大可以可以忽略它
 ## 序列(List)
-### 分類
-- Dynamic arrays 
-- Signly Linked list
-- Doubly Linked list
-- Circularly Linked list
-### ADT
-```C
+### 實現各種List方法
+- [Dynamic arrays](/3_list/ArrayList.cpp)
+- [Signly Linked list](/3_list/LinkedList.cpp)
+- [Circularly Linked list](/3_list/CircularLinkedlist.cpp)
+- [Doubly Linked list(Circular)](/3_list/DoubleLinkedlist.cpp)
 
+> 畫出圖形較好理解。
+>
+> 新增node到List: 先讓node指向list, 再調整list內部指向
+>
+> 從List刪除node: 先調整好list內部指向，再刪除node
+
+### ADT
+```C++
+// generic
+template <typename T>
+class Node {
+    private:
+        T data;
+        Node<T> *next;
+    public:
+        //constructor
+        friend class LinkedList;
+};
+
+class LinkedList {
+    private:
+        Node<T> *first;
+    public:
+        //constructor
+        bool isEmpty();
+        bool isFull(); //Only for Array List
+        void PrintList();
+        void PushFront(T elem);
+        void PushBack(T elem);
+        T PopFront();
+        T PopBack();
+        void Delete(T elem);
+        void Clear();
+        void Append(LinkedList *ls);
+        void Reverse(); //Not require in Doubly Linked List
+        ...
+};
 ```
 ## 堆疊(Stack) and 隊列(Queue)
+### Stack: LIFO(Last In, First Out)
+#### 實現stack的方法
+- [Stack(LinkedList)](/4_stack_queue/stack.cpp)
+- Stack(Array)
+#### ADT
+```C++
+class Node {
+    private:
+        T data;
+        Node<T> *next;
+    public:
+        //constructor
+        friend class LinkedList;
+};
+
+class Stack {
+    private:
+        Node<T> *top;
+        int size;
+    public:
+        //constructor
+        bool isEmpty();
+        void PrintStack();
+        void Push(T elem);
+        T Pop();
+        void Clear();        
+        ...
+};
+```
+### Queue: FIFO(First In, First Out)
 ## 樹(Tree)
 ## 圖(Graph)
 ## 搜尋(Searching)
