@@ -53,9 +53,12 @@ struct Dog{
 ## 序列(List)
 ### 實現各種List方法
 - [Dynamic arrays](/3_list/ArrayList.cpp)
-- [Signly Linked list](/3_list/LinkedList.cpp)
+- [Signly Linked list](/3_list/LinkedList.cpp) 
+  - base case: nullptr
 - [Circularly Linked list](/3_list/CircularLinkedlist.cpp)
+  - base case: head
 - [Doubly Linked list(Circular)](/3_list/DoubleLinkedlist.cpp)
+  - base case: head
 
 > 畫出圖形較好理解。
 >
@@ -99,6 +102,7 @@ class LinkedList {
 ### Stack: LIFO(Last In, First Out)
 #### 實現stack的方法
 - [Stack(LinkedList)](/4_stack_queue/stack.cpp)
+  - base case: top
 - Stack(Array)
 #### ADT
 ```C++
@@ -128,8 +132,8 @@ class Stack {
 ```
 ### Queue: FIFO(First In, First Out)
 #### Queue實作
-- [Queue(Array)](/4_stack_queue/queue.cpp)
-- Queue(LinkedList)
+- [Queue(LinkedList)](/4_stack_queue/queue.cpp)
+- Queue(Array)
 #### ADT
 ```C++
 class Node {
