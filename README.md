@@ -117,6 +117,7 @@ class Stack {
         int size;
     public:
         //constructor
+        //destructor
         bool isEmpty();
         void PrintStack();
         void Push(T elem);
@@ -126,6 +127,37 @@ class Stack {
 };
 ```
 ### Queue: FIFO(First In, First Out)
+#### Queue實作
+- [Queue(Array)](/4_stack_queue/queue.cpp)
+- Queue(LinkedList)
+#### ADT
+```C++
+class Node {
+    private:
+        T data;
+        Node<T> *next;
+    public:
+        //constructor
+        friend class LinkedList;
+};
+
+class Queue {
+    private:
+        Node<T> *first;
+        Node<T> *last;
+    public:
+        //constructor
+        //destructor
+        bool isEmpty();
+        int getLength();
+        T getHead();
+        void PrintQueue();
+        void EnQueue(T elem);
+        T DeQueue();
+        void Clear();        
+        ...
+};
+```
 ## 樹(Tree)
 ## 圖(Graph)
 ## 搜尋(Searching)
