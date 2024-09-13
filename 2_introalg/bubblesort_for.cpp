@@ -8,6 +8,11 @@ void swap(int &a, int &b) {
   b = tmp;
 }
 
+// sorted = !sorted, 此為賦值給sorted，
+// sorted = false, sorted = !sorted(true), sorted = true, keep loop
+// sorted = true, sorted = !sorted(false), sorted = false, out of loop
+//
+// 不建議在條件判斷上給於賦值，不易讀。
 void bubblesort(int n[], int l) {
   for (bool sorted = false; sorted = !sorted; l--) {
     for (int i = 1; i < l; i++) {
@@ -37,6 +42,5 @@ int main(void) {
   }
   cout << "\n";
 
-  //system("pause");
   return 0;
 }

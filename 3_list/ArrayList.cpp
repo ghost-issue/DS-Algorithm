@@ -1,0 +1,215 @@
+#include <iostream>
+using namespace std;
+
+class ArrayList{
+    private:
+        int *array;
+        int capacity;
+        int length;
+        void DoubleCapacity();
+    public:
+        ArrayList() : capacity(5), length(0){
+            array = new int[capacity];
+        };
+
+        bool isEmpty();
+        bool isFull();
+        void PrintList();
+        void PushFront(int x);
+        void PushBack(int x);
+        int PopFront();
+        int PopBack();
+        void Delete(int x);
+        void Clear();
+        void Append(ArrayList *l2);
+};
+
+// private
+void ArrayList::DoubleCapacity(){
+    int *oldArray = array;
+    capacity = 2 * capacity;
+    array = new int[capacity];
+
+    for(int i = 0; i < length; i++){
+        array[i] = oldArray[i];
+    }
+    delete [] oldArray;
+}
+
+// public
+bool ArrayList::isEmpty(){
+    return length == 0;
+}
+
+bool ArrayList::isFull(){
+    return length + 1 == capacity;
+}
+
+void ArrayList::PrintList(){
+    int i = 0;
+
+    while(array[i] != 0){
+        cout << array[i] << " ";
+        i++;
+    }
+    cout << "\n";
+}
+
+void ArrayList::PushFront(int x){
+    if(isFull()){
+        cout << "Double list Capacity!" << endl;
+        DoubleCapacity();
+    }
+
+    int tmpLength = length;
+    while(tmpLength > 0){
+        array[tmpLength] = array[tmpLength - 1];
+        tmpLength--;
+    }
+    array[0] = x;
+    length++;
+}
+
+void ArrayList::PushBack(int x){
+    if(isFull()){
+        cout << "Double list Capacity!" << endl;
+        DoubleCapacity();
+    } 
+    array[length] = x;
+    length++;
+}
+
+int ArrayList::PopFront(){
+    int value = -1;
+
+    if(isEmpty()){
+        cout << "Nothing can Pop!" << endl;
+    } else{
+        int i = 0;
+        value = array[0];
+        while(i < length){
+            array[i] = array[i+1];
+            i++;
+        }
+        length--;
+    }
+    return value;
+}
+
+int ArrayList::PopBack(){
+    int value = -1;
+
+    if(isEmpty()){
+        cout << "Nothing can Pop!" << endl;
+    } else{
+        value = array[length-1];
+        array[length-1] = 0;
+        length--;
+    }
+    return value;
+}
+
+void ArrayList::Delete(int x){
+    int i = 0;
+    while(i < length && array[i] != x){
+        i++;
+    }
+    
+    if(array[i] == 0){
+        cout << x << " is not in list" << endl;
+    } else{
+        while(i < length){
+            array[i] = array[i+1];
+            i++;
+        }
+        length--;
+    }
+}
+
+void ArrayList::Clear(){
+    capacity = 5;
+    length = 0;
+    int *oldArray = array;
+    delete [] oldArray;
+    array = new int[capacity];
+}
+
+void ArrayList::Append(ArrayList *l2){
+    int i=0;
+    while(l2->array[i] != 0){
+        if(isFull()){
+            cout << "Double list Capacity!" << endl;
+            DoubleCapacity();
+        }
+
+        array[length] = l2->array[i];
+        length++;
+        i++;
+    }
+}
+
+
+int main(){
+    ArrayList ls1;
+    ArrayList ls2;
+
+    // Test isEmpty() on an empty list
+    cout << "ls1 is empty: " << (ls1.isEmpty() ? "True" : "False") << endl;
+
+    // Test isFull() on a list (assuming the capacity is limited)
+    cout << "ls1 is full: " << (ls1.isFull() ? "True" : "False") << endl;
+
+    // Test PushBack()
+    ls1.PushBack(10);
+    ls1.PushBack(20);
+    ls1.PushBack(30);
+    ls1.PushBack(40);
+    cout << "After PushBack, ls1: ";
+    ls1.PrintList();  // Assuming PrintList() method to PrintList the list
+    cout << "ls1 is full: " << (ls1.isFull() ? "True" : "False") << endl;
+
+    // Test PushFront()
+    ls1.PushFront(5);
+    cout << "After PushFront, ls1: ";
+    ls1.PrintList();
+    cout << "ls1 is full: " << (ls1.isFull() ? "True" : "False") << endl;
+
+    // Test PopBack()
+    ls1.PopBack();
+    cout << "After PopBack, ls1: ";
+    ls1.PrintList();
+
+    // Test PopFront()
+    ls1.PopFront();
+    cout << "After PopFront, ls1: ";
+    ls1.PrintList();
+
+    // Test Delete(int x)
+    ls1.Delete(20);  // Deletes element with value 20
+    cout << "After Delete(20), ls1: ";
+    ls1.PrintList();
+    
+    // Test Delete(int x)
+    ls1.Delete(22);  // Deletes element with value 20
+    cout << "After Delete(22), ls1: ";
+    ls1.PrintList();
+
+    // Test Clear()
+    ls1.Clear();
+    cout << "After Clear, ls1 is empty: " << (ls1.isEmpty() ? "True" : "False") << endl;
+
+    // Test PushBack on ls2 and append to ls1
+    ls2.PushBack(100);
+    ls2.PushBack(200);
+    ls2.PushBack(300);
+    ls2.PushBack(400);
+    ls2.PushBack(500);
+    ls2.PushBack(600);
+    cout << "ls2 before Append: ";
+    ls2.PrintList();
+
+    ls1.Append(&ls2);
+    cout << "After Append ls2 to ls1, ls1: ";
+    ls1.PrintList();
+
+}

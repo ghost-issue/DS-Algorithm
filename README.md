@@ -57,7 +57,9 @@ struct Dog{
 - Doubly Linked list
 - Circularly Linked list
 ### ADT
+```C
 
+```
 ## 堆疊(Stack) and 隊列(Queue)
 ## 樹(Tree)
 ## 圖(Graph)

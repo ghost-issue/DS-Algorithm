@@ -52,30 +52,30 @@ class LinkedList {
     };
 
     int Pop_front() {
-        ListNode *begin = first;
-        int value;
+        ListNode *node = first;
+        int value = -1;
 
         if (isEmpty()) {
-            throw("No value can Pop");
+            cout << "Nothing in list!" << endl;
         } else {
             value = first->data;
             first = first->next;
-            delete begin;
-            return value;
+            delete node;
+            node = nullptr;
         }
+        return value;
     };
 
     int Pop_back() {
         ListNode *previous = first;
-        int value;
+        int value = -1;
 
         if (isEmpty()) {
-            throw("No value can Pop");
+            cout << "Nothing in list!" << endl;
         } else if (first->next == nullptr) {
             value = first->data;
             delete first;
             first = nullptr;
-            return value;
         } else {
             while (previous->next->next != nullptr) {
                 previous = previous->next;
@@ -83,9 +83,10 @@ class LinkedList {
             value = previous->next->data;
             delete previous->next;
             previous->next = nullptr;
-            return value;
         }
+        return value;
     };
+
     void Delete(int x) { // modify
         ListNode *previous = nullptr;
         ListNode *current = first;
@@ -96,7 +97,9 @@ class LinkedList {
         }
 
         if (isEmpty()) {
-            cout << "Emptylist" << endl;
+            cout << "Nothing can delete!" << endl;
+        } else if (current == nullptr) {
+            cout << x << " is not in list" << endl; 
         } else if (current == first) {
             first = current->next;
             delete current;
@@ -107,6 +110,7 @@ class LinkedList {
             current = nullptr;
         }
     };
+    
     void Clear() {
         ListNode *current = first;
 
@@ -124,7 +128,7 @@ class LinkedList {
     };
 
     void Append(LinkedList *l2) {
-        while (l2->isEmpty()) {
+        while (!l2->isEmpty()) {
             this->Push_back(l2->Pop_front());
         }
     };
@@ -185,5 +189,7 @@ int main(void) {
     list1.Push_front(9); // list1: 9 5 3
     list.Append(&list1); // list: 9 5 3, list1:
     list.PrintList();    // 印出: 9 5 3
-    list1.PrintList();   // 印出:
+    list.Delete(8);      // delete unknow
+    list.PrintList();    // 印出: 9 5 3
+    list1.PrintList();    // 印出:
 }
