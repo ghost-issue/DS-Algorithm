@@ -133,6 +133,7 @@ class Stack {
 ### Queue: FIFO(First In, First Out)
 #### Queue實作
 - [Queue(LinkedList)](/4_stack_queue/queue.cpp)
+  - base case: first
 - Queue(Array)
 #### ADT
 ```C++
