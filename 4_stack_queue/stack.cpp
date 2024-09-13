@@ -2,20 +2,20 @@
 using namespace std;
 
 // LinkedList version
-class StackNode{
+class Node{
     private:
         int data;
-        StackNode *next;
+        Node *next;
     public:
-        StackNode() : data(0), next(nullptr){};
-        StackNode(int a) : data(a), next(nullptr){};
+        Node() : data(0), next(nullptr){};
+        Node(int a) : data(a), next(nullptr){};
 
         friend class Stack;
 };
 
 class Stack{
     private:
-        StackNode *top;
+        Node *top;
         int size = 0;
     public:
         Stack() : top(nullptr){};
@@ -34,7 +34,7 @@ class Stack{
         int getSize() {return size;};
 
         void listStack(){
-            StackNode* current = top;
+            Node* current = top;
 
             cout << "top -> ";
             while(current != nullptr){
@@ -45,7 +45,7 @@ class Stack{
         };
 
         int Pop(){
-            StackNode *current = top;
+            Node *current = top;
             int value;
 
             if(isEmpty()){
@@ -61,7 +61,7 @@ class Stack{
         };
 
         void Push(int data){
-            StackNode *node = new StackNode(data);
+            Node *node = new Node(data);
 
             node -> next = top;
             top = node;
@@ -69,7 +69,7 @@ class Stack{
         };
 
         void Clear() {
-            StackNode *current = top;
+            Node *current = top;
 
             while (current != nullptr) {
                 top = top->next;
@@ -78,6 +78,7 @@ class Stack{
             }
 
             if (isEmpty()) {
+                size = 0;
                 cout << "Emptylist" << endl;
             } else {
                 cout << "Clear() is not working" << endl;
