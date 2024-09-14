@@ -53,7 +53,7 @@ struct Dog{
 ## 序列(List)
 ### 實現各種List方法
 - [Dynamic arrays](/3_list/ArrayList.cpp)
-- [Signly Linked list](/3_list/LinkedList.cpp) 
+- [Singly Linked list](/3_list/LinkedList.cpp) 
   - base case: nullptr
 - [Circularly Linked list](/3_list/CircularLinkedlist.cpp)
   - base case: head
