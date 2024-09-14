@@ -170,7 +170,15 @@ class Queue {
 ## 優先級隊列(Priority Queue)
 ## 字符串(String)
 ## 排序(Sorting)
+- Bubble Sort
+- Insertion Sort
+- Merge Sort
+- Heap Sort
+- Quick Sort
+### Stability
+![](/img/Stability.png)
 
 # Reference
+- [數據結構3rd-鄧俊輝](https://dsa.cs.tsinghua.edu.cn/~deng/ds/dsacpp/)
 - [演算法與資料結構](https://alrightchiu.github.io/SecondRound/mu-lu-yan-suan-fa-yu-zi-liao-jie-gou.html)
-- 大話資料結構
+- 大話資料結構-程杰
