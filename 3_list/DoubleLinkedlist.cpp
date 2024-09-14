@@ -87,7 +87,7 @@ class DoubleCircular {
             cout << "Nothing can Pop!" << endl;
         } else {
             value = node->data;
-            node->prev = head;
+            node->prev->next = head;
             head->prev = node->prev;
             delete node;
         }
@@ -161,8 +161,8 @@ int main(void) {
     list.PushBack(5);    // list: 5 3 5
     list.Delete(3);       // list: 3 5
     list.PrintList();     // 印出: 5 5
-    list.PopFront();     // list: 5
-    list.PopFront();     // list:
+    list.PopBack();     // list: 5
+    list.PopBack();     // list:
     list.PushFront(8);   // list: 8
     list.PopBack();      // list:
     list.PushBack(3);    // list: 3
@@ -177,6 +177,9 @@ int main(void) {
     list.PrintList();     // 印出: 9 5 3
     list.Delete(8);       // delete unknow
     list.PrintList();     // 印出: 9 5 3
+    list.PopBack();         // list: 9 5
+    list.PopFront();        // list: 5
+    list.PrintRevList();  // list: 4 3 5 8
     list1.PushFront(3);  // list1: 3
     list1.PrintList();    // 印出: 3
 }

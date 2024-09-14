@@ -41,6 +41,7 @@ bool ArrayList::isEmpty(){
     return length == 0;
 }
 
+// last one is always 0
 bool ArrayList::isFull(){
     return length + 1 == capacity;
 }
@@ -115,7 +116,9 @@ void ArrayList::Delete(int x){
         i++;
     }
     
-    if(array[i] == 0){
+    if(isEmpty()){
+        cout << "EmptyList" << endl;
+    } else if(array[i] == 0){
         cout << x << " is not in list" << endl;
     } else{
         while(i < length){

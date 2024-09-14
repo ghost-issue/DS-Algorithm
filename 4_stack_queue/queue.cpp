@@ -32,7 +32,12 @@ class Queue {
     };
 
     int getHead(){
-        return first->data;
+        if(isEmpty()){
+            cout << "No head in Queue!" << endl;
+            return -1;
+        } else{
+            return first->data;
+        }
     };
 
     void PrintQueue() {
