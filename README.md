@@ -170,11 +170,15 @@ class Queue {
 ## 優先級隊列(Priority Queue)
 ## 字符串(String)
 ## 排序(Sorting)
-- Bubble Sort
-- Insertion Sort
-- Merge Sort
-- Heap Sort
-- Quick Sort
+| Name | Code | Stable |
+| ----------- | ----------- | ----------- |
+| Selection Sort |  | Yes |
+| Bubble Sort | [while version](/2_introalg/bubblesortA.cpp), [for version](/2_introalg/bubblesort_for.cpp) | Yes |
+| Insertion Sort |  | Yes | 
+| Merge Sort |  | Yes |
+| Quick Sort |  | No |
+| Heap Sort |  | No |
+
 ### Stability
 ![](/img/Stability.png)
 
