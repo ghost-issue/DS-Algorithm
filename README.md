@@ -1,7 +1,19 @@
 # 資料結構與算法 筆記 
 > Code wrote by C++
 ## 從數學(Math)到計算機科學(CS)，都離不開抽象(Abstract)。
-## 簡介
+## Contents
+- [簡介](#Introduction)
+- [算法](#Algorithm)
+- [序列](#List)
+- [堆疊和隊列](#Stack-and-Queue)
+- [樹](#Tree)
+- [圖](#Graph)
+- [搜索樹](#Searching-Tree)
+- [表](#Table)
+- [優先級隊列](#Priority-Queue)
+- [字符串](#String)
+- [排序](#Sorting)
+## Introduction
 資料類型(**ADT**, Abstract Data Type)是構成資料結構(**Data structure**)的Interface
 
 - 存在著**最小不可分割的抽象類型**，像是int, float, char(這就像是化學中的原子)
@@ -26,9 +38,9 @@ struct Dog{
     - table
 2. **物理結構**(**solution space**, ex:computer(電腦資料儲存方式))
     - array(連續的記憶體區塊)
-    - Linked list(鏈結資料結構)
+    - linked list(鏈結資料結構)
 
-## 算法(Algorithm)
+## Algorithm
 ### 什麼是算法？
 **找到問題的規律,提取出通用性方法，讓它可以被機械式執行, 這個通用性方法就稱為算法。**
 
@@ -51,7 +63,7 @@ struct Dog{
 ### 漸近線分析的重點*
 - **省略了係數**，因為太依賴系統
 - **省略了低階變數**，因為輸入規模很大可以可以忽略它
-## 序列(List)
+## List
 ### 實現各種List方法
 - [Dynamic arrays](/3_list/ArrayList.cpp)
 - [Singly Linked list](/3_list/LinkedList.cpp) 
@@ -99,7 +111,7 @@ class LinkedList {
         ...
 };
 ```
-## 堆疊(Stack) and 隊列(Queue)
+## Stack and Queue
 ### Stack: LIFO(Last In, First Out)
 #### 實現stack的方法
 - [Stack(LinkedList)](/4_stack_queue/stack.cpp)
@@ -164,9 +176,9 @@ class Queue {
         ...
 };
 ```
-## 樹(Tree)
-## 圖(Graph)
-## 搜索樹(Searching Tree)
+## ree
+## Graph
+## Searching Tree
 ### 實現
 - [Binary Search Tree(BST)]()
 - **Balanced Binary Search Tree(BBST)**
@@ -183,8 +195,8 @@ class Queue {
 
 > inference: `left child` **<** `right child`
 ### ADT
-## 表(Table)
-## 優先級隊列(Priority Queue)
+## Table
+## Priority Queue
 ### 實現
 - [Max-Heap]()
     - root is max
@@ -205,8 +217,8 @@ class Queue {
 `root` **<** `right child`
 
 > inference: `root` **<** `each node of the subtree`
-## 字符串(String)
-## 排序(Sorting)
+## String
+## Sorting
 | Name | Code | Stable |
 | ----------- | ----------- | ----------- |
 | Selection Sort |  | Yes |
