@@ -6,8 +6,6 @@
 - [算法(Algorithm)](#Algorithm)
 - [序列(List)](#List)
 - [堆疊(Stack)和隊列(Queue)](#Stack-and-Queue)
-    - [Stack](#Stack)
-    - [Queue](#Queue)
 - [樹(Tree)](#Tree)
 - [圖(Graph)](#Graph)
 - [搜索樹(Searching Tree)](#Searching-Tree)
