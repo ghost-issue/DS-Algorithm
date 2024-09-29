@@ -1,4 +1,5 @@
 # 資料結構與算法 筆記 
+> Code wrote by C++
 ## 從數學(Math)到計算機科學(CS)，都離不開抽象(Abstract)。
 ## 簡介
 資料類型(**ADT**, Abstract Data Type)是構成資料結構(**Data structure**)的Interface
@@ -60,7 +61,7 @@ struct Dog{
 - [Doubly Linked list(Circular)](/3_list/DoubleLinkedlist.cpp)
   - base case: head
 
-> 畫出圖形較好理解。
+> 畫出圖形較好理解。*
 >
 > 新增node到List: 先讓node指向list, 再調整list內部指向
 >
@@ -165,9 +166,45 @@ class Queue {
 ```
 ## 樹(Tree)
 ## 圖(Graph)
-## 搜尋(Searching)
+## 搜索樹(Searching Tree)
+### 實現
+- [Binary Search Tree(BST)]()
+- **Balanced Binary Search Tree(BBST)**
+    - [AVL Tree]()
+    - [B-Tree]()
+    - [B+Tree]()
+    - [Red-Black Tree]()
+    - [k-d Tree]()
+### Rules*
+
+`root` **>** `left child`
+
+`root` **<** `right child`
+
+> inference: `left child` **<** `right child`
+### ADT
 ## 表(Table)
 ## 優先級隊列(Priority Queue)
+### 實現
+- [Max-Heap]()
+    - root is max
+- [Min-Heap]()
+    - root is mini
+### BST 和 Heap 的差異？*
+#### BST rules:
+
+`root` **>** `left child`
+
+`root` **<** `right child`
+
+> inference: `left child` **<** `right child`
+#### Heap rules:
+
+`root` **<** `left child`
+
+`root` **<** `right child`
+
+> inference: `root` **<** `each node of the subtree`
 ## 字符串(String)
 ## 排序(Sorting)
 | Name | Code | Stable |
