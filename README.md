@@ -199,7 +199,7 @@ class Queue {
 ### ADT
 ## Table
 ## Priority Queue
-### 實現
+### 實現(結構可以使用Binary Tree或是Array)
 - [Max-Heap]()
     - root is max
 - [Min-Heap]()
