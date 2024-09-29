@@ -2,17 +2,18 @@
 > Code wrote by C++
 ## 從數學(Math)到計算機科學(CS)，都離不開抽象(Abstract)。
 ## Contents
-- [簡介](#Introduction)
-- [算法](#Algorithm)
-- [序列](#List)
-- [堆疊和隊列](#Stack-and-Queue)
-- [樹](#Tree)
-- [圖](#Graph)
-- [搜索樹](#Searching-Tree)
-- [表](#Table)
-- [優先級隊列](#Priority-Queue)
-- [字符串](#String)
-- [排序](#Sorting)
+- [簡介(Intro)](#Introduction)
+- [算法(Algorithm)](#Algorithm)
+- [序列(List)](#List)
+- [堆疊(Stack)和隊列(Queue)](#Stack-and-Queue)
+- [樹(Tree)](#Tree)
+- [圖(Graph)](#Graph)
+- [搜索樹(Searching Tree)](#Searching-Tree)
+- [表(Table)](#Table)
+- [優先級隊列(Priority Queue)](#Priority-Queue)
+- [字符串(String)](#String)
+- [排序(Sorting)](#Sorting)
+- [Reference](#Reference)
 ## Introduction
 資料類型(**ADT**, Abstract Data Type)是構成資料結構(**Data structure**)的Interface
 
@@ -176,7 +177,7 @@ class Queue {
         ...
 };
 ```
-## ree
+## Tree
 ## Graph
 ## Searching Tree
 ### 實現
