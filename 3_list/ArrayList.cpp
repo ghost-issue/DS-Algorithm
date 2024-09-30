@@ -1,34 +1,36 @@
 #include <iostream>
 using namespace std;
 
+template <typename T>
 class ArrayList{
     private:
-        int *array;
+        T *array;
         int capacity;
         int length;
         void DoubleCapacity();
     public:
-        ArrayList() : capacity(5), length(0){
-            array = new int[capacity];
+        ArrayList<T>() : capacity(5), length(0){
+            array = new T[capacity];
         };
 
         bool isEmpty();
         bool isFull();
         void PrintList();
-        void PushFront(int x);
-        void PushBack(int x);
-        int PopFront();
-        int PopBack();
-        void Delete(int x);
+        void PushFront(T x);
+        void PushBack(T x);
+        T PopFront();
+        T PopBack();
+        void Delete(T x);
         void Clear();
         void Append(ArrayList *l2);
 };
 
 // private
-void ArrayList::DoubleCapacity(){
-    int *oldArray = array;
+template <typename T>
+void ArrayList<T>::DoubleCapacity(){
+    T *oldArray = array;
     capacity = 2 * capacity;
-    array = new int[capacity];
+    array = new T[capacity];
 
     for(int i = 0; i < length; i++){
         array[i] = oldArray[i];
@@ -37,16 +39,19 @@ void ArrayList::DoubleCapacity(){
 }
 
 // public
-bool ArrayList::isEmpty(){
+template <typename T>
+bool ArrayList<T>::isEmpty(){
     return length == 0;
 }
 
 // last one is always 0
-bool ArrayList::isFull(){
+template <typename T>
+bool ArrayList<T>::isFull(){
     return length + 1 == capacity;
 }
 
-void ArrayList::PrintList(){
+template <typename T>
+void ArrayList<T>::PrintList(){
     int i = 0;
 
     while(array[i] != 0){
@@ -56,7 +61,8 @@ void ArrayList::PrintList(){
     cout << "\n";
 }
 
-void ArrayList::PushFront(int x){
+template <typename T>
+void ArrayList<T>::PushFront(T x){
     if(isFull()){
         cout << "Double list Capacity!" << endl;
         DoubleCapacity();
@@ -71,7 +77,8 @@ void ArrayList::PushFront(int x){
     length++;
 }
 
-void ArrayList::PushBack(int x){
+template <typename T>
+void ArrayList<T>::PushBack(T x){
     if(isFull()){
         cout << "Double list Capacity!" << endl;
         DoubleCapacity();
@@ -80,8 +87,9 @@ void ArrayList::PushBack(int x){
     length++;
 }
 
-int ArrayList::PopFront(){
-    int value = -1;
+template <typename T>
+T ArrayList<T>::PopFront(){
+    T value = -1;
 
     if(isEmpty()){
         cout << "Nothing can Pop!" << endl;
@@ -97,8 +105,9 @@ int ArrayList::PopFront(){
     return value;
 }
 
-int ArrayList::PopBack(){
-    int value = -1;
+template <typename T>
+T ArrayList<T>::PopBack(){
+    T value = -1;
 
     if(isEmpty()){
         cout << "Nothing can Pop!" << endl;
@@ -110,8 +119,9 @@ int ArrayList::PopBack(){
     return value;
 }
 
-void ArrayList::Delete(int x){
-    int i = 0;
+template <typename T>
+void ArrayList<T>::Delete(T x){
+    T i = 0;
     while(i < length && array[i] != x){
         i++;
     }
@@ -129,15 +139,17 @@ void ArrayList::Delete(int x){
     }
 }
 
-void ArrayList::Clear(){
+template <typename T>
+void ArrayList<T>::Clear(){
     capacity = 5;
     length = 0;
-    int *oldArray = array;
+    T *oldArray = array;
     delete [] oldArray;
-    array = new int[capacity];
+    array = new T[capacity];
 }
 
-void ArrayList::Append(ArrayList *l2){
+template <typename T>
+void ArrayList<T>::Append(ArrayList<T> *l2){
     int i=0;
     while(l2->array[i] != 0){
         if(isFull()){
@@ -153,8 +165,9 @@ void ArrayList::Append(ArrayList *l2){
 
 
 int main(){
-    ArrayList ls1;
-    ArrayList ls2;
+    ArrayList<int> ls1;
+    ArrayList<int> ls2;
+    ArrayList<char> ls3;
 
     // Test isEmpty() on an empty list
     cout << "ls1 is empty: " << (ls1.isEmpty() ? "True" : "False") << endl;
@@ -215,4 +228,9 @@ int main(){
     cout << "After Append ls2 to ls1, ls1: ";
     ls1.PrintList();
 
+    ls3.PushBack('a');
+    ls3.PushBack('b');
+    ls3.PushFront('c');
+    cout << "After push ls3, ls3: ";
+    ls3.PrintList();
 }
