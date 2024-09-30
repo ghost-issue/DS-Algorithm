@@ -237,7 +237,7 @@ class Tree {
 - [UCC(BFS version)]()
 - [UCC(DFS version)]()
 - [DAG(TopoSort)](): based on DFS
-- [Strongly Connected Component(SCC)](): based on DFS and 2 times TopoSort(only 1 time algorithms exist)
+- [Strongly Connected Component(SCC)](): based on DFS and 2 times TopoSort(exist only 1 time algorithms)
 ### Minimum Spanning Tree(MST)
 - [Kruskal's Algorithm]()
 - [Prim's Algorithm]()
