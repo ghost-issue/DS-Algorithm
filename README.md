@@ -179,7 +179,71 @@ class Queue {
 };
 ```
 ## Tree
+### 實作
+- [Binary Tree](/5_tree/BinaryTree.h)
+### ADT
+```C++
+class Node {
+  public:
+    Node *parent;
+    Node *left;
+    Node *right;
+    char data;
+
+    Node() : parent(nullptr), left(nullptr), right(nullptr), data('0'){};
+    Node(char s) : parent(nullptr), left(nullptr), right(nullptr), data(s){};
+
+    friend class Tree;
+};
+
+class Tree {
+  private:
+    Node *root;
+
+  public:
+    Tree() : root(nullptr){};
+    Tree(Node *a) : root(a){};
+    Tree(const char *str) {
+        stringstream ss;
+        ss << str;
+
+        root = new Node;
+        ss >> root->data;
+
+        LevelorderConstruct(ss);
+    }
+
+    void LevelorderConstruct(stringstream &ss);
+    void InsertLevelorder(char data);
+
+    bool isEmpty() { return root == nullptr; };
+    Node *Root() { return root; };
+    void Preorder(Node *current);  // VLR
+    void Inorder(Node *current);   // LVR
+    void Postorder(Node *current); // LRV
+    void Levelorder();             // level0->leveln, left->right
+};
+```
 ## Graph
+### 分類
+- [Breadth-First Search(BFS)](): based on Queue*
+- [Depth-First Search(DFS)](): based on Stack*
+### Connected Component(CC)
+- [UCC(BFS version)]()
+- [UCC(DFS version)]()
+- [DAG(TopoSort)](): based on DFS
+- [Strongly Connected Component(SCC)](): based on DFS and 2 times TopoSort(only 1 time algorithms exist)
+### Minimum Spanning Tree(MST)
+- [Kruskal's Algorithm]()
+- [Prim's Algorithm]()
+- [Prim's Algorithm(Min-Heap version)]()
+### Single-Source Shortest Path
+- [Bellman-Ford Algorithm]()
+- [Dijkstra's Algorithm(Queue version)](): based on BFS
+- [Dijkstra's Algorithm(Heap version)](): based on BFS
+- [DAG(TopoSort)](): based on DFS
+### All-Pairs Shortest Path
+- [Floyd-Warshall Algorithm]()
 ## Searching Tree
 ### 實現
 - [Binary Search Tree(BST)]()
@@ -196,14 +260,18 @@ class Queue {
 `root` **<** `right child`
 
 > inference: `left child` **<** `right child`
+### 為何需要平衡？*
+因為一顆樹的高度(深度)可以從logn到n-1，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
 ### ADT
 ## Table
 ## Priority Queue
-### 實現(結構可以使用Binary Tree或是Array)
+### 實現(結構可以使用Binary Tree或是(通常)Array)
 - [Max-Heap]()
     - root is max
 - [Min-Heap]()
     - root is mini
+
+> 如使用Binary Tree會需要更多空間存放指針。
 ### BST 和 Heap 的差異？*
 #### BST rules:
 
@@ -219,6 +287,7 @@ class Queue {
 `root` **<** `right child`
 
 > inference: `root` **<** `each node of the subtree`
+### ADT
 ## String
 ## Sorting
 | Name | Code | Stable |
