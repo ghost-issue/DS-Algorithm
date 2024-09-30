@@ -94,6 +94,7 @@ class Node {
         friend class LinkedList;
 };
 
+template <typename T>
 class LinkedList {
     private:
         Node<T> *first;
@@ -121,6 +122,7 @@ class LinkedList {
 - Stack(Array)
 #### ADT
 ```C++
+template <typename T>
 class Node {
     private:
         T data;
@@ -130,6 +132,7 @@ class Node {
         friend class LinkedList;
 };
 
+template <typename T>
 class Stack {
     private:
         Node<T> *top;
@@ -152,6 +155,7 @@ class Stack {
 - Queue(Array)
 #### ADT
 ```C++
+template <typename T>
 class Node {
     private:
         T data;
@@ -161,6 +165,7 @@ class Node {
         friend class LinkedList;
 };
 
+template <typename T>
 class Queue {
     private:
         Node<T> *first;
