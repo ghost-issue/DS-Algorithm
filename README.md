@@ -288,7 +288,7 @@ class Tree {
 
 > inference: `root` **<** `each node of the subtree`
 #### 目標
-- BST: 更複雜的目標，像是搜索快速之類
+- BST: 更複雜的目標，像是快速搜索...
 - Heap: 通常為了提供Min或是Max值為目的
 ### ADT
 ## String
