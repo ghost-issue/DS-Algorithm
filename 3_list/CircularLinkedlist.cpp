@@ -13,7 +13,7 @@ class ListNode {
     friend class CircularList;
 };
 
-class CircularList {
+class CircularList{
   private:
     ListNode *head; // data is blank, first value in head->next->data
     ListNode *rear;
@@ -149,16 +149,16 @@ class CircularList {
         } else {
             ListNode *previous = head;
             ListNode *current = head->next;
-            ListNode *preceding = head->next;
+            ListNode *preceding = nullptr;
             rear = head->next;
 
-            while (current != head) {
+            // end with previous == head and current == head->next
+            while (preceding != rear) {
                 preceding = current->next;
                 current->next = previous;
                 previous = current;
                 current = preceding;
             }
-            current->next = previous;
         }
     };
 };

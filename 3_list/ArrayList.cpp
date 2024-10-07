@@ -16,11 +16,11 @@ class ArrayList{
         bool isEmpty();
         bool isFull();
         void PrintList();
-        void PushFront(T x);
-        void PushBack(T x);
+        void PushFront(const T &x);
+        void PushBack(const T &x);
         T PopFront();
         T PopBack();
-        void Delete(T x);
+        void Delete(const T &x);
         void Clear();
         void Append(ArrayList *l2);
 };
@@ -62,7 +62,7 @@ void ArrayList<T>::PrintList(){
 }
 
 template <typename T>
-void ArrayList<T>::PushFront(T x){
+void ArrayList<T>::PushFront(const T &x){
     if(isFull()){
         cout << "Double list Capacity!" << endl;
         DoubleCapacity();
@@ -78,7 +78,7 @@ void ArrayList<T>::PushFront(T x){
 }
 
 template <typename T>
-void ArrayList<T>::PushBack(T x){
+void ArrayList<T>::PushBack(const T &x){
     if(isFull()){
         cout << "Double list Capacity!" << endl;
         DoubleCapacity();
@@ -120,8 +120,8 @@ T ArrayList<T>::PopBack(){
 }
 
 template <typename T>
-void ArrayList<T>::Delete(T x){
-    T i = 0;
+void ArrayList<T>::Delete(const T &x){
+    int i = 0;
     while(i < length && array[i] != x){
         i++;
     }
@@ -233,4 +233,6 @@ int main(){
     ls3.PushFront('c');
     cout << "After push ls3, ls3: ";
     ls3.PrintList();
+
+    cout << ls3.PopBack() << endl;
 }
