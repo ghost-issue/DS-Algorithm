@@ -86,12 +86,10 @@ struct Dog{
 // generic
 template <typename T>
 class Node {
-    private:
+    public:
         T data;
         Node<T> *next;
-    public:
         //constructor
-        friend class LinkedList;
 };
 
 template <typename T>
@@ -123,18 +121,17 @@ class LinkedList {
 #### ADT
 ```C++
 template <typename T>
-class Node {
-    private:
-        T data;
-        Node<T> *next;
-    public:
-        //constructor
-        friend class LinkedList;
-};
-
-template <typename T>
 class Stack {
     private:
+        // Node
+        struct Node{
+            T data;
+            Node *next;
+
+            Node() : data(0), next(nullptr){};
+            Node(T a) : data(a), next(nullptr){};
+        };
+
         Node<T> *top;
         int size;
     public:
@@ -156,18 +153,17 @@ class Stack {
 #### ADT
 ```C++
 template <typename T>
-class Node {
-    private:
-        T data;
-        Node<T> *next;
-    public:
-        //constructor
-        friend class LinkedList;
-};
-
-template <typename T>
 class Queue {
     private:
+        // Node
+        struct Node{
+            T data;
+            Node *next;
+
+            Node() : data(0), next(nullptr){};
+            Node(T a) : data(a), next(nullptr){};
+        };
+
         Node<T> *first;
         Node<T> *last;
     public:
@@ -265,6 +261,8 @@ class Tree {
 `root` **<** `right child`
 
 > inference: `left child` **<** `right child`
+> inference: `root` **<** `each node of the right subtree`
+> inference: `root` **>** `each node of the left subtree`
 ### 為何需要平衡？*
 因為一顆樹的高度(深度)可以從logn到n-1，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
 ### ADT
@@ -285,6 +283,8 @@ class Tree {
 `root` **<** `right child`
 
 > inference: `left child` **<** `right child`
+> inference: `root` **<** `each node of the right subtree`
+> inference: `root` **>** `each node of the left subtree`
 #### Heap rules:
 
 `root` **<** `left child`
