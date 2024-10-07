@@ -1,21 +1,19 @@
 #include <iostream>
 using namespace std;
 
-class Node {
-  private:
-    int data;
-    Node *next;
-
-  public:
-    Node() : data(0), next(nullptr){};
-    Node(int a) : data(a), next(nullptr){};
-
-    friend class Queue;
-};
-
 // first(out) <= ... <= last(in)
+template <typename T>
 class Queue {
   private:
+        // Node
+    struct Node{
+        T data;
+        Node *next;
+
+        Node() : data(0), next(nullptr){};
+        Node(T a) : data(a), next(nullptr){};
+    };
+
     Node *first;
     Node *last;
     int length;
@@ -31,7 +29,7 @@ class Queue {
         return length;
     };
 
-    int getHead(){
+    T getHead(){
         if(isEmpty()){
             cout << "No head in Queue!" << endl;
             return -1;
@@ -51,7 +49,7 @@ class Queue {
         cout << "(first)"<< "\n";
     };
 
-    void Enqueue(int x) {
+    void Enqueue(T x) {
         Node *node = new Node(x);
         node->next = last;
         last = node;
@@ -108,8 +106,8 @@ class Queue {
 };
 int main(void) {
 
-    Queue q;     // 建立Queue的object
-    Queue q1;    // 建立Queue的object
+    Queue<int> q;     // 建立Queue的object
+    Queue<char> q1;    // 建立Queue的object
     q.PrintQueue();    // 目前list是空的
 
     // Test isEmpty() on an empty queue
@@ -135,5 +133,30 @@ int main(void) {
 
     // Test Clear()
     q.Clear();
+    cout << "After Clear, Queue is empty: " << (q.isEmpty() ? "True" : "False") << endl;
+
+    // Test isEmpty() on an empty queue
+    cout << "Queue is empty: " << (q1.isEmpty() ? "True" : "False") << endl;
+
+    // Test Enqueue()
+    q1.Enqueue('a');
+    q1.Enqueue('b');
+    q1.Enqueue('a');
+    cout << "After Enqueue, Queue: ";
+    q1.PrintQueue();  // Assuming a PrintQueue() method to print the queue
+
+    // Test getLength()
+    cout << "Length of Queue: " << q1.getLength() << endl;
+
+    // Test getHead()
+    cout << "Head of Queue: " << q1.getHead() << endl;
+
+    // Test Dequeue()
+    q1.Dequeue();
+    cout << "After Dequeue, Queue: ";
+    q1.PrintQueue();
+
+    // Test Clear()
+    q1.Clear();
     cout << "After Clear, Queue is empty: " << (q.isEmpty() ? "True" : "False") << endl;
 }

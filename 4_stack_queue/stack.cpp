@@ -2,19 +2,18 @@
 using namespace std;
 
 // LinkedList version
-class Node{
-    private:
-        int data;
-        Node *next;
-    public:
-        Node() : data(0), next(nullptr){};
-        Node(int a) : data(a), next(nullptr){};
-
-        friend class Stack;
-};
-
+template <typename T>
 class Stack{
     private:
+        // Node
+        struct Node{
+            T data;
+            Node *next;
+
+            Node() : data(0), next(nullptr){};
+            Node(T a) : data(a), next(nullptr){};
+        };
+
         Node *top;
         int size = 0;
     public:
@@ -22,7 +21,7 @@ class Stack{
         
         bool isEmpty() {return top == nullptr;};
 
-        int Top() {
+        T Top() {
             if(isEmpty()){
                 cout << "Nothing on Top!" << endl;
                 return -1;
@@ -34,7 +33,7 @@ class Stack{
         int getSize() {return size;};
 
         void listStack(){
-            Node* current = top;
+            Node *current = top;
 
             cout << "top -> ";
             while(current != nullptr){
@@ -44,9 +43,9 @@ class Stack{
             cout << "\n";
         };
 
-        int Pop(){
+        T Pop(){
             Node *current = top;
-            int value;
+            T value;
 
             if(isEmpty()){
                 cout << "Nothing can Pop!" << endl;
@@ -60,7 +59,7 @@ class Stack{
             }
         };
 
-        void Push(int data){
+        void Push(T data){
             Node *node = new Node(data);
 
             node -> next = top;
@@ -79,7 +78,7 @@ class Stack{
 
             if (isEmpty()) {
                 size = 0;
-                cout << "Emptylist" << endl;
+                cout << "Empty Stack" << endl;
             } else {
                 cout << "Clear() is not working" << endl;
             }
@@ -88,7 +87,8 @@ class Stack{
 
 
 int main(){
-    Stack a1;
+    Stack<int> a1;
+    Stack<char> a2;
     a1.Pop();
     a1.Push(11);
     cout << a1.Top() << endl;
@@ -107,4 +107,11 @@ int main(){
     a1.Clear();
     a1.listStack();
     a1.Clear();
+    a2.Push('a');
+    a2.Push('b');
+    a2.Push('c');
+    a2.Push('d');
+    a2.Push('e');
+    cout << a2.Top() << endl;
+    a2.Clear();
 }
