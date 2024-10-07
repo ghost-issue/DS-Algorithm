@@ -60,9 +60,9 @@ class Queue {
         length++;
     };
 
-    int Dequeue() {
+    T Dequeue() {
         Node *previous = last;
-        int value = -1;
+        T value = -1;
 
         if (isEmpty()) {
             cout << "Nothing can dequeue!" << endl;
@@ -127,7 +127,7 @@ int main(void) {
     cout << "Head of Queue: " << q.getHead() << endl;
 
     // Test Dequeue()
-    q.Dequeue();
+    cout << q.Dequeue() << endl;
     cout << "After Dequeue, Queue: ";
     q.PrintQueue();
 
@@ -152,7 +152,7 @@ int main(void) {
     cout << "Head of Queue: " << q1.getHead() << endl;
 
     // Test Dequeue()
-    q1.Dequeue();
+    cout << q1.Dequeue() << endl;
     cout << "After Dequeue, Queue: ";
     q1.PrintQueue();
 
