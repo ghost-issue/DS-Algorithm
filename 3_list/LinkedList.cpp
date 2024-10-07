@@ -42,6 +42,7 @@ class LinkedList {
         ListNode *current = first;
 
         if (isEmpty()) {
+            node->next = first;
             first = node;
         } else {
             while (current->next != nullptr) {
@@ -138,7 +139,7 @@ class LinkedList {
         } else {
             ListNode *previous = nullptr;
             ListNode *current = first;
-            ListNode *preceding = first;
+            ListNode *preceding = nullptr;
 
             while (current != nullptr) {
                 preceding = current->next;
