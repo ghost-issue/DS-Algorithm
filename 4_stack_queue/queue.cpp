@@ -5,7 +5,7 @@ using namespace std;
 template <typename T>
 class Queue {
   private:
-        // Node
+    // Node
     struct Node{
         T data;
         Node *next;
