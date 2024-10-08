@@ -1,23 +1,21 @@
 #include <iostream>
 using namespace std;
 
-class ListNode {
-  private:
-    int data;
+template <typename T>
+struct ListNode {
+    T data;
     ListNode *next;
     ListNode *prev;
 
-  public:
     ListNode() : data(0), next(nullptr), prev(nullptr){};
-    ListNode(int a) : data(a), next(nullptr), prev(nullptr){};
-
-    friend class DoubleCircular;
+    ListNode(T a) : data(a), next(nullptr), prev(nullptr){};
 };
 
 // double circular linked list
+template <typename T>
 class DoubleCircular {
   private:
-    ListNode *head; // data is blank, first value in head->next->data
+    ListNode<T> *head; // data is blank, first value in head->next->data
 
   public:
     DoubleCircular() {
@@ -29,7 +27,7 @@ class DoubleCircular {
     bool isEmpty() { return head->next == head && head->prev == head; }
 
     void PrintList() {
-        ListNode *current = head->next;
+        ListNode<T> *current = head->next;
         while (current != head) {
             cout << current->data << " ";
             current = current->next;
@@ -38,7 +36,7 @@ class DoubleCircular {
     };
 
     void PrintRevList() {
-        ListNode *current = head->prev;
+        ListNode<T> *current = head->prev;
         while (current != head) {
             cout << current->data << " ";
             current = current->prev;
@@ -46,8 +44,8 @@ class DoubleCircular {
         cout << "\n";
     };
 
-    void PushFront(int x) {
-        ListNode *node = new ListNode(x);
+    void PushFront(T x) {
+        ListNode<T> *node = new ListNode(x);
 
         node->next = head->next;
         node->prev = head;
@@ -55,8 +53,8 @@ class DoubleCircular {
         node->next->prev = node;
     };
 
-    void PushBack(int x) {
-        ListNode *node = new ListNode(x);
+    void PushBack(T x) {
+        ListNode<T> *node = new ListNode(x);
 
         node->next = head;
         node->prev = head->prev;
@@ -64,9 +62,9 @@ class DoubleCircular {
         head->prev = node;
     };
 
-    int PopFront() {
-        ListNode *node = head->next;
-        int value = -1;
+    T PopFront() {
+        ListNode<T> *node = head->next;
+        T value = -1;
 
         if (isEmpty()) {
             cout << "Nothing can Pop!" << endl;
@@ -79,9 +77,9 @@ class DoubleCircular {
         return value;
     };
 
-    int PopBack() {
-        ListNode *node = head->prev;
-        int value = -1;
+    T PopBack() {
+        ListNode<T> *node = head->prev;
+        T value = -1;
 
         if (isEmpty()) {
             cout << "Nothing can Pop!" << endl;
@@ -94,8 +92,8 @@ class DoubleCircular {
         return value;
     };
 
-    void Delete(int x) {
-        ListNode *current = head->next;
+    void Delete(T x) {
+        ListNode<T> *current = head->next;
 
         while (current != head && current->data != x) {
             current = current->next;
@@ -113,7 +111,7 @@ class DoubleCircular {
     };
 
     void Clear() {
-        ListNode *current = head->next;
+        ListNode<T> *current = head->next;
 
         while (current != head) {
             head->next = head->next->next;
@@ -130,7 +128,7 @@ class DoubleCircular {
         }
     };
 
-    void Append(DoubleCircular *l2) {
+    void Append(DoubleCircular<T> *l2) {
         while (!l2->isEmpty()) {
             this->PushBack(l2->PopFront());
         }
@@ -139,8 +137,9 @@ class DoubleCircular {
 };
 int main(void) {
 
-    DoubleCircular list;  // 建立LinkedList的object
-    DoubleCircular list1; // 建立LinkedList的object
+    DoubleCircular<int> list;  // 建立LinkedList的object
+    DoubleCircular<int> list1; // 建立LinkedList的object
+    DoubleCircular<char> list2;
     list.PrintList();     // 目前list是空的
     list.Delete(4);       // list是空的, 沒有4
     list.PushBack(5);    // list: 5
@@ -153,7 +152,7 @@ int main(void) {
     list.PushFront(8);   // list: 8 5 3 4
     list.PrintList();     // 印出:  8 5 3 4
     list.PrintRevList();  // list: 4 3 5 8
-    list.PrintList();     // 印出:  4 3 5 8
+    list.PrintList();     // 印出:  8 5 3 4
     list.Clear();         // 清空list
     list.PrintList();     // 印出: List is empty.
     list.PushBack(5);    // list: 5
@@ -182,4 +181,17 @@ int main(void) {
     list.PrintRevList();  // list: 4 3 5 8
     list1.PushFront(3);  // list1: 3
     list1.PrintList();    // 印出: 3
+    
+    list2.PushFront('a');
+    list2.PushBack('z');
+    list2.PrintList();
+    list2.Delete('y');
+    list2.Clear();
+    list2.PushFront('e');
+    list2.PushBack('f');
+    list2.PushBack('g');
+    list2.PrintList();
+    list2.Delete('g');
+    list2.PrintRevList();
+    list2.PrintList();
 }

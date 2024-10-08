@@ -1,21 +1,19 @@
 #include <iostream>
 using namespace std;
 
-class ListNode {
-  private:
-    int data;
+template <typename T>
+struct ListNode {
+    T data;
     ListNode *next;
 
-  public:
     ListNode() : data(0), next(nullptr){};
-    ListNode(int a) : data(a), next(nullptr){};
-
-    friend class LinkedList;
+    ListNode(T a) : data(a), next(nullptr){};
 };
 
+template <typename T>
 class LinkedList {
   private:
-    ListNode *first;
+    ListNode<T> *first;
 
   public:
     LinkedList() : first(nullptr){};
@@ -23,7 +21,7 @@ class LinkedList {
     bool isEmpty() { return first == nullptr; }
 
     void PrintList() {
-        ListNode *current = first;
+        ListNode<T> *current = first;
         while (current != nullptr) {
             cout << current->data << " ";
             current = current->next;
@@ -31,15 +29,15 @@ class LinkedList {
         cout << "\n";
     };
 
-    void PushFront(int x) {
-        ListNode *node = new ListNode(x);
+    void PushFront(T x) {
+        ListNode<T> *node = new ListNode(x);
         node->next = first;
         first = node;
     };
 
-    void PushBack(int x) {
-        ListNode *node = new ListNode(x);
-        ListNode *current = first;
+    void PushBack(T x) {
+        ListNode<T> *node = new ListNode(x);
+        ListNode<T> *current = first;
 
         if (isEmpty()) {
             node->next = first;
@@ -52,9 +50,9 @@ class LinkedList {
         }
     };
 
-    int PopFront() {
-        ListNode *node = first;
-        int value = -1;
+    T PopFront() {
+        ListNode<T> *node = first;
+        T value = -1;
 
         if (isEmpty()) {
             cout << "Nothing in list!" << endl;
@@ -66,9 +64,9 @@ class LinkedList {
         return value;
     };
 
-    int PopBack() {
-        ListNode *previous = first;
-        int value = -1;
+    T PopBack() {
+        ListNode<T> *previous = first;
+        T value = -1;
 
         if (isEmpty()) {
             cout << "Nothing in list!" << endl;
@@ -87,9 +85,9 @@ class LinkedList {
         return value;
     };
 
-    void Delete(int x) { // modify
-        ListNode *previous = nullptr;
-        ListNode *current = first;
+    void Delete(T x) { // modify
+        ListNode<T> *previous = nullptr;
+        ListNode<T> *current = first;
 
         while (current != nullptr && current->data != x) {
             previous = current;
@@ -112,7 +110,7 @@ class LinkedList {
     };
     
     void Clear() {
-        ListNode *current = first;
+        ListNode<T> *current = first;
 
         while (current != nullptr) {
             first = first->next;
@@ -127,7 +125,7 @@ class LinkedList {
         }
     };
 
-    void Append(LinkedList *l2) {
+    void Append(LinkedList<T> *l2) {
         while (!l2->isEmpty()) {
             this->PushBack(l2->PopFront());
         }
@@ -137,9 +135,9 @@ class LinkedList {
         if (isEmpty() || first->next == nullptr) {
             return;
         } else {
-            ListNode *previous = nullptr;
-            ListNode *current = first;
-            ListNode *preceding = nullptr;
+            ListNode<T> *previous = nullptr;
+            ListNode<T> *current = first;
+            ListNode<T> *preceding = first->next;
 
             while (current != nullptr) {
                 preceding = current->next;
@@ -153,8 +151,9 @@ class LinkedList {
 };
 int main(void) {
 
-    LinkedList list;     // 建立LinkedList的object
-    LinkedList list1;    // 建立LinkedList的object
+    LinkedList<int> list;     // 建立LinkedList的object
+    LinkedList<int> list1;    // 建立LinkedList的object
+    LinkedList<char> list2;   // char LinkedList
     list.PrintList();    // 目前list是空的
     list.Delete(4);      // list是空的, 沒有4
     list.PushBack(5);   // list: 5
@@ -192,4 +191,17 @@ int main(void) {
     list.Delete(8);      // delete unknow
     list.PrintList();    // 印出: 9 5 3
     list1.PrintList();    // 印出:
+    
+    list2.PushFront('a');
+    list2.PushBack('z');
+    list2.PrintList();
+    list2.Delete('y');
+    list2.Clear();
+    list2.PushFront('e');
+    list2.PushBack('f');
+    list2.PushBack('g');
+    list2.PrintList();
+    list2.Delete('g');
+    list2.Reverse();
+    list2.PrintList();
 }

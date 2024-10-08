@@ -1,22 +1,20 @@
 #include <iostream>
 using namespace std;
 
-class ListNode {
-  private:
-    int data;
+template <typename T>
+struct ListNode {
+    T data;
     ListNode *next;
 
-  public:
     ListNode() : data(0), next(nullptr){};
-    ListNode(int a) : data(a), next(nullptr){};
-
-    friend class CircularList;
+    ListNode(T a) : data(a), next(nullptr){};
 };
 
+template <typename T>
 class CircularList{
   private:
-    ListNode *head; // data is blank, first value in head->next->data
-    ListNode *rear;
+    ListNode<T> *head; // data is blank, first value in head->next->data
+    ListNode<T> *rear;
 
   public:
     CircularList() {
@@ -28,7 +26,7 @@ class CircularList{
     bool isEmpty() { return head->next == head; }
 
     void PrintList() {
-        ListNode *current = head->next;
+        ListNode<T> *current = head->next;
         while (current != head) {
             cout << current->data << " ";
             current = current->next;
@@ -36,8 +34,8 @@ class CircularList{
         cout << "\n";
     };
 
-    void PushFront(int x) {
-        ListNode *node = new ListNode(x);
+    void PushFront(T x) {
+        ListNode<T> *node = new ListNode(x);
 
         if (isEmpty()) {
             node->next = head;
@@ -49,17 +47,17 @@ class CircularList{
         }
     };
 
-    void PushBack(int x) {
-        ListNode *node = new ListNode(x);
+    void PushBack(T x) {
+        ListNode<T> *node = new ListNode(x);
 
         node->next = head;
         rear->next = node;
         rear = node;
     };
 
-    int PopFront() {
-        ListNode *node = head->next;
-        int value = -1;
+    T PopFront() {
+        ListNode<T> *node = head->next;
+        T value = -1;
 
         if (isEmpty()) {
             cout << "Nothing can Pop!" << endl;
@@ -76,10 +74,10 @@ class CircularList{
         return value;
     };
 
-    int PopBack() {
-        ListNode *node = rear;
-        ListNode *previous = head->next;
-        int value = -1;
+    T PopBack() {
+        ListNode<T> *node = rear;
+        ListNode<T> *previous = head->next;
+        T value = -1;
 
         if (isEmpty()) {
             cout << "Nothing can Pop!" << endl;
@@ -96,9 +94,9 @@ class CircularList{
         return value;
     };
 
-    void Delete(int x) {
-        ListNode *previous = head;
-        ListNode *current = head->next;
+    void Delete(T x) {
+        ListNode<T> *previous = head;
+        ListNode<T> *current = head->next;
 
         while (current != head && current->data != x) {
             previous = current;
@@ -120,7 +118,7 @@ class CircularList{
     };
 
     void Clear() {
-        ListNode *current = head->next;
+        ListNode<T> *current = head->next;
 
         while (current != head) {
             head->next = head->next->next;
@@ -137,7 +135,7 @@ class CircularList{
         }
     };
 
-    void Append(CircularList *l2) {
+    void Append(CircularList<T> *l2) {
         while (!l2->isEmpty()) {
             this->PushBack(l2->PopFront());
         }
@@ -147,9 +145,9 @@ class CircularList{
         if (isEmpty() || head->next == rear) {
             return;
         } else {
-            ListNode *previous = head;
-            ListNode *current = head->next;
-            ListNode *preceding = nullptr;
+            ListNode<T> *previous = head;
+            ListNode<T> *current = head->next;
+            ListNode<T> *preceding = nullptr;
             rear = head->next;
 
             // end with previous == head and current == head->next
@@ -164,8 +162,9 @@ class CircularList{
 };
 int main(void) {
 
-    CircularList list;   // 建立LinkedList的object
-    CircularList list1;  // 建立LinkedList的object
+    CircularList<int> list;   // 建立LinkedList的object
+    CircularList<int> list1;  // 建立LinkedList的object
+    CircularList<char> list2;
     list.PrintList();    // 目前list是空的
     list.Delete(4);      // list是空的, 沒有4
     list.PushBack(5);   // list: 5
@@ -204,4 +203,17 @@ int main(void) {
     list.PrintList();    // 印出: 9 5 3
     list1.PushFront(3); // list1: 3
     list1.PrintList();   // 印出: 3
+
+    list2.PushFront('a');
+    list2.PushBack('z');
+    list2.PrintList();
+    list2.Delete('y');
+    list2.Clear();
+    list2.PushFront('e');
+    list2.PushBack('f');
+    list2.PushBack('g');
+    list2.PrintList();
+    list2.Delete('g');
+    list2.Reverse();
+    list2.PrintList();
 }
