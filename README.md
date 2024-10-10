@@ -261,7 +261,9 @@ class Tree {
 `root` **<** `right child`
 
 > inference: `left child` **<** `right child`
+
 > inference: `root` **<** `each node of the right subtree`
+
 > inference: `root` **>** `each node of the left subtree`
 ### 為何需要平衡？*
 因為一顆樹的高度(深度)可以從logn到n-1，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
@@ -283,7 +285,9 @@ class Tree {
 `root` **<** `right child`
 
 > inference: `left child` **<** `right child`
+
 > inference: `root` **<** `each node of the right subtree`
+
 > inference: `root` **>** `each node of the left subtree`
 #### Heap rules:
 
