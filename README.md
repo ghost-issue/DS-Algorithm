@@ -270,14 +270,29 @@ class Tree {
 ### ADT
 ## Table
 ### 實現
-- [Hash Table(array)]()
+- [Hash Table(array+linear probing)]()
+- [Bloom Filter]()
 ### 結構
 主要由**Hash function** 和 **Collision 處理**組成
 - Collision的方法:
-    - Chaining: 讓每一個位置slot中維護一個linkedlist，形成一個個bucket
-    - Open Addressing
-        - Linear probing: h(k1) = h(k2), k1已經在slot中，就讓h(k2)+1依此類推
+    - Chaining: 讓每一個位置(slot)中維護一個linkedlist，形成一個個bucket
+    - Open Addressing(通常適用於不需要Delete)
+        - Linear probing: 假如h(k1) = h(k2), k1已經在slot中，就讓h(k2)+1依此類推
         - Double hashing(Rehashing): 具有兩個hash function, 沒發生collision就把值放入h1(k), 當發生collision時，就讓值放入h1(k) + h2(k)(**再發生h1(k) + h2(k) + h2(k)...**)
+### ADT
+```C++
+Template <typename T>
+class HashTable{
+    private:
+        string array[];
+    public:
+        HashTable(string array[]) : array(array){};
+
+        bool Lookup(T n);
+        void Insert(T n);
+        void Delete(T n); // 是否需要刪除功能
+}
+```
 ## Priority Queue
 ### 實現(結構可以使用Binary Tree或是(通常)Array)
 - [Max-Heap]()
