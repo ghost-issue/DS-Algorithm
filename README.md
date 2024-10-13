@@ -269,6 +269,15 @@ class Tree {
 因為一顆樹的高度(深度)可以從logn到n-1，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
 ### ADT
 ## Table
+### 實現
+- [Hash Table(array)]()
+### 結構
+主要由**Hash function** 和 **Collision 處理**組成
+- Collision的方法:
+    - Chaining: 讓每一個位置slot中維護一個linkedlist，形成一個個bucket
+    - Open Addressing
+        - Linear probing: h(k1) = h(k2), k1已經在slot中，就讓h(k2)+1依此類推
+        - Double hashing(Rehashing): 具有兩個hash function, 沒發生collision就把值放入h1(k), 當發生collision時，就讓值放入h1(k) + h2(k)(**再發生h1(k) + h2(k) + h2(k)...**)
 ## Priority Queue
 ### 實現(結構可以使用Binary Tree或是(通常)Array)
 - [Max-Heap]()
