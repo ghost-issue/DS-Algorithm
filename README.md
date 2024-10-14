@@ -268,6 +268,49 @@ class Tree {
 ### 為何需要平衡？*
 因為一顆樹的高度(深度)可以從logn到n-1，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
 ### ADT
+```C++
+template <typename T> 
+class Node {
+  private:
+    Node *parent;
+    Node *left;
+    Node *right;
+    int key;
+    T data;
+  public:
+    Node(int key, T data)
+        : parent(nullptr), left(nullptr), right(nullptr), key(key),
+          data(data){};
+
+    bool isNode(Node *node){ return (node != nullptr) ? true : false;}
+};
+
+template <typename T> 
+class BST {
+  private:
+    Node<T> *root;
+
+  public:
+    BST() : root(nullptr){};
+    BST(Node<T> *a) : root(a){}; // Can't use because Node is private
+
+    bool isEmpty() { return root == nullptr; };
+    Node<T>* Root() { return root; };
+    void Preorder(Node<T> *current);  // VLR
+    void Inorder(Node<T> *current);   // LVR, also sorting of BST
+    void Postorder(Node<T> *current); // LRV
+    void Levelorder();                // level0->leveln, left->right
+
+    // BST extensions
+    Node<T>* Min(Node<T> *current);
+    Node<T>* Max(Node<T> *current);
+    Node<T>* Predecessor(int key);
+    Node<T>* Successor(int key);
+    Node<T>* Search(int key);
+    void Insert(int key, T data);
+    void Delete(int key);
+};
+```
 ## Table
 ### 實現
 - [Hash Table(array+linear probing)]()
