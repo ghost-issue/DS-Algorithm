@@ -247,7 +247,7 @@ class Tree {
 - [Floyd-Warshall Algorithm]()
 ## Searching Tree
 ### 實現
-- [Binary Search Tree(BST)]()
+- [Binary Search Tree(BST)](/7_searchtree/BST.h)
 - **Balanced Binary Search Tree(BBST)**
     - [AVL Tree]()
     - [B-Tree]()
