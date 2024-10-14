@@ -194,7 +194,7 @@ class Node {
     Node() : parent(nullptr), left(nullptr), right(nullptr), data('0'){};
     Node(char s) : parent(nullptr), left(nullptr), right(nullptr), data(s){};
 
-    friend class Tree;
+    friend class Tree; // Can't use with Template
 };
 
 class Tree {
