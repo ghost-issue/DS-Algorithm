@@ -26,14 +26,14 @@ class BST {
     Node *root;
   public:
     BST() : root(nullptr){};
-    BST(Node *a) : root(a){};
+    //BST(Node *a) : root(a){}; // Can't use because Node is private
 
     bool isEmpty() { return root == nullptr; };
     Node* Root() { return root; };
     void Preorder(Node *current);  // VLR
     void Inorder(Node *current);   // LVR, also sorting of BST
     void Postorder(Node *current); // LRV
-    void Levelorder();                // level0->leveln, left->right
+    void Levelorder();             // level0->leveln, left->right
 
     // BST extension
     Node* Min(Node *current){
@@ -181,7 +181,7 @@ class BST {
                     root = current->left;
                     root->parent = nullptr;
                 }
-            } else{ // 2 subtree
+            } else{ // 2 subtrees
                 Node *previous = Predecessor(current->key);
 
                 if(isNode(previous)){
