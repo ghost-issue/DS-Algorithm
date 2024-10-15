@@ -7,7 +7,7 @@ struct ListNode {
     ListNode *next;
     ListNode *prev;
 
-    ListNode() : data(0), next(nullptr), prev(nullptr){};
+    ListNode() : data(), next(nullptr), prev(nullptr){};
     ListNode(T a) : data(a), next(nullptr), prev(nullptr){};
 };
 
@@ -19,9 +19,8 @@ class DoubleCircular {
 
   public:
     DoubleCircular() {
-        head->data = 0;
-        head->next = head; // error: core dumped
-        head->prev = head; // error: core dumped
+        head->next = head; // error: core dumped(missing ?)
+        head->prev = head; // error: core dumped(missing ?)
     };
 
     bool isEmpty() { return head->next == head && head->prev == head; }
@@ -44,7 +43,7 @@ class DoubleCircular {
         cout << "\n";
     };
 
-    void PushFront(T x) {
+    void PushFront(const T &x) {
         ListNode<T> *node = new ListNode(x);
 
         node->next = head->next;
@@ -53,7 +52,7 @@ class DoubleCircular {
         node->next->prev = node;
     };
 
-    void PushBack(T x) {
+    void PushBack(const T &x) {
         ListNode<T> *node = new ListNode(x);
 
         node->next = head;
@@ -92,7 +91,7 @@ class DoubleCircular {
         return value;
     };
 
-    void Delete(T x) {
+    void Delete(const T &x) {
         ListNode<T> *current = head->next;
 
         while (current != head && current->data != x) {
@@ -164,7 +163,7 @@ int main(void) {
     list.PopBack();     // list:
     list.PushFront(8);   // list: 8
     list.PopBack();      // list:
-    list.PushBack(3);    // list: 3
+    list.PushFront(3);    // list: 3
     list.PushFront(9);   // list: 9 3
     list.PrintList();     // 印出: 9 3
     list.Clear();         // 清空list
@@ -182,6 +181,26 @@ int main(void) {
     list1.PushFront(3);  // list1: 3
     list1.PrintList();    // 印出: 3
     
+    list.Clear();
+    list.PushBack(33);
+    // Test PopBack()
+    list.PopBack();
+    list.PopBack();
+    list.PopBack();
+    cout << "After PopBack, list: ";
+    list.PrintList();
+    list.PrintRevList();
+
+    list.Clear();
+    list.PushFront(33);
+    // Test PopFront()
+    list.PopFront();
+    list.PopFront();
+    list.PopFront();
+    cout << "After PopFront, list: ";
+    list.PrintList();
+    list.PrintRevList();
+
     list2.PushFront('a');
     list2.PushBack('z');
     list2.PrintList();

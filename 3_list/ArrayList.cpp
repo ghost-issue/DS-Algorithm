@@ -10,7 +10,7 @@ class ArrayList{
         void DoubleCapacity();
     public:
         ArrayList<T>() : capacity(5), length(0){
-            array = new T[capacity];
+            array = new T[capacity]();
         };
 
         bool isEmpty();
@@ -30,7 +30,7 @@ template <typename T>
 void ArrayList<T>::DoubleCapacity(){
     T *oldArray = array;
     capacity = 2 * capacity;
-    array = new T[capacity];
+    array = new T[capacity]();
 
     for(int i = 0; i < length; i++){
         array[i] = oldArray[i];
@@ -54,7 +54,7 @@ template <typename T>
 void ArrayList<T>::PrintList(){
     int i = 0;
 
-    while(array[i] != 0){
+    while(i < length){
         cout << array[i] << " ";
         i++;
     }
@@ -88,7 +88,7 @@ void ArrayList<T>::PushBack(const T &x){
 }
 
 template <typename T>
-T ArrayList<T>::PopFront(){
+T ArrayList<T>::PopFront(){ //err
     T value = -1;
 
     if(isEmpty()){
@@ -128,7 +128,7 @@ void ArrayList<T>::Delete(const T &x){
     
     if(isEmpty()){
         cout << "EmptyList" << endl;
-    } else if(array[i] == 0){
+    } else if(i >= length){
         cout << x << " is not in list" << endl;
     } else{
         while(i < length){
@@ -145,13 +145,13 @@ void ArrayList<T>::Clear(){
     length = 0;
     T *oldArray = array;
     delete [] oldArray;
-    array = new T[capacity];
+    array = new T[capacity]();
 }
 
 template <typename T>
 void ArrayList<T>::Append(ArrayList<T> *l2){
     int i=0;
-    while(l2->array[i] != 0){
+    while(i < l2->length){
         if(isFull()){
             cout << "Double list Capacity!" << endl;
             DoubleCapacity();
@@ -226,6 +226,24 @@ int main(){
 
     ls1.Append(&ls2);
     cout << "After Append ls2 to ls1, ls1: ";
+    ls1.PrintList();
+
+    ls1.Clear();
+    ls1.PushBack(33);
+    // Test PopBack()
+    ls1.PopBack();
+    ls1.PopBack();
+    ls1.PopBack();
+    cout << "After PopBack, ls1: ";
+    ls1.PrintList();
+
+    ls1.Clear();
+    ls1.PushFront(33);
+    // Test PopFront()
+    ls1.PopFront();
+    ls1.PopFront();
+    ls1.PopFront();
+    cout << "After PopFront, ls1: ";
     ls1.PrintList();
 
     ls3.PushBack('a');

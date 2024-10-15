@@ -6,7 +6,7 @@ struct ListNode {
     T data;
     ListNode *next;
 
-    ListNode() : data(0), next(nullptr){};
+    ListNode() : data(), next(nullptr){};
     ListNode(T a) : data(a), next(nullptr){};
 };
 
@@ -192,6 +192,24 @@ int main(void) {
     list.PrintList();    // 印出: 9 5 3
     list1.PrintList();    // 印出:
     
+    list.Clear();
+    list.PushBack(33);
+    // Test PopBack()
+    list.PopBack();
+    list.PopBack();
+    list.PopBack();
+    cout << "After PopBack, list: ";
+    list.PrintList();
+
+    list.Clear();
+    list.PushFront(33);
+    // Test PopFront()
+    list.PopFront();
+    list.PopFront();
+    list.PopFront();
+    cout << "After PopFront, list: ";
+    list.PrintList();
+
     list2.PushFront('a');
     list2.PushBack('z');
     list2.PrintList();

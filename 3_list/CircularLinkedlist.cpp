@@ -6,7 +6,7 @@ struct ListNode {
     T data;
     ListNode *next;
 
-    ListNode() : data(0), next(nullptr){};
+    ListNode() : data(), next(nullptr){};
     ListNode(T a) : data(a), next(nullptr){};
 };
 
@@ -18,7 +18,6 @@ class CircularList{
 
   public:
     CircularList() {
-        head->data = 0;
         head->next = head; // error: core dumped
         rear = head;
     };
@@ -34,7 +33,7 @@ class CircularList{
         cout << "\n";
     };
 
-    void PushFront(T x) {
+    void PushFront(const T &x) {
         ListNode<T> *node = new ListNode(x);
 
         if (isEmpty()) {
@@ -47,7 +46,7 @@ class CircularList{
         }
     };
 
-    void PushBack(T x) {
+    void PushBack(const T &x) {
         ListNode<T> *node = new ListNode(x);
 
         node->next = head;
@@ -94,7 +93,7 @@ class CircularList{
         return value;
     };
 
-    void Delete(T x) {
+    void Delete(const T &x) {
         ListNode<T> *previous = head;
         ListNode<T> *current = head->next;
 
@@ -203,6 +202,24 @@ int main(void) {
     list.PrintList();    // 印出: 9 5 3
     list1.PushFront(3); // list1: 3
     list1.PrintList();   // 印出: 3
+
+    list.Clear();
+    list.PushBack(33);
+    // Test PopBack()
+    list.PopBack();
+    list.PopBack();
+    list.PopBack();
+    cout << "After PopBack, list: ";
+    list.PrintList();
+
+    list.Clear();
+    list.PushFront(33);
+    // Test PopFront()
+    list.PopFront();
+    list.PopFront();
+    list.PopFront();
+    cout << "After PopFront, list: ";
+    list.PrintList();
 
     list2.PushFront('a');
     list2.PushBack('z');
