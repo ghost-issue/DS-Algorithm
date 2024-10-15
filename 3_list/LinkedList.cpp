@@ -29,13 +29,13 @@ class LinkedList {
         cout << "\n";
     };
 
-    void PushFront(T x) {
+    void PushFront(const T &x) {
         ListNode<T> *node = new ListNode(x);
         node->next = first;
         first = node;
     };
 
-    void PushBack(T x) {
+    void PushBack(const T &x) {
         ListNode<T> *node = new ListNode(x);
         ListNode<T> *current = first;
 
@@ -85,7 +85,7 @@ class LinkedList {
         return value;
     };
 
-    void Delete(T x) { // modify
+    void Delete(const T &x) { // modify
         ListNode<T> *previous = nullptr;
         ListNode<T> *current = first;
 

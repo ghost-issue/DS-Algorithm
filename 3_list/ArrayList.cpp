@@ -88,7 +88,7 @@ void ArrayList<T>::PushBack(const T &x){
 }
 
 template <typename T>
-T ArrayList<T>::PopFront(){ //err
+T ArrayList<T>::PopFront(){
     T value = -1;
 
     if(isEmpty()){
