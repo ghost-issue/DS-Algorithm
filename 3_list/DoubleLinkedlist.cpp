@@ -19,7 +19,7 @@ class DoubleCircular {
 
   public:
     DoubleCircular() {
-        head->next = head; // error: core dumped(missing ?)
+        head->next = head; // error: core dumped(missing ? No construct more then core dumped)
         head->prev = head; // error: core dumped(missing ?)
     };
 
@@ -44,7 +44,7 @@ class DoubleCircular {
     };
 
     void PushFront(const T &x) {
-        ListNode<T> *node = new ListNode(x);
+        ListNode<T> *node = new ListNode<T>(x);
 
         node->next = head->next;
         node->prev = head;
@@ -53,7 +53,7 @@ class DoubleCircular {
     };
 
     void PushBack(const T &x) {
-        ListNode<T> *node = new ListNode(x);
+        ListNode<T> *node = new ListNode<T>(x);
 
         node->next = head;
         node->prev = head->prev;

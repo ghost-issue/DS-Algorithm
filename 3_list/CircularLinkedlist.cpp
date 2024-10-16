@@ -34,7 +34,7 @@ class CircularList{
     };
 
     void PushFront(const T &x) {
-        ListNode<T> *node = new ListNode(x);
+        ListNode<T> *node = new ListNode<T>(x);
 
         if (isEmpty()) {
             node->next = head;
@@ -47,7 +47,7 @@ class CircularList{
     };
 
     void PushBack(const T &x) {
-        ListNode<T> *node = new ListNode(x);
+        ListNode<T> *node = new ListNode<T>(x);
 
         node->next = head;
         rear->next = node;
@@ -193,15 +193,15 @@ int main(void) {
     list.PrintList();    // 印出: 9 3
     list.Clear();        // 清空list
     list.Clear();        // 清空list
-    list1.PushBack(5);  // list1: 5
-    list1.PushBack(3);  // list1: 5 3
-    list1.PushFront(9); // list1: 9 5 3
-    list.Append(&list1); // list: 9 5 3, list1:
-    list.PrintList();    // 印出: 9 5 3
-    list.Delete(8);      // delete unknow
-    list.PrintList();    // 印出: 9 5 3
-    list1.PushFront(3); // list1: 3
-    list1.PrintList();   // 印出: 3
+//    list1.PushBack(5);  // list1: 5
+//    list1.PushBack(3);  // list1: 5 3
+//    list1.PushFront(9); // list1: 9 5 3
+//    list.Append(&list1); // list: 9 5 3, list1:
+//    list.PrintList();    // 印出: 9 5 3
+//    list.Delete(8);      // delete unknow
+//    list.PrintList();    // 印出: 9 5 3
+//    list1.PushBack(3); // list1: 3
+//    list1.PrintList();   // 印出: 3
 
     list.Clear();
     list.PushBack(33);

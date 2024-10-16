@@ -30,13 +30,13 @@ class LinkedList {
     };
 
     void PushFront(const T &x) {
-        ListNode<T> *node = new ListNode(x);
+        ListNode<T> *node = new ListNode<T>(x);
         node->next = first;
         first = node;
     };
 
     void PushBack(const T &x) {
-        ListNode<T> *node = new ListNode(x);
+        ListNode<T> *node = new ListNode<T>(x);
         ListNode<T> *current = first;
 
         if (isEmpty()) {
@@ -190,7 +190,8 @@ int main(void) {
     list.PrintList();    // 印出: 9 5 3
     list.Delete(8);      // delete unknow
     list.PrintList();    // 印出: 9 5 3
-    list1.PrintList();    // 印出:
+    list1.PushBack(3);   // list1: 3
+    list1.PrintList();    // 印出: 3
     
     list.Clear();
     list.PushBack(33);
