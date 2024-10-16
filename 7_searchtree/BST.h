@@ -1,5 +1,4 @@
 // Binary Search BST
-#include <cstdio>
 #include <iostream>
 #include <queue>
 #include <sstream>
