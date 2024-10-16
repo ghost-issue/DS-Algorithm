@@ -72,8 +72,10 @@ struct Dog{
   - base case: nullptr
 - [Circularly Linked list](/3_list/CircularLinkedlist.cpp)
   - base case: head
+> Random Core dumped
 - [Doubly Linked list(Circular)](/3_list/DoubleLinkedlist.cpp)
   - base case: head
+> Random Core dumped
 
 > 畫出圖形較好理解。*
 >
