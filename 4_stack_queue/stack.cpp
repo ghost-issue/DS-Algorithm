@@ -23,7 +23,7 @@ class Stack{
 
         T Top() {
             if(isEmpty()){
-                cout << "Nothing on Top!" << endl;
+                cerr << "Nothing on Top!" << endl;
                 return -1;
             } else{
                 return top -> data;
@@ -45,11 +45,11 @@ class Stack{
 
         T Pop(){
             Node *current = top;
-            T value;
+            T value = -1;
 
             if(isEmpty()){
                 cout << "Nothing can Pop!" << endl;
-                return -1;
+                return value;
             } else{
                 value = top -> data;
                 top = top -> next; 
@@ -107,6 +107,7 @@ int main(){
     a1.Clear();
     a1.listStack();
     a1.Clear();
+    cout << a2.Top() << endl;
     a2.Push('a');
     a2.Push('b');
     a2.Push('c');
