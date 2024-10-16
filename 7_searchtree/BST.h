@@ -14,11 +14,12 @@ class BST {
         Node *left;
         Node *right;
         int key;
+        int size;
         T data;
 
-        Node(int key, T data)
+        Node(int key, T data, int size=1)
             : parent(nullptr), left(nullptr), right(nullptr), key(key),
-              data(data){};
+              size(size), data(data){};
     };
     bool isNode(Node *node){ return (node != nullptr) ? true : false;}
 
@@ -135,6 +136,12 @@ class BST {
                 }
             }
         }
+
+        // size
+        while(isNode(current)){
+            ++(current->size);
+            current = current->parent;
+        }
     }
     void Delete(int key){
         Node *current = nullptr;
@@ -204,7 +211,13 @@ class BST {
                 }
             }
 
-            delete current;
+            // size
+            Node *tmp = current;
+            while(isNode(current)){
+                --(current->size);
+                current = current->parent;
+            }
+            delete tmp;
         }
     }
 };
@@ -213,7 +226,7 @@ class BST {
 template <typename T> 
 inline void BST<T>::Preorder(Node *current) {
     if (isNode(current)) {
-        cout << current->data << " ";
+        cout << current->data << " " << current->size << ", ";
         Preorder(current->left);
         Preorder(current->right);
     }
@@ -222,7 +235,7 @@ template <typename T>
 inline void BST<T>::Inorder(Node *current) {
     if (isNode(current)) {
         Inorder(current->left);
-        cout << current->data << " ";
+        cout << current->data << " " << current->size << ", ";
         Inorder(current->right);
     }
 };
@@ -231,7 +244,7 @@ inline void BST<T>::Postorder(Node *current) {
     if (isNode(current)) {
         Postorder(current->left);
         Postorder(current->right);
-        cout << current->data << " ";
+        cout << current->data << " " << current->size << ", ";
     }
 };
 template <typename T> 
@@ -243,7 +256,7 @@ inline void BST<T>::Levelorder() {
         Node *tmp = q.front();
         q.pop();
 
-        cout << tmp->data << " ";
+        cout << tmp->data << " " << tmp->size << ", ";
 
         if (tmp->left != nullptr) {
             q.push(tmp->left);
