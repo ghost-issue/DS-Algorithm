@@ -19,7 +19,7 @@ class DoubleCircular {
 
   public:
     DoubleCircular() {
-        head->next = head; // error: core dumped(missing ? No construct more then core dumped)
+        head->next = head; // error: core dumped(missing ? No. if construct more obj, core dumped)
         head->prev = head; // error: core dumped(missing ?)
     };
 
