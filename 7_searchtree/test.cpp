@@ -93,4 +93,8 @@ int main(){
     cout << endl;
     dragonball->Levelorder();
     cout << endl;
+    dragonball->Inorder(dragonball->RotateLeft(dragonball->Root()));
+    cout << endl;
+    dragonball->Levelorder();
+    cout << endl;
 }

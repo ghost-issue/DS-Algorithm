@@ -459,13 +459,93 @@ inline Node<T>* BST<T>::Rank(Node<T> *current, int i) {
 // Balance feature
 template <typename T>
 inline void BST<T>::RotateAt(Node<T> *current){
-
+    
 }
 template <typename T>
 inline Node<T>* BST<T>::RotateRight(Node<T> *current){
+    if(isNode(current) && isNode(current->left)){
+        Node<T> *parentN = current->left;
+        Node<T> *w = current->parent;
+        //Node<T> *x = parentN->left;
+        Node<T> *y = parentN->right;
+        //Node<T> *z = current->right;
 
+        // grand parent w
+        parentN->parent = current->parent;
+        if(isNode(w)){
+            if(w->left == current){
+                w->left = parentN;
+            } else{
+                w->right = parentN;
+            }
+        } else{
+            root = parentN;
+        }
+
+        // child y
+        current->left = parentN->right;
+        if(isNode(y)){
+            y->parent = current;
+        }
+
+        // current and parentN
+        parentN->right = current;
+        current->parent = parentN;
+
+        updateSize(current);
+        updateHeight(current);
+
+        return parentN;
+    } else{
+        if(!isNode(current)){
+            cout << "Node is NULL!!" << endl;
+        } else{
+            cout << "Node's left child is NULL!!" << endl;
+        }
+        return nullptr;
+    }
 }
 template <typename T>
 inline Node<T>* BST<T>::RotateLeft(Node<T> *current){
+    if(isNode(current) && isNode(current->right)){
+        Node<T> *parentN = current->right;
+        Node<T> *w = current->parent;
+        //Node<T> *x = current->left;
+        Node<T> *y = parentN->left;
+        //Node<T> *z = parentN->right;
 
+        // grand parent w
+        parentN->parent = current->parent;
+        if(isNode(w)){
+            if(w->left == current){
+                w->left = parentN;
+            } else{
+                w->right = parentN;
+            }
+        } else{
+            root = parentN;
+        }
+
+        // child y
+        current->right = parentN->left;
+        if(isNode(y)){
+            y->parent = current;
+        }
+
+        // current and parentN
+        parentN->left = current;
+        current->parent = parentN;
+
+        updateSize(current);
+        updateHeight(current);
+
+        return parentN;
+    } else{
+        if(!isNode(current)){
+            cout << "Node is NULL!!" << endl;
+        } else{
+            cout << "Node's left child is NULL!!" << endl;
+        }
+        return nullptr;
+    }
 }
