@@ -1,6 +1,5 @@
 #include <iostream>
 #include "BinaryTree.h"
-#include "BST.h"
 using namespace std;
 
 int main(){
