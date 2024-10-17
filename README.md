@@ -333,8 +333,8 @@ class BST {
     Node<T>* Search(int key);
     virtual void Insert(int key, T data); // for override
     virtual void Delete(int key); // for override
-    void AttachAsLS(Node<T> *current, BST<T> subtree);
-    void AttachAsRS(Node<T> *current, BST<T> subtree);
+    void AttachAsLS(Node<T> *current, BST<T> *&subtree); // only * copy pointer value(address)
+    void AttachAsRS(Node<T> *current, BST<T> *&subtree); // *& reference to pointer, can't modify pointer itself
     void Remove(Node<T> *current); // Remove subtree
     BST<T> *secede(Node<T> *current); // Remove subtree and return a subtree
     Node<T> *Rank(Node<T> *current, int i = 0);
