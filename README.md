@@ -77,6 +77,7 @@ struct Dog{
   - base case: head
 > Random Core dumped
 
+******
 > 畫出圖形較好理解。*
 >
 > 新增node到List: 先讓node指向list, 再調整list內部指向
@@ -134,7 +135,7 @@ class Stack {
             Node(T a) : data(a), next(nullptr){};
         };
 
-        Node<T> *top;
+        Node *top;
         int size;
     public:
         //constructor
@@ -166,8 +167,8 @@ class Queue {
             Node(T a) : data(a), next(nullptr){};
         };
 
-        Node<T> *first;
-        Node<T> *last;
+        Node *first;
+        Node *last;
     public:
         //constructor
         //destructor
@@ -196,7 +197,7 @@ class Node {
     Node() : parent(nullptr), left(nullptr), right(nullptr), data('0'){};
     Node(char s) : parent(nullptr), left(nullptr), right(nullptr), data(s){};
 
-    friend class Tree; // Can't use with Template
+    friend class Tree; // Can't use with Template, loss<T>
 };
 
 class Tree {
