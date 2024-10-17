@@ -269,32 +269,41 @@ class Tree {
 > inference: `root` **>** `each node of the left subtree`
 ### 為何需要平衡？*
 因為一顆樹的高度(深度)可以從logn到n-1，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
-### ADT
+### BST ADT
 ```C++
+// define
+template <typename T> class AVL;
+template <typename T> class RedBlack;
+template <typename T> class BTree;
+template <typename T> class BpTree;
+template <typename T> class kdTree;
+
 template <typename T> 
-class Node {
-  private:
+struct Node {
     Node *parent;
     Node *left;
     Node *right;
     int key;
+    int size; // node size = left subtree size + right subtree size + 1
+    int height; // node height(edges) = 1 + max(left child height, right child height)
     T data;
-  public:
-    Node(int key, T data)
-        : parent(nullptr), left(nullptr), right(nullptr), key(key),
-          data(data){};
 
-    bool isNode(Node *node){ return (node != nullptr) ? true : false;}
+    // 1 node: default size = 1, default height = 0(no edges)
+    Node(int key, T data, int size=1, int height=0)
+        : parent(nullptr), left(nullptr), right(nullptr), key(key),
+          size(size), height(height), data(data){};
 };
 
 template <typename T> 
 class BST {
   private:
     Node<T> *root;
+    bool isNode(Node<T> *node){ return (node != nullptr) ? true : false; }
+    int Height(Node<T> *node) { return (isNode(node)) ? node->height : -1; }
 
   public:
     BST() : root(nullptr){};
-    BST(Node<T> *a) : root(a){}; // Can't use because Node is private
+    BST(Node<T> *a) : root(a){};
 
     bool isEmpty() { return root == nullptr; };
     Node<T>* Root() { return root; };
@@ -303,16 +312,36 @@ class BST {
     void Postorder(Node<T> *current); // LRV
     void Levelorder();                // level0->leveln, left->right
 
+    // BBST friend and derive class(with template)
+    friend class AVL<T>;
+    friend class RedBlack<T>;
+    friend class BTree<T>; // B-Tree
+    friend class BpTree<T>; // B+Tree
+    friend class kdTree<T>;
+
     // BST extensions
     Node<T>* Min(Node<T> *current);
     Node<T>* Max(Node<T> *current);
     Node<T>* Predecessor(int key);
     Node<T>* Successor(int key);
     Node<T>* Search(int key);
-    void Insert(int key, T data);
-    void Delete(int key);
+    virtual void Insert(int key, T data); // for override
+    virtual void Delete(int key); // for override
+    void AttachAsLS(Node<T> *current, BST<T> subtree);
+    void AttachAsRS(Node<T> *current, BST<T> subtree);
+    void InsertAtL(Node<T> *current, const int &key, const T &data);
+    void InsertAtR(Node<T> *current, const int &key, const T &data);
+    void Remove(Node<T> *current); // Remove subtree
+    BST<T> *secede(Node<T> *current); // Remove subtree and return a subtree
+    Node<T> *Rank(Node<T> *current, int i = 0);
+    void updateHeight(Node<T> *current);
 };
 ```
+### AVL ADT
+### RedBlack ADT
+### B-Tree ADT
+### B+Tree ADT
+### kd-Tree ADT
 ## Table
 ### 實現
 - [Hash Table(array+linear probing)]()
