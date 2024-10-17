@@ -77,7 +77,8 @@ struct Dog{
   - base case: head
 > Random Core dumped
 
-******
+------
+
 > 畫出圖形較好理解。*
 >
 > 新增node到List: 先讓node指向list, 再調整list內部指向
