@@ -304,6 +304,8 @@ class BST {
     Node<T> *root;
     bool isNode(Node<T> *node){ return (node != nullptr) ? true : false; }
     int Height(Node<T> *node) { return (isNode(node)) ? node->height : -1; }
+    void updateHeight(Node<T> *current);
+    void updateSize(Node<T> *current);
 
   public:
     BST() : root(nullptr){};
@@ -333,12 +335,14 @@ class BST {
     virtual void Delete(int key); // for override
     void AttachAsLS(Node<T> *current, BST<T> subtree);
     void AttachAsRS(Node<T> *current, BST<T> subtree);
-    void InsertAtL(Node<T> *current, const int &key, const T &data);
-    void InsertAtR(Node<T> *current, const int &key, const T &data);
     void Remove(Node<T> *current); // Remove subtree
     BST<T> *secede(Node<T> *current); // Remove subtree and return a subtree
     Node<T> *Rank(Node<T> *current, int i = 0);
-    void updateHeight(Node<T> *current);
+
+    // Balance feature
+    void RotateAt(Node<T> *current); // Using Rotate Right and Rotate Left
+    Node<T> *RotateRight(Node<T> *current);
+    Node<T> *RotateLeft(Node<T> *current);
 };
 ```
 ### AVL ADT
