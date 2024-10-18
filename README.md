@@ -67,25 +67,25 @@ int test(){
 - Recursive **base case** is equal to **loop Invariant.**
 
 #### Recursive methods
-- 分而治之(divide-and-conquer): 把問題分成`n/c`的規模, `(n/c)/c` 依此類推
-- 減而治之(decrease-and-conquer): 把問題分成`n-c`的規模, `(n-c)-c` 依此類推
+- **分而治之(divide-and-conquer)**: 把問題分成`n/c`的規模, `(n/c)/c` 依此類推
+- **減而治之(decrease-and-conquer)**: 把問題分成`n-c`的規模, `(n-c)-c` 依此類推
 
 > c: constant, 某個常數值
 #### Recursive Analysis(分析算法正確性及時間複雜度)
-- 遞歸跟蹤(recursion trace): 畫圖推導
-- 遞歸方程式(recurrence equation): 公式推導(fib(n) = fib(n-1) + fib(n-2), ...)
+- **遞歸跟蹤(recursion trace)**: 畫圖推導
+- **遞歸方程式(recurrence equation)**: 公式推導(fib(n) = fib(n-1) + fib(n-2), ...)
 
 #### Recursive Algorithm 優化策略*
 ```
 // 所謂的空間換時間
 借助一定量的輔助空間,在各子問題求解之後,及時記錄下其對應的解答
 ```
-- tabulation: 自頂向下(recursive case -> base case), 調閱已有的答案記錄
-- memoization: 自底像上(base case -> recursive case), 記錄各個答案記錄直到原問題的解出現
+- **tabulation**: 自頂向下(recursive case -> base case), 調閱已有的答案記錄
+- **memoization**: 自底像上(base case -> recursive case), 記錄各個答案記錄直到原問題的解出現
 #### 尾遞歸tail recursion
-若遞歸呼叫在遞迴實例中恰好以最後一步操作的形式出現,則稱作尾遞歸(tail recursion)
+若遞歸呼叫(Recursive Call)在遞迴實例中恰好以最後一步操作的形式出現,則稱作尾遞歸(tail recursion)
 
-[reverse array](/2_introalg/reversearray_recursive.cpp)
+[reverse array](/2_introalg/reversearray_recursive.cpp),
 [reverse array(goto)](/2_introalg/reversearray_goto.cpp)
 ## Algorithm
 ### 什麼是算法？
