@@ -42,6 +42,8 @@ struct Dog{
     - array(連續的記憶體區塊)
     - linked list(鏈結資料結構)
 
+------
+
 ### little object in C++ *
 ```C++
 int test(){
@@ -51,12 +53,12 @@ int test(){
 ```
 
 - Memory Allocation:
- - obj1 : **stack** allocation(**Automatic**)
- - obj2 : **heap** allocation(**Dynamic** by manually)
+    - obj1 : **stack** allocation(**Automatic**)
+    - obj2 : **heap** allocation(**Dynamic** by manually)
 
 - Lifetime:
- - obj1 : If it goes **out of function scope**(test()), object is destroyed
- - obj2 : Object is destroyed by **delete obj2**(manually), if you forget delete, it results in a **memory leak**
+    - obj1 : If it goes **out of function scope**(test()), object is destroyed
+    - obj2 : Object is destroyed by **delete obj2**(manually), if you forget delete, it results in a **memory leak**
 
 
 ## Algorithm
