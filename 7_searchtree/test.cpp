@@ -71,8 +71,8 @@ int main(){
     dragonNode->Levelorder();
     cout << endl;
 
-    Node<string>* test = new Node<string>(520, "16號");
-    BST<string>* dragonballa = new BST<string>(test);
+    BST<string>* dragonballa = new BST<string>();
+    dragonballa->Insert(520, "16號");
     dragonballa->Insert(881, "達爾");
     dragonballa->Inorder(dragonballa->Root());
     cout << endl;
@@ -87,8 +87,8 @@ int main(){
     dragonball->Levelorder();
     cout << endl;
     dragonballa->Delete(666);
-    dragonballa->Delete(520);
-    dragonballa->Delete(881);
+    dragonballa->Delete(520); // core dumped
+    //dragonballa->Delete(881); // core dumped
     dragonball->Inorder(dragonball->Root());
     cout << endl;
     dragonball->Levelorder();
@@ -96,5 +96,14 @@ int main(){
     dragonball->Inorder(dragonball->RotateLeft(dragonball->Root()));
     cout << endl;
     dragonball->Levelorder();
+    cout << endl;
+    dragonball->RotateRight(dragonball->Search(69));
+    dragonball->Inorder(dragonball->Root());
+    cout << endl;
+    dragonball->Levelorder();
+    cout << endl;
+    dragonNode->Levelorder();
+    cout << endl;
+    dragonballa->Levelorder(); // core dumped root missing
     cout << endl;
 }

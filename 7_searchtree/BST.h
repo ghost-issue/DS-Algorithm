@@ -318,8 +318,6 @@ inline void BST<T>::Delete(const int &key) {
             }
         }
 
-        Node<T> *tmp = current;
-
         // height
         updateHeight(current);
 
@@ -332,7 +330,7 @@ inline void BST<T>::Delete(const int &key) {
         //    current = current->parent;
         //}
 
-        delete tmp;
+        delete current;
     }
 }
 template <typename T>
