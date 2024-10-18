@@ -9,7 +9,8 @@ using namespace std;
 
 template <typename T> class AVL;
 
-template <typename T> struct Node {
+template <typename T> 
+struct Node {
     Node *parent;
     Node *left;
     Node *right;
@@ -23,7 +24,8 @@ template <typename T> struct Node {
           height(height), data(data){};
 };
 
-template <typename T> class BST {
+template <typename T> 
+class BST {
   private:
     Node<T> *root;
     bool isNode(Node<T> *node) { return (node != nullptr) ? true : false; }

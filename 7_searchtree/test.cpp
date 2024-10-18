@@ -50,45 +50,46 @@ int main(){
     cout << endl;
     cout << dragonball->Rank(dragonball->Root(), 5)->data;
     cout << endl;
-    BST<string> *dragonNode = dragonball->Secede(dragonball->Search(888));
-    dragonNode->Inorder(dragonNode->Root());
+
+    BST<string> *dragonball2 = dragonball->Secede(dragonball->Search(888));
+    dragonball2->Inorder(dragonball2->Root());
     cout << endl;
-    dragonNode->Levelorder();
+    dragonball2->Levelorder();
     cout << endl;
     dragonball->Inorder(dragonball->Root());
     cout << endl;
     dragonball->Levelorder();
     cout << endl;
-    dragonNode->Insert(666, "西魯");
-    dragonNode->Insert(995, "撒旦");
-    dragonNode->Inorder(dragonNode->Root());
+    dragonball2->Insert(666, "西魯");
+    dragonball2->Insert(995, "撒旦");
+    dragonball2->Inorder(dragonball2->Root());
     cout << endl;
-    dragonNode->Levelorder();
+    dragonball2->Levelorder();
     cout << endl;
-    dragonNode->Remove(dragonNode->Search(520));
-    dragonNode->Inorder(dragonNode->Root());
+    dragonball2->Remove(dragonball2->Search(520));
+    dragonball2->Inorder(dragonball2->Root());
     cout << endl;
-    dragonNode->Levelorder();
+    dragonball2->Levelorder();
     cout << endl;
 
-    BST<string>* dragonballa = new BST<string>();
-    dragonballa->Insert(520, "16號");
-    dragonballa->Insert(881, "達爾");
-    dragonballa->Inorder(dragonballa->Root());
+    BST<string>* dragonball3 = new BST<string>();
+    dragonball3->Insert(520, "16號");
+    dragonball3->Insert(881, "達爾");
+    dragonball3->Inorder(dragonball3->Root());
     cout << endl;
-    dragonNode->AttachAsLS(dragonNode->Root(), dragonballa);
-    dragonNode->Inorder(dragonNode->Root());
+    dragonball2->AttachAsLS(dragonball2->Root(), dragonball3);
+    dragonball2->Inorder(dragonball2->Root());
     cout << endl;
-    dragonNode->Levelorder();
+    dragonball2->Levelorder();
     cout << endl;
-    dragonball->AttachAsRS(dragonball->Root(), dragonNode);
+    dragonball->AttachAsRS(dragonball->Root(), dragonball2);
     dragonball->Inorder(dragonball->Root());
     cout << endl;
     dragonball->Levelorder();
     cout << endl;
-    dragonballa->Delete(666);
-    dragonballa->Delete(520); // core dumped
-    //dragonballa->Delete(881); // core dumped
+    dragonball3->Delete(666);
+    dragonball3->Delete(520); // core dumped
+    //dragonball3->Delete(881); // core dumped
     dragonball->Inorder(dragonball->Root());
     cout << endl;
     dragonball->Levelorder();
@@ -102,8 +103,8 @@ int main(){
     cout << endl;
     dragonball->Levelorder();
     cout << endl;
-    dragonNode->Levelorder();
+    dragonball2->Levelorder();
     cout << endl;
-    dragonballa->Levelorder(); // core dumped root missing
+    dragonball3->Levelorder(); // core dumped root missing
     cout << endl;
 }
