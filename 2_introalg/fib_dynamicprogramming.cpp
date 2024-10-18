@@ -1,7 +1,9 @@
 #include <iostream>
 using namespace std;
 
-__int64_t fib(int n, __int64_t prev){
+// also call memoization
+// prev is reference
+__int64_t fib(int n, __int64_t &prev){
     if(n == 0){
         prev = 1; //fib[-1] = 1
         return 0; //fib[0] = 0

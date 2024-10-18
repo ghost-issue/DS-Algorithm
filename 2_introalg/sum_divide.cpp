@@ -1,13 +1,15 @@
 #include <iostream>
 using namespace std;
 
+// tail recursive? Not realy(+)
 int sum(int A[], int lo, int hi){
     int min;
     if(lo == hi)
         return A[lo];
-    else
+    else{
         min = (lo + hi) >> 1;
         return sum(A, lo, min)+sum(A, min+1, hi);
+    }
 }
 
 int main(void){
