@@ -333,6 +333,7 @@ class BST {
     Node<T>* Search(int key);
     virtual void Insert(int key, T data); // for override
     virtual void Delete(int key); // for override
+    //注意: 如果有樹中樹(使用了AttachAs), 刪除到小樹的root會造成core dumped
     void AttachAsLS(Node<T> *current, BST<T> *&subtree); // only * copy pointer value(address)
     void AttachAsRS(Node<T> *current, BST<T> *&subtree); // *& reference to pointer, can't modify pointer itself
     void Remove(Node<T> *current); // Remove subtree
