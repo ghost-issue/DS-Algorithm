@@ -301,6 +301,9 @@ class Tree {
 - [Binary Search Tree(BST)](/7_searchtree/BST.h)
 - **Balanced Binary Search Tree(BBST)**
     - [AVL Tree]()
+        - Balanced: **height**
+        - Balanced factor: balFac(current) = height(current->left) - height(current->right)
+            - `-2 < balFac(current) < 2`
     - [B-Tree]()
     - [B+Tree]()
     - [Red-Black Tree]()
@@ -386,12 +389,35 @@ class BST {
     Node<T> *Rank(Node<T> *current, int i = 0);
 
     // Balance feature
-    void RotateAt(Node<T> *current); // Using Rotate Right and Rotate Left
+    virtual Node<T> *RotateAt(Node<T> *current); // Using Rotate Right and Rotate Left
     Node<T> *RotateRight(Node<T> *current);
     Node<T> *RotateLeft(Node<T> *current);
+    Node<T> *Connect34(); // 3+4 Tree, for RedBlack and AVL
+    /* Part of Tree: {T0, a, T1, b, T2, c, T3}
+     * T: subtree
+     * a, b, c: Node
+     * 
+     *         b
+     *    a         c
+     * T0   T1   T2   T3
+     */
 };
 ```
 ### AVL ADT
+```C++
+#define Balanced(x) (Height(x->left) == Height(x->right))
+#define BalFac(x) (Height(x->left) - Height(x->right))
+#define avlBalanced(x) ((-2 < BalFac(x)) && (BalFac(x) < 2))
+
+
+template <typename T> 
+class AVL : public BST<T> {
+  public:
+    void Insert(const int &key, const T &data) override;
+    void Delete(const int &key) override;
+    Node<T> *RotateAt(Node<T> *current) override;
+};
+```
 ### RedBlack ADT
 ### B-Tree ADT
 ### B+Tree ADT
