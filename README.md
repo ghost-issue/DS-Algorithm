@@ -42,6 +42,23 @@ struct Dog{
     - array(連續的記憶體區塊)
     - linked list(鏈結資料結構)
 
+### little object in C++ *
+```C++
+int test(){
+    obj obj1;
+    obj *obj2 = new obj();
+}
+```
+
+- Memory Allocation:
+ - obj1 : **stack** allocation(**Automatic**)
+ - obj2 : **heap** allocation(**Dynamic** by manually)
+
+- Lifetime:
+ - obj1 : If it goes **out of function scope**(test()), object is destroyed
+ - obj2 : Object is destroyed by **delete obj2**(manually), if you forget delete, it results in a **memory leak**
+
+
 ## Algorithm
 ### 什麼是算法？
 **找到問題的規律,提取出通用性方法，讓它可以被機械式執行, 這個通用性方法就稱為算法。**
