@@ -53,7 +53,7 @@ int test(){
 ```
 
 - Memory Allocation:
-    - obj1 : **stack** allocation(**Automatic**)
+    - obj1 : **stack** allocation(**Automatic** by function)
     - obj2 : **heap** allocation(**Dynamic** by manually)
 
 - Lifetime:
