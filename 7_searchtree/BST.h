@@ -1,10 +1,6 @@
 // Binary Search BST
 #include <iostream>
 #include <queue>
-/*#define tallerChild(node) ( \
- *    
- * ) \
- */
 using namespace std;
 
 template <typename T> class AVL;
@@ -71,7 +67,7 @@ class BST {
     Node<T> *Successor(const int &key);
     Node<T> *Search(const int &key);
     virtual void Insert(const int &key, const T &data);
-    virtual void Delete(const int &key);
+    virtual bool Delete(const int &key);
     void AttachAsLS(Node<T> *current, BST<T> *&subtree);
     void AttachAsRS(Node<T> *current, BST<T> *&subtree);
     void Remove(Node<T> *current); // Remove subtree
@@ -79,9 +75,18 @@ class BST {
     Node<T> *Rank(Node<T> *current, int i = 0);
 
     // Balance feature
-    void RotateAt(Node<T> *current); // Use Rotate Right and Rotate Left
+    virtual Node<T> *RotateAt(Node<T> *current); // Use Rotate Right and Rotate Left
     Node<T> *RotateRight(Node<T> *current);
     Node<T> *RotateLeft(Node<T> *current);
+    Node<T> *Connect34(); // 3+4 Tree, for RedBlack and AVL
+    /* Part of Tree: {T0, a, T1, b, T2, c, T3}
+     * T: subtree
+     * a, b, c: Node
+     * 
+     *         b
+     *    a         c
+     * T0   T1   T2   T3
+     */
 };
 
 template <typename T> 
@@ -251,7 +256,7 @@ inline void BST<T>::Insert(const int &key, const T &data) {
 
 }
 template <typename T>
-inline void BST<T>::Delete(const int &key) {
+inline bool BST<T>::Delete(const int &key) {
     Node<T> *current = nullptr;
     current = Search(key);
 
@@ -333,6 +338,10 @@ inline void BST<T>::Delete(const int &key) {
         //}
 
         delete current;
+
+        return true;
+    } else{
+        return false;
     }
 }
 template <typename T>
@@ -457,10 +466,6 @@ inline Node<T>* BST<T>::Rank(Node<T> *current, int i) {
 }
 
 // Balance feature
-template <typename T>
-inline void BST<T>::RotateAt(Node<T> *current){
-    
-}
 template <typename T>
 inline Node<T>* BST<T>::RotateRight(Node<T> *current){
     if(isNode(current) && isNode(current->left)){
