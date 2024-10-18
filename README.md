@@ -1,6 +1,6 @@
 # 資料結構與算法 筆記 
 > Code wrote by C++
-## 從數學(Math)到計算機科學(CS)，都離不開抽象(Abstract)。
+## 從數學(Math)到計算科學(Computing Science)，都離不開一層層的抽象(Abstract)。
 ## Contents
 - [簡介(Intro)](#Introduction)
 - [算法(Algorithm)](#Algorithm)
