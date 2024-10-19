@@ -1,7 +1,7 @@
-#include "BST.h"
 #ifndef AVL_H
 #define AVL_H
 
+#include "BST.h"
 #define Balanced(x) (Height(x->left) == Height(x->right))
 #define BalFac(x) (Height(x->left) - Height(x->right))
 #define avlBalanced(x) ((-2 < BalFac(x)) && (BalFac(x) < 2))
