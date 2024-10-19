@@ -3,12 +3,12 @@ using namespace std;
 
 template <typename T>
 void AVL<T>::Insert(const int &key, const T &data) {
-    if (!isNode(this->Search(key))) {
-        Node<T> *current = this->root;
+    if (!isNode(Search(key))) {
+        Node<T> *current = root;
         Node<T> *newNode = new Node<T>(key, data);
 
-        if (!isNode(this->root)) {
-            this->root = newNode;
+        if (!isNode(root)) {
+            root = newNode;
         }
 
         // insert
@@ -55,7 +55,7 @@ void AVL<T>::Insert(const int &key, const T &data) {
 template <typename T>
 bool AVL<T>::Delete(const int &key) {
     Node<T> *current = nullptr;
-    current = this->Search(key);
+    current = Search(key);
 
     if (isNode(current)) {
         if (!isNode(current->left) and
@@ -81,8 +81,8 @@ bool AVL<T>::Delete(const int &key) {
                 }
 
             } else {
-                this->root = current->right;
-                this->root->parent = nullptr;
+                root = current->right;
+                root->parent = nullptr;
             }
         } else if (!isNode(current->right)) { // 1 left subtree
             if (isNode(current->parent)) {
@@ -95,8 +95,8 @@ bool AVL<T>::Delete(const int &key) {
                 }
 
             } else {
-                this->root = current->left;
-                this->root->parent = nullptr;
+                root = current->left;
+                root->parent = nullptr;
             }
         } else { // 2 subtrees
             Node<T> *previous = Predecessor(current->key);
