@@ -1,9 +1,8 @@
-#include <iostream>
-#include <string>
 #include "AVL.h"
+#include <string>
 using namespace std;
 
-int main(){
+int main() {
     BST<string> *dragonball = new AVL<string>();
     dragonball->Insert(513, "比克");
     dragonball->Insert(8, "龜");
@@ -20,5 +19,51 @@ int main(){
     dragonball->Inorder(dragonball->Root());
     cout << endl;
     dragonball->Levelorder();
+    cout << endl;
+    cout << dragonball->Root()->data << endl;
+    cout << dragonball->Max(dragonball->Root())->data << endl;
+    cout << dragonball->Min(dragonball->Root())->data << endl;
+    cout << dragonball->Search(999)->data << endl;
+    //cout << dragonball->Search(998)->data << endl;
+    cout << dragonball->Search(79)->data << endl;
+    cout << dragonball->Successor(666)->data << endl;
+    cout << dragonball->Successor(513)->data << endl;
+    cout << dragonball->Predecessor(513)->data << endl;
+    cout << dragonball->Predecessor(79)->data << endl;
+    cout << dragonball->Successor(79)->data << endl;
+    cout << dragonball->Successor(69)->data << endl;
+    dragonball->Delete(666);
+    dragonball->Delete(667);
+    dragonball->Delete(513);
+    dragonball->Delete(79);
+    cout << dragonball->Search(999)->data << endl;
+    dragonball->Inorder(dragonball->Root());
+    cout << endl;
+    dragonball->Levelorder();
+    cout << endl;
+    cout << dragonball->Rank(dragonball->Root(), 7)->data;
+    cout << endl;
+    cout << dragonball->Rank(dragonball->Root(), 5)->data;
+    cout << endl;
+
+    BST<string> *dragonball2 = dragonball->Secede(dragonball->Search(888));
+    dragonball2->Inorder(dragonball2->Root());
+    cout << endl;
+    dragonball2->Levelorder();
+    cout << endl;
+    dragonball->Inorder(dragonball->Root());
+    cout << endl;
+    dragonball->Levelorder();
+    cout << endl;
+    dragonball2->Insert(666, "西魯");
+    dragonball2->Insert(995, "撒旦");
+    dragonball2->Inorder(dragonball2->Root());
+    cout << endl;
+    dragonball2->Levelorder();
+    cout << endl;
+    dragonball2->Remove(dragonball2->Search(999));
+    dragonball2->Inorder(dragonball2->Root());
+    cout << endl;
+    dragonball2->Levelorder();
     cout << endl;
 }
