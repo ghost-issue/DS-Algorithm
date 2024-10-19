@@ -301,6 +301,9 @@ class Tree {
 - [Binary Search Tree(BST)](/7_searchtree/BST.h)
 - **Balanced Binary Search Tree(BBST)**
     - [AVL Tree]()
+        - Rotate methods:
+            - **2+3 Tree** structure {T0, p, T1, c, T2}
+            - **3+4 Tree** structure {T0, a, T1, b, T2, c, T3}
         - Balanced: **height**
         - Balanced factor: balFac(current) = height(current->left) - height(current->right)
             - `-2 < balFac(current) < 2`
@@ -389,14 +392,27 @@ class BST {
     Node<T> *Rank(Node<T> *current, int i = 0);
 
     // Balance feature
-    virtual Node<T> *RotateAt(Node<T> *current); // Using Rotate Right and Rotate Left
-    Node<T> *RotateRight(Node<T> *current);
-    Node<T> *RotateLeft(Node<T> *current);
-    Node<T> *Connect34(); // 3+4 Tree, for RedBlack and AVL
-    /* Part of Tree: {T0, a, T1, b, T2, c, T3}
+    Node<T> *RotateRight(Node<T> *current); // equal to 2+3 Tree
+    Node<T> *RotateLeft(Node<T> *current);  // equal to 2+3 Tree
+    Node<T> *Connect34(Node<T> *a, Node<T> *b, Node<T> *c, // 3+4 Tree, for RedBlack and AVL
+                        Node<T> *T0, Node<T> *T1, Node<T> *T2, Node<T> *T3);
+    Node<T> *Rotate34(Node<T> *child);
+    /* Tree Sequence: {T0, a, T1, b, T2, c, T3}
      * T: subtree
+     * g: grandparent, p: parent, c: child
+     *
+     *
+     * g, p, c -> a, b, c
      * a, b, c: Node
      * 
+     * (deleted and inserted x from child's node)
+     * unbalanced:
+     *    g(a)
+     * TO      p(b)
+     *      T1       c(c)   
+     *            T2    T3
+     * 
+     * balanced:
      *         b
      *    a         c
      * T0   T1   T2   T3
@@ -405,17 +421,16 @@ class BST {
 ```
 ### AVL ADT
 ```C++
-#define Balanced(x) (Height(x->left) == Height(x->right))
-#define BalFac(x) (Height(x->left) - Height(x->right))
-#define avlBalanced(x) ((-2 < BalFac(x)) && (BalFac(x) < 2))
-
-
 template <typename T> 
 class AVL : public BST<T> {
+  private:
+    bool Balanced(Node<T> *x){ return BST<T>::Height(x->left) == BST<T>::Height(x->right); }
+    int BalFac(Node<T> *x){ return BST<T>::Height(x->left) - BST<T>::Height(x->right); }
+    bool avlBalanced(Node<T> *x){ return (-2 < BalFac(x)) && (BalFac(x) < 2); }
   public:
     void Insert(const int &key, const T &data) override;
     void Delete(const int &key) override;
-    Node<T> *RotateAt(Node<T> *current) override;
+    Node<T> *RotateAt(Node<T> *current) override; // with RotateLeft and RotateRight
 };
 ```
 ### RedBlack ADT
