@@ -303,10 +303,12 @@ class Tree {
     - [AVL Tree]()
         - Rotate methods:
             - **2+3 Tree** structure {T0, p, T1, c, T2}
+                - depends on: avlBalanced, balFac
             - **3+4 Tree** structure {T0, a, T1, b, T2, c, T3}
+                - depends on: avlBalanced(why?)
         - Balanced: **height**
-        - Balanced factor: balFac(current) = height(current->left) - height(current->right)
-            - `-2 < balFac(current) < 2`
+        - Balanced factor: `balFac(current) = height(current->left) - height(current->right)`
+            - avlBalanced: `-2 < balFac(current) < 2`
     - [B-Tree]()
     - [B+Tree]()
     - [Red-Black Tree]()
@@ -344,6 +346,7 @@ struct Node {
     T data;
 
     // 1 node: default size = 1, default height = 0(no edges)
+    // 0 node: default size = 0, default height = -1(for AVL)
     Node(int key, T data, int size=1, int height=0)
         : parent(nullptr), left(nullptr), right(nullptr), key(key),
           size(size), height(height), data(data){};
@@ -353,10 +356,45 @@ template <typename T>
 class BST {
   private:
     Node<T> *root;
-    bool isNode(Node<T> *node){ return (node != nullptr) ? true : false; }
+    bool isNode(Node<T> *node) { return (node != nullptr) ? true : false; }
+    bool isRoot(Node<T> *node) { return isNode(node) ? (node->parent == nullptr) : false; }
+    bool isLChild(Node<T> *node) { return !isRoot(node) && (node->parent->left == node); } // this node is left child of its parent?
+    bool isRChild(Node<T> *node) { return !isRoot(node) && (node->parent->right == node); } // this node is right child of its parent?
+    bool hasParent(Node<T> *node) { return !isRoot(node); }
+    bool hasLChild(Node<T> *node) { return isNode(node->left); }
+    bool hasRChild(Node<T> *node) { return isNode(node->right); }
+    bool hasBothChild(Node<T> *node) { return hasLChild(node) && hasRChild(node); }
     int Height(Node<T> *node) { return (isNode(node)) ? node->height : -1; }
-    void updateHeight(Node<T> *current);
-    void updateSize(Node<T> *current);
+    int Size(Node<T> *node) { return (isNode(node)) ? node->size : 0; }
+    void updateHeight(Node<T> *current){
+        while (isNode(current)) {
+            current->height =
+                1 + max(Height(current->left), Height(current->right));
+            current = current->parent;
+        }
+    }
+    void updateSize(Node<T> *current){
+        while(isNode(current)) {
+            current->size =
+                1 + Size(current->left) + Size(current->right);
+            current = current->parent;
+        }
+    }
+    Node<T> *FromParentTo(Node<T> *child){
+        if(isNode(child)){
+            if(isRoot(child)){
+                return root;
+            } else{
+                if(isLChild(child)){
+                    return child->parent->left;
+                } else{
+                    return child->parent->right;
+                }
+            }
+        } else{
+            return nullptr;
+        }
+    }
 
   public:
     BST() : root(nullptr){};
@@ -384,7 +422,7 @@ class BST {
     Node<T>* Search(int key);
     virtual void Insert(int key, T data); // for override
     virtual void Delete(int key); // for override
-    //注意: 如果有樹中樹(使用了AttachAs), 刪除到小樹的root會造成core dumped
+    //注意: 如果有樹中樹(使用了AttachAs), 刪除到小樹的root, 再使用小樹會造成core dumped
     void AttachAsLS(Node<T> *current, BST<T> *&subtree); // only * copy pointer value(address)
     void AttachAsRS(Node<T> *current, BST<T> *&subtree); // *& reference to pointer, can modify pointer itself
     void Remove(Node<T> *current); // Remove subtree
@@ -396,7 +434,6 @@ class BST {
     Node<T> *RotateLeft(Node<T> *current);  // equal to 2+3 Tree
     Node<T> *Connect34(Node<T> *a, Node<T> *b, Node<T> *c, // 3+4 Tree, for RedBlack and AVL
                         Node<T> *T0, Node<T> *T1, Node<T> *T2, Node<T> *T3);
-    Node<T> *Rotate34(Node<T> *child);
     /* Tree Sequence: {T0, a, T1, b, T2, c, T3}
      * T: subtree
      * g: grandparent, p: parent, c: child
@@ -408,7 +445,7 @@ class BST {
      * (deleted and inserted x from child's node)
      * unbalanced:
      *    g(a)
-     * TO      p(b)
+     * T0      p(b)
      *      T1       c(c)   
      *            T2    T3
      * 
@@ -416,6 +453,33 @@ class BST {
      *         b
      *    a         c
      * T0   T1   T2   T3
+     *
+     *
+     * return b;
+     */
+
+    Node<T> *Connect23(Node<T> *p, Node<T> *c,  // 2+3 Tree, equal to RotateRight and RotateLeft
+                        Node<T> *T0, Node<T> *T1, Node<T> *T2);
+    /* Tree Sequence: {T0, p, T1, c, T2}
+     * T: subtree
+     * p: parent, c: child
+     *
+     *
+     * p, c: Node
+     * 
+     * (deleted and inserted x from child's node)
+     * unbalanced:
+     *    p
+     * T0       c
+     *      T1     T2
+     * 
+     * balanced(Rotate left):
+     *         c
+     *    p        T2
+     * T0   T1
+     *
+     *
+     * return c;
      */
 };
 ```
@@ -430,7 +494,7 @@ class AVL : public BST<T> {
   public:
     void Insert(const int &key, const T &data) override;
     void Delete(const int &key) override;
-    Node<T> *RotateAt(Node<T> *current) override; // with RotateLeft and RotateRight
+    Node<T> *RotateAt(Node<T> *current) override; // depends on (RotateLeft and RotateRight) or 2+3 Tree
 };
 ```
 ### RedBlack ADT
