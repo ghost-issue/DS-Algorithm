@@ -28,6 +28,13 @@ class BST {
   private:
     Node<T> *root;
     bool isNode(Node<T> *node) { return (node != nullptr) ? true : false; }
+    bool isRoot(Node<T> *node) { return isNode(node) ? (node->parent == nullptr) : false; }
+    bool isLChild(Node<T> *node) { return !isRoot(node) && (node->parent->left == node); } // this node is left child of its parent?
+    bool isRChild(Node<T> *node) { return !isRoot(node) && (node->parent->right == node); } // this node is right child of its parent?
+    bool hasParent(Node<T> *node) { return !isRoot(node); }
+    bool hasLChild(Node<T> *node) { return isNode(node->left); }
+    bool hasRChild(Node<T> *node) { return isNode(node->right); }
+    bool hasBothChild(Node<T> *node) { return hasLChild(node) && hasRChild(node); }
     int Height(Node<T> *node) { return (isNode(node)) ? node->height : -1; }
     int Size(Node<T> *node) { return (isNode(node)) ? node->size : 0; }
     void updateHeight(Node<T> *current){
@@ -42,6 +49,21 @@ class BST {
             current->size =
                 1 + Size(current->left) + Size(current->right);
             current = current->parent;
+        }
+    }
+    Node<T> *FromParentTo(Node<T> *child){
+        if(isNode(child)){
+            if(isRoot(child)){
+                return root;
+            } else{
+                if(isLChild(child)){
+                    return child->parent->left;
+                } else{
+                    return child->parent->right;
+                }
+            }
+        } else{
+            return nullptr;
         }
     }
 
@@ -82,7 +104,7 @@ class BST {
     Node<T> *RotateLeft(Node<T> *current);  // equal to 2+3 Tree
     Node<T> *Connect34(Node<T> *a, Node<T> *b, Node<T> *c, // 3+4 Tree, for RedBlack and AVL
                         Node<T> *T0, Node<T> *T1, Node<T> *T2, Node<T> *T3);
-    Node<T> *Rotate34(Node<T> *child);
+    Node<T> *Rotate34(Node<T> *c);
     /* Tree Sequence: {T0, a, T1, b, T2, c, T3}
      * T: subtree
      * g: grandparent, p: parent, c: child
@@ -94,7 +116,7 @@ class BST {
      * (deleted and inserted x from child's node)
      * unbalanced:
      *    g(a)
-     * TO      p(b)
+     * T0      p(b)
      *      T1       c(c)   
      *            T2    T3
      * 
@@ -102,10 +124,34 @@ class BST {
      *         b
      *    a         c
      * T0   T1   T2   T3
+     *
+     *
+     * return b;
      */
 
-    Node<T> *Connect23(); // equal to RotateRight and RotateLeft
-    Node<T> *Rotate23(Node<T> *p);
+    Node<T> *Connect23(Node<T> *p, Node<T> *c,  // 2+3 Tree, equal to RotateRight and RotateLeft
+                        Node<T> *T0, Node<T> *T1, Node<T> *T2);
+    /* Tree Sequence: {T0, p, T1, c, T2}
+     * T: subtree
+     * p: parent, c: child
+     *
+     *
+     * p, c: Node
+     * 
+     * (deleted and inserted x from child's node)
+     * unbalanced:
+     *    p
+     * T0       c
+     *      T1     T2
+     * 
+     * balanced(Rotate left):
+     *         c
+     *    p        T2
+     * T0   T1
+     *
+     *
+     * return c;
+     */
 };
 
 
@@ -603,9 +649,6 @@ inline Node<T>* BST<T>::Connect34(Node<T> *a, Node<T> *b, Node<T> *c,
             c->parent = b;
         }
 
-        if(!isNode(b->parent)){
-            root = b;
-        }
 
         updateSize(b);
         updateHeight(b);
@@ -614,7 +657,7 @@ inline Node<T>* BST<T>::Connect34(Node<T> *a, Node<T> *b, Node<T> *c,
     if(isNode(c)){
         c->left = T2;
 
-        if(isNode(T2)){
+        if(isNode(T2)){ 
             T2->parent = c;
         }
 
@@ -655,6 +698,46 @@ inline Node<T>* BST<T>::Rotate34(Node<T> *child){
     } else{
         return nullptr;
     }
+}
+
+// 2+3 Tree
+template <typename T>
+inline Node<T>* BST<T>::Connect23(Node<T> *p, Node<T> *c,
+                                Node<T> *T0, Node<T> *T1, Node<T> *T2){
+    // T0, T2 keep same place
+    if(isNode(c)){
+        if(isNode(p)){
+            c->parent = p->parent; 
+
+            if(c->key > p->key){
+                c->left = p;
+            } else{
+                c->right = p;
+            }
+        }
+
+        updateSize(c);
+        updateHeight(c);
+    }
+
+    if(isNode(p)){
+        p->parent = c;
+
+        if(isNode(T1)){
+            T1->parent = p;
+        }
+
+        if(p->left == c){
+            p->left = T1;                
+        } else{
+            p->right = T1;
+        }
+
+        updateSize(p);
+        updateHeight(p);
+    }
+
+    return c;
 }
 
 #endif

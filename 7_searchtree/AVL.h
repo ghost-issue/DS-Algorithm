@@ -14,7 +14,7 @@ class AVL : public BST<T> {
   public:
     void Insert(const int &key, const T &data) override;
     bool Delete(const int &key) override;
-    Node<T> *RotateAt(Node<T> *current);
+    Node<T> *RotateAt(Node<T> *current); // depends on (RotateLeft and RotateRight) or 2+3 Tree
     // Remove and Secede override with RotateAt
 };
 
@@ -49,11 +49,11 @@ inline void AVL<T>::Insert(const int &key, const T &data) {
         // size
         BST<T>::updateSize(current);
 
-        // check balanced until root
-        //while (BST<T>::isNode(current)) {
-        //    current = RotateAt(current);
-        //    current = current->parent;
-        //}
+        // check balanced by RotateAt
+        while (BST<T>::isNode(current)) {
+            current = RotateAt(current);
+            current = current->parent;
+        }
 
         // check balanced by 3+4 Tree
         while(BST<T>::isNode(current)) {
@@ -66,6 +66,8 @@ inline void AVL<T>::Insert(const int &key, const T &data) {
         }
 
     } else {
+        Node<T> *exist = BST<T>::Search(key);
+        exist->data = data;
         cout << key << " is already in tree!!" << endl;
     }
 }
@@ -147,21 +149,21 @@ inline bool AVL<T>::Delete(const int &key) {
 
         Node<T> *tmp = current;
 
-        // check balanced until root
-        //while (BST<T>::isNode(current)) {
-        //    current = RotateAt(current);
-        //    current = current->parent;
-        //}
+        // check balanced by RotateAt
+        while (BST<T>::isNode(current)) {
+            current = RotateAt(current);
+            current = current->parent;
+        }
 
         //check balanced by 3+4 Tree
-        while(BST<T>::isNode(current)) {
-            if(!avlBalanced(current)){
-                cout << "Rotate Nodes" << endl;
-                current = BST<T>::Rotate34(current);
-            } else{
-                current = current->parent;
-            }
-        }
+        //while(BST<T>::isNode(current)) {
+        //    if(!avlBalanced(current)){
+        //        cout << "Rotate Nodes" << endl;
+        //        current = BST<T>::Rotate34(current);
+        //    } else{
+        //        current = current->parent;
+        //    }
+        //}
 
         delete tmp;
 
@@ -177,9 +179,11 @@ inline Node<T>* AVL<T>::RotateAt(Node<T> *current) {
         cout << "Rotate Nodes" << endl;
 
         if (BalFac(current) > 0) { // decrease left, rotateRight
-            return BST<T>::RotateRight(current);
+            //return BST<T>::RotateRight(current);
+            return BST<T>::Connect23(current, current->left, current->left->left, current->left->right, current->right);
         } else { // decrease right, rotateLeft
-            return BST<T>::RotateLeft(current);
+            //return BST<T>::RotateLeft(current);
+            return BST<T>::Connect23(current, current->right, current->left, current->right->left, current->right->right);
         }
     } else{
         return current;
