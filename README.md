@@ -421,7 +421,7 @@ class BST {
     Node<T>* Successor(int key);
     Node<T>* Search(int key);
     virtual void Insert(int key, T data); // for override
-    virtual void Delete(int key); // for override
+    virtual bool Delete(int key); // for override
     //注意: 如果有樹中樹(使用了AttachAs), 刪除到小樹的root, 再使用小樹會造成core dumped
     void AttachAsLS(Node<T> *current, BST<T> *&subtree); // only * copy pointer value(address)
     void AttachAsRS(Node<T> *current, BST<T> *&subtree); // *& reference to pointer, can modify pointer itself
@@ -434,6 +434,7 @@ class BST {
     Node<T> *RotateLeft(Node<T> *current);  // equal to 2+3 Tree
     Node<T> *Connect34(Node<T> *a, Node<T> *b, Node<T> *c, // 3+4 Tree, for RedBlack and AVL
                         Node<T> *T0, Node<T> *T1, Node<T> *T2, Node<T> *T3);
+    Node<T> *Rotate34(Node<T> *c);
     /* Tree Sequence: {T0, a, T1, b, T2, c, T3}
      * T: subtree
      * g: grandparent, p: parent, c: child
@@ -491,9 +492,23 @@ class AVL : public BST<T> {
     bool Balanced(Node<T> *x){ return BST<T>::Height(x->left) == BST<T>::Height(x->right); }
     int BalFac(Node<T> *x){ return BST<T>::Height(x->left) - BST<T>::Height(x->right); }
     bool avlBalanced(Node<T> *x){ return (-2 < BalFac(x)) && (BalFac(x) < 2); }
+    Node<T> *tallerChild(Node<T> *x){
+        if(BalFac(x) > 0){
+            return x->left;
+        } else if(BalFac(x) < 0){
+            return x->right;
+        } else{
+            if(BST<T>::isLChild(x)){
+                return x->left;
+            } else{
+                return x->right;
+            }
+        }
+    }
+
   public:
     void Insert(const int &key, const T &data) override;
-    void Delete(const int &key) override;
+    bool Delete(const int &key) override;
     Node<T> *RotateAt(Node<T> *current) override; // depends on (RotateLeft and RotateRight) or 2+3 Tree
 };
 ```

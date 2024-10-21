@@ -28,7 +28,8 @@ class AVL : public BST<T> {
     void Insert(const int &key, const T &data) override;
     bool Delete(const int &key) override;
     Node<T> *RotateAt(Node<T> *current); // depends on (RotateLeft and RotateRight) or 2+3 Tree
-    // Remove and Secede override with RotateAt
+    //void Remove(Node<T> *current);
+    //AVL<T> *Secede(Node<T> *current);
 };
 
 template <typename T>
