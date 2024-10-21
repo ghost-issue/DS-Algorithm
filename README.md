@@ -1,5 +1,5 @@
 # 資料結構與算法 筆記 
-> Code wrote by C++
+> Code written by C++
 ## 從數學(Math)到計算科學(Computing Science)，都離不開一層層的抽象(Abstract)。
 ## Contents
 - [簡介(Intro)](#Introduction)
