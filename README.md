@@ -356,6 +356,8 @@ template <typename T>
 class BST {
   private:
     Node<T> *root;
+
+    // type predicate
     bool isNode(Node<T> *node) { return (node != nullptr) ? true : false; }
     bool isRoot(Node<T> *node) { return isNode(node) ? (node->parent == nullptr) : false; }
     bool isLChild(Node<T> *node) { return !isRoot(node) && (node->parent->left == node); } // this node is left child of its parent?
@@ -364,8 +366,8 @@ class BST {
     bool hasLChild(Node<T> *node) { return isNode(node->left); }
     bool hasRChild(Node<T> *node) { return isNode(node->right); }
     bool hasBothChild(Node<T> *node) { return hasLChild(node) && hasRChild(node); }
-    int Height(Node<T> *node) { return (isNode(node)) ? node->height : -1; }
-    int Size(Node<T> *node) { return (isNode(node)) ? node->size : 0; }
+    int Height(Node<T> *node) { return (isNode(node)) ? node->height : -1; } // Height() exist, Because of "0 node's default height".
+    int Size(Node<T> *node) { return (isNode(node)) ? node->size : 0; } // Size() exist, Because of "0 node's default size". (how about key and data?)
     void updateHeight(Node<T> *current){
         while (isNode(current)) {
             current->height =
@@ -380,19 +382,19 @@ class BST {
             current = current->parent;
         }
     }
-    Node<T> *FromParentTo(Node<T> *child){
+    void FromParentTo(Node<T> *child, Node<T> *node){ // clean code(rewrite) key point
         if(isNode(child)){
             if(isRoot(child)){
-                return root;
+                root = node;
             } else{
                 if(isLChild(child)){
-                    return child->parent->left;
+                    child->parent->left = node;
                 } else{
-                    return child->parent->right;
+                    child->parent->right = node;
                 }
             }
         } else{
-            return nullptr;
+            return;
         }
     }
 
