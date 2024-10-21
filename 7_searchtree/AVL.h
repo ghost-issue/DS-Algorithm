@@ -24,17 +24,17 @@ inline void AVL<T>::Insert(const int &key, const T &data) {
         Node<T> *current = BST<T>::root;
         Node<T> *newNode = new Node<T>(key, data);
 
-        if (!BST<T>::isNode(BST<T>::root)) {
+        if (BST<T>::isEmpty()) {
             BST<T>::root = newNode;
         }
 
         // insert
         while (BST<T>::isNode(current)) {
-            if (current->key > key && !BST<T>::isNode(current->left)) {
+            if (current->key > key && !BST<T>::hasLChild(current)) {
                 newNode->parent = current;
                 current->left = newNode;
                 break;
-            } else if (current->key < key && !BST<T>::isNode(current->right)) {
+            } else if (current->key < key && !BST<T>::hasRChild(current)) {
                 newNode->parent = current;
                 current->right = newNode;
                 break;
@@ -56,14 +56,14 @@ inline void AVL<T>::Insert(const int &key, const T &data) {
         }
 
         // check balanced by 3+4 Tree
-        while(BST<T>::isNode(current)) {
-            if(!avlBalanced(current)){
-                cout << "Rotate Nodes" << endl;
-                current = BST<T>::Rotate34(current);
-            } else{
-                current = current->parent;
-            }
-        }
+        //while(BST<T>::isNode(current)) {
+        //    if(!avlBalanced(current)){
+        //        cout << "Rotate Nodes" << endl;
+        //        current = BST<T>::Rotate34(current);
+        //    } else{
+        //        current = current->parent;
+        //    }
+        //}
 
     } else {
         Node<T> *exist = BST<T>::Search(key);
@@ -78,46 +78,14 @@ inline bool AVL<T>::Delete(const int &key) {
     current = BST<T>::Search(key);
 
     if (BST<T>::isNode(current)) {
-        if (!BST<T>::isNode(current->left) and
-            !BST<T>::isNode(current->right)) { // 0 subtree
-            if (BST<T>::isNode(current->parent)) {
-                if (current->parent->left == current) {
-                    current->parent->left = nullptr;
-                } else {
-                    current->parent->right = nullptr;
-                }
-            } else {
-                current = nullptr;
-                cout << "Empty Tree" << endl;
-            }
-        } else if (!BST<T>::isNode(current->left)) { // 1 right subtree
-            if (BST<T>::isNode(current->parent)) {
-                if (current->parent->left == current) {
-                    current->parent->left = current->right;
-                    current->right->parent = current->parent;
-                } else {
-                    current->parent->right = current->right;
-                    current->right->parent = current->parent;
-                }
-
-            } else {
-                BST<T>::root = current->right;
-                BST<T>::root->parent = nullptr;
-            }
-        } else if (!BST<T>::isNode(current->right)) { // 1 left subtree
-            if (BST<T>::isNode(current->parent)) {
-                if (current->parent->left == current) {
-                    current->parent->left = current->left;
-                    current->left->parent = current->parent;
-                } else {
-                    current->parent->right = current->left;
-                    current->left->parent = current->parent;
-                }
-
-            } else {
-                BST<T>::root = current->left;
-                BST<T>::root->parent = nullptr;
-            }
+        if (!BST<T>::hasChild(current)) { // 0 subtree
+            BST<T>::FromParentTo(current, nullptr);
+        } else if (!BST<T>::hasLChild(current)) { // 1 right subtree
+            BST<T>::FromParentTo(current, current->right);
+            current->right->parent = current->parent;
+        } else if (!BST<T>::hasRChild(current)) { // 1 left subtree
+            BST<T>::FromParentTo(current, current->left);
+            current->left->parent = current->parent;
         } else { // 2 subtrees
             Node<T> *previous = BST<T>::Predecessor(current->key);
 
@@ -128,17 +96,9 @@ inline bool AVL<T>::Delete(const int &key) {
                 previous = current;
                 current = tmp;
 
-                if (BST<T>::isNode(current->parent)) {
-                    if (current->parent->left == current) {
-                        current->parent->left = current->left;
-                    } else {
-                        current->parent->right = current->left;
-                    }
-
-                    if (BST<T>::isNode(current->left)) {
-                        current->left->parent = current->parent;
-                    }
-                }
+                BST<T>::FromParentTo(current, current->left);
+                if (BST<T>::hasLChild(current))
+                    current->left->parent = current->parent;
             }
         }
 
@@ -179,11 +139,11 @@ inline Node<T>* AVL<T>::RotateAt(Node<T> *current) {
         cout << "Rotate Nodes" << endl;
 
         if (BalFac(current) > 0) { // decrease left, rotateRight
-            //return BST<T>::RotateRight(current);
-            return BST<T>::Connect23(current, current->left, current->left->left, current->left->right, current->right);
+            return BST<T>::RotateRight(current);
+            //return BST<T>::Connect23(current, current->left, current->left->left, current->left->right, current->right);
         } else { // decrease right, rotateLeft
-            //return BST<T>::RotateLeft(current);
-            return BST<T>::Connect23(current, current->right, current->left, current->right->left, current->right->right);
+            return BST<T>::RotateLeft(current);
+            //return BST<T>::Connect23(current, current->right, current->left, current->right->left, current->right->right);
         }
     } else{
         return current;

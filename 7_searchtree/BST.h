@@ -32,8 +32,9 @@ class BST {
     bool isLChild(Node<T> *node) { return !isRoot(node) && (node->parent->left == node); } // this node is left child of its parent?
     bool isRChild(Node<T> *node) { return !isRoot(node) && (node->parent->right == node); } // this node is right child of its parent?
     bool hasParent(Node<T> *node) { return !isRoot(node); }
-    bool hasLChild(Node<T> *node) { return isNode(node->left); }
-    bool hasRChild(Node<T> *node) { return isNode(node->right); }
+    bool hasLChild(Node<T> *node) { return isNode(node) ? isNode(node->left) : false; }
+    bool hasRChild(Node<T> *node) { return isNode(node) ? isNode(node->right) : false; }
+    bool hasChild(Node<T> *node) { return hasLChild(node) || hasRChild(node); }
     bool hasBothChild(Node<T> *node) { return hasLChild(node) && hasRChild(node); }
     int Height(Node<T> *node) { return (isNode(node)) ? node->height : -1; }
     int Size(Node<T> *node) { return (isNode(node)) ? node->size : 0; }
@@ -51,19 +52,19 @@ class BST {
             current = current->parent;
         }
     }
-    Node<T> *FromParentTo(Node<T> *child){
+    void FromParentTo(Node<T> *child, Node<T> *node){
         if(isNode(child)){
             if(isRoot(child)){
-                return root;
+                root = node;
             } else{
                 if(isLChild(child)){
-                    return child->parent->left;
+                    child->parent->left = node;
                 } else{
-                    return child->parent->right;
+                    child->parent->right = node;
                 }
             }
         } else{
-            return nullptr;
+            return;
         }
     }
 
@@ -184,7 +185,7 @@ inline void BST<T>::Levelorder() {
     queue<Node<T> *> q;
     q.push(root);
 
-    while (!q.empty()) {
+    while (!q.empty() && !isEmpty()) {
         Node<T> *tmp = q.front();
         q.pop();
 
@@ -226,17 +227,15 @@ inline Node<T>* BST<T>::Predecessor(const int &key) {
     Node<T> *current = Search(key);
     Node<T> *previous = nullptr;
 
-    if (isNode(current)) {
-        if (isNode(current->left)) {
-            previous = Max(current->left);
-        } else if (isNode(current->parent)) {
-            previous = current->parent;
-            while (isNode(previous) and current->key < previous->key) {
-                previous = previous->parent;
-            }
-        } else {
-            previous = nullptr;
+    if (hasLChild(current)) {
+        previous = Max(current->left);
+    } else if (hasParent(current)) {
+        previous = current->parent;
+        while (isNode(previous) and current->key < previous->key) {
+            previous = previous->parent;
         }
+    } else {
+        previous = nullptr;
     }
 
     return previous;
@@ -246,17 +245,15 @@ inline Node<T>* BST<T>::Successor(const int &key) {
     Node<T> *current = Search(key);
     Node<T> *preceding = nullptr;
 
-    if (isNode(current)) {
-        if (isNode(current->right)) {
-            preceding = Min(current->right);
-        } else if (isNode(current->parent)) {
-            preceding = current->parent;
-            while (isNode(preceding) and current->key > preceding->key) {
-                preceding = preceding->parent;
-            }
-        } else {
-            preceding = nullptr;
+    if (hasRChild(current)) {
+        preceding = Min(current->right);
+    } else if (hasParent(current)) {
+        preceding = current->parent;
+        while (isNode(preceding) and current->key > preceding->key) {
+            preceding = preceding->parent;
         }
+    } else {
+        preceding = nullptr;
     }
 
     return preceding;
@@ -280,7 +277,7 @@ inline void BST<T>::Insert(const int &key, const T &data) {
     Node<T> *current = root;
     Node<T> *newNode = new Node<T>(key, data);
 
-    if (!isNode(root)) {
+    if (isEmpty()) {
         root = newNode;
     }
 
@@ -290,7 +287,7 @@ inline void BST<T>::Insert(const int &key, const T &data) {
             delete newNode;
             break;
         } else if (current->key > key) {
-            if (!isNode(current->left)) {
+            if (!hasLChild(current)) {
                 newNode->parent = current;
                 current->left = newNode;
                 break;
@@ -298,7 +295,7 @@ inline void BST<T>::Insert(const int &key, const T &data) {
                 current = current->left;
             }
         } else {
-            if (!isNode(current->right)) {
+            if (!hasRChild(current)) {
                 newNode->parent = current;
                 current->right = newNode;
                 break;
@@ -327,46 +324,14 @@ inline bool BST<T>::Delete(const int &key) {
     current = Search(key);
 
     if (isNode(current)) {
-        if (!isNode(current->left) and
-            !isNode(current->right)) { // 0 subtree
-            if (isNode(current->parent)) {
-                if (current->parent->left == current) {
-                    current->parent->left = nullptr;
-                } else {
-                    current->parent->right = nullptr;
-                }
-            } else {
-                current = nullptr;
-                cout << "Empty Tree" << endl;
-            }
-        } else if (!isNode(current->left)) { // 1 right subtree
-            if (isNode(current->parent)) {
-                if (current->parent->left == current) {
-                    current->parent->left = current->right;
-                    current->right->parent = current->parent;
-                } else {
-                    current->parent->right = current->right;
-                    current->right->parent = current->parent;
-                }
-
-            } else {
-                root = current->right;
-                root->parent = nullptr;
-            }
-        } else if (!isNode(current->right)) { // 1 left subtree
-            if (isNode(current->parent)) {
-                if (current->parent->left == current) {
-                    current->parent->left = current->left;
-                    current->left->parent = current->parent;
-                } else {
-                    current->parent->right = current->left;
-                    current->left->parent = current->parent;
-                }
-
-            } else {
-                root = current->left;
-                root->parent = nullptr;
-            }
+        if (!hasChild(current)) { // 0 subtree
+            FromParentTo(current, nullptr);
+        } else if (!hasLChild(current)) { // 1 right subtree
+            FromParentTo(current, current->right);
+            current->right->parent = current->parent;
+        } else if (!hasRChild(current)) { // 1 left subtree
+            FromParentTo(current, current->left);
+            current->left->parent = current->parent;
         } else { // 2 subtrees
             Node<T> *previous = Predecessor(current->key);
 
@@ -377,17 +342,9 @@ inline bool BST<T>::Delete(const int &key) {
                 previous = current;
                 current = tmp;
 
-                if (isNode(current->parent)) {
-                    if (current->parent->left == current) {
-                        current->parent->left = current->left;
-                    } else {
-                        current->parent->right = current->left;
-                    }
-
-                    if (isNode(current->left)) {
-                        current->left->parent = current->parent;
-                    }
-                }
+                FromParentTo(current, current->left);
+                if (hasLChild(current))
+                    current->left->parent = current->parent;
             }
         }
 
@@ -412,7 +369,7 @@ inline bool BST<T>::Delete(const int &key) {
 }
 template <typename T>
 inline void BST<T>::AttachAsLS(Node<T> *current, BST<T> *&subtree){
-    if(isNode(current) && !isNode(current->left) && isNode(subtree->Root())){
+    if(isNode(current) && !hasLChild(current) && isRoot(subtree->Root())){
         current->left = subtree->Root(); 
         current->left->parent = current;
 
@@ -430,7 +387,7 @@ inline void BST<T>::AttachAsLS(Node<T> *current, BST<T> *&subtree){
 }
 template <typename T>
 inline void BST<T>::AttachAsRS(Node<T> *current, BST<T> *&subtree){
-    if(isNode(current) && !isNode(current->right) && isNode(subtree->Root())){
+    if(isNode(current) && !hasRChild(current) && isRoot(subtree->Root())){
         current->right = subtree->Root(); 
         current->right->parent = current;
 
@@ -452,15 +409,7 @@ inline void BST<T>::Remove(Node<T> *current){
         queue<Node<T> *> q; 
         q.push(current);
 
-        if (isNode(current->parent)) {
-            if (current->parent->left == current) {
-                current->parent->left = nullptr;
-            } else {
-                current->parent->right = nullptr;
-            }
-        } else {
-            cout << "Empty Tree" << endl;
-        }
+        FromParentTo(current, nullptr);
 
         updateSize(current->parent);
         updateHeight(current->parent);
@@ -489,19 +438,11 @@ inline BST<T>* BST<T>::Secede(Node<T> *current){
     if(isNode(current)){
         BST<T> *subtree = new BST<T>(current);
 
-        if (isNode(current->parent)) {
-            if (current->parent->left == current) {
-                current->parent->left = nullptr;
-            } else {
-                current->parent->right = nullptr;
-            }
+        FromParentTo(current, nullptr);
+        updateSize(current->parent);
+        updateHeight(current->parent);
+        current->parent = nullptr;
 
-            updateSize(current->parent);
-            updateHeight(current->parent);
-            current->parent = nullptr;
-        } else {
-            cout << "Secede All tree!!" << endl;
-        }
         return subtree;
     } else{
         cout << "Node is NULL!!" << endl;
@@ -515,7 +456,7 @@ inline Node<T>* BST<T>::Rank(Node<T> *current, int i) {
     if (isNode(current)) {
         if (current->size < i) {
             return nullptr;
-        } else if (isNode(current->left)) {
+        } else if (hasLChild(current)) {
             left_size = current->left->size;
         }
 
@@ -534,7 +475,7 @@ inline Node<T>* BST<T>::Rank(Node<T> *current, int i) {
 // Balance feature
 template <typename T>
 inline Node<T>* BST<T>::RotateRight(Node<T> *current){
-    if(isNode(current) && isNode(current->left)){
+    if(isNode(current) && hasLChild(current)){
         Node<T> *parentN = current->left;
         Node<T> *w = current->parent;
         //Node<T> *x = parentN->left;
@@ -542,19 +483,11 @@ inline Node<T>* BST<T>::RotateRight(Node<T> *current){
         //Node<T> *z = current->right;
 
         // grand parent w
-        parentN->parent = current->parent;
-        if(isNode(w)){
-            if(w->left == current){
-                w->left = parentN;
-            } else{
-                w->right = parentN;
-            }
-        } else{
-            root = parentN;
-        }
+        parentN->parent = w;
+        FromParentTo(current, parentN);
 
         // child y
-        current->left = parentN->right;
+        current->left = y;
         if(isNode(y)){
             y->parent = current;
         }
@@ -586,19 +519,11 @@ inline Node<T>* BST<T>::RotateLeft(Node<T> *current){
         //Node<T> *z = parentN->right;
 
         // grand parent w
-        parentN->parent = current->parent;
-        if(isNode(w)){
-            if(w->left == current){
-                w->left = parentN;
-            } else{
-                w->right = parentN;
-            }
-        } else{
-            root = parentN;
-        }
+        parentN->parent = w;
+        FromParentTo(current, parentN);
 
         // child y
-        current->right = parentN->left;
+        current->right = y;
         if(isNode(y)){
             y->parent = current;
         }
@@ -625,7 +550,7 @@ inline Node<T>* BST<T>::RotateLeft(Node<T> *current){
 template <typename T>
 inline Node<T>* BST<T>::Connect34(Node<T> *a, Node<T> *b, Node<T> *c,
                         Node<T> *T0, Node<T> *T1, Node<T> *T2, Node<T> *T3){
-    // T0, T3 keep same place
+    // T0, T3 keep same
     if(isNode(a)){
         a->right = T1;
 
@@ -649,6 +574,9 @@ inline Node<T>* BST<T>::Connect34(Node<T> *a, Node<T> *b, Node<T> *c,
             c->parent = b;
         }
 
+        if(isRoot(b)){
+            root = b;
+        }
 
         updateSize(b);
         updateHeight(b);
@@ -705,36 +633,27 @@ template <typename T>
 inline Node<T>* BST<T>::Connect23(Node<T> *p, Node<T> *c,
                                 Node<T> *T0, Node<T> *T1, Node<T> *T2){
     // T0, T2 keep same place
-    if(isNode(c)){
-        if(isNode(p)){
-            c->parent = p->parent; 
-
+    // origin: p->parent <=> p <=> c <=> T1
+    // Rotate: parent <=> c <=> p <=> T1
+    if(isNode(c) && isNode(p)){
+            FromParentTo(p, c);
+            // T1 may null
             if(c->key > p->key){
                 c->left = p;
             } else{
                 c->right = p;
             }
-        }
+            FromParentTo(c, T1);
 
-        updateSize(c);
-        updateHeight(c);
-    }
+            c->parent = p->parent; 
+            p->parent = c;
+            if(isNode(T1)){
+                T1->parent = p;
+            }
 
-    if(isNode(p)){
-        p->parent = c;
 
-        if(isNode(T1)){
-            T1->parent = p;
-        }
-
-        if(p->left == c){
-            p->left = T1;                
-        } else{
-            p->right = T1;
-        }
-
-        updateSize(p);
-        updateHeight(p);
+            updateSize(p);
+            updateHeight(p);
     }
 
     return c;
