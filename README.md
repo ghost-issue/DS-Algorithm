@@ -303,9 +303,7 @@ class Tree {
     - [AVL Tree]()
         - Rotate methods:
             - **2+3 Tree** structure {T0, p, T1, c, T2}
-                - depends on: avlBalanced, balFac
             - **3+4 Tree** structure {T0, a, T1, b, T2, c, T3}
-                - depends on: avlBalanced(why?)
         - Balanced: **height**
         - Balanced factor: `balFac(current) = height(current->left) - height(current->right)`
             - avlBalanced: `-2 < balFac(current) < 2`
