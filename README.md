@@ -300,17 +300,18 @@ class Tree {
 ### 實現
 - [Binary Search Tree(BST)](/7_searchtree/BST.h)
 - **Balanced Binary Search Tree(BBST)**
-    - [AVL Tree]()
+    - [AVL Tree](/7_searchtree/AVL.h)
         - Rotate methods:
             - **2+3 Tree** structure {T0, p, T1, c, T2}
             - **3+4 Tree** structure {T0, a, T1, b, T2, c, T3}
         - Balanced: **height**
         - Balanced factor: `balFac(current) = height(current->left) - height(current->right)`
             - avlBalanced: `-2 < balFac(current) < 2`
-    - [B-Tree]()
-    - [B+Tree]()
-    - [Red-Black Tree]()
-    - [k-d Tree]()
+    - [Splay Tree](/7_searchtree/Splay.h)
+    - [B-Tree](/7_searchtree/BTree.h)
+    - [B+Tree](/7_searchtree/BpTree.h)
+    - [Red-Black Tree](/7_searchtree/RedBlack.h)
+    - [k-d Tree](/7_searchtree/kdTree.h)
 ### Rules*
 
 `root` **>** `left child`
@@ -510,6 +511,20 @@ class AVL : public BST<T> {
     void Insert(const int &key, const T &data) override;
     bool Delete(const int &key) override;
     Node<T> *RotateAt(Node<T> *current) override; // depends on (RotateLeft and RotateRight) or 2+3 Tree
+    // Remove and Secede override with RotateAt and Rotate34
+};
+```
+### Splay ADT
+```C++
+template <typename T> 
+class Splay : public BST<T> {
+  private:
+    Node<T> *splay(Node<T> node);
+
+  public:
+    Node<T> *Search(const int &key) override;
+    void Insert(const int &key, const T &data) override;
+    bool Delete(const int &key) override;
 };
 ```
 ### RedBlack ADT
