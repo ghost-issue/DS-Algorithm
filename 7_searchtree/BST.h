@@ -410,7 +410,6 @@ inline void BST<T>::Remove(Node<T> *current){
         q.push(current);
 
         FromParentTo(current, nullptr);
-
         updateSize(current->parent);
         updateHeight(current->parent);
 

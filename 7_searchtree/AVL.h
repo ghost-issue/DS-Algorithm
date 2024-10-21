@@ -28,7 +28,7 @@ inline void AVL<T>::Insert(const int &key, const T &data) {
             BST<T>::root = newNode;
         }
 
-        // insert
+        // insert rewrite
         while (BST<T>::isNode(current)) {
             if (current->key > key && !BST<T>::hasLChild(current)) {
                 newNode->parent = current;
