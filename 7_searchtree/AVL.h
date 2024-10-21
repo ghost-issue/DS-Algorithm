@@ -10,6 +10,19 @@ class AVL : public BST<T> {
     bool Balanced(Node<T> *x){ return BST<T>::Height(x->left) == BST<T>::Height(x->right); }
     int BalFac(Node<T> *x){ return BST<T>::Height(x->left) - BST<T>::Height(x->right); }
     bool avlBalanced(Node<T> *x){ return (-2 < BalFac(x)) && (BalFac(x) < 2); }
+    Node<T> *tallerChild(Node<T> *x){
+        if(BalFac(x) > 0){
+            return x->left;
+        } else if(BalFac(x) < 0){
+            return x->right;
+        } else{
+            if(BST<T>::isLChild(x)){
+                return x->left;
+            } else{
+                return x->right;
+            }
+        }
+    }
 
   public:
     void Insert(const int &key, const T &data) override;
@@ -56,10 +69,11 @@ inline void AVL<T>::Insert(const int &key, const T &data) {
         }
 
         // check balanced by 3+4 Tree
+        // get unbalanced node "current" and get "current's" grandson to Rotate34
         //while(BST<T>::isNode(current)) {
         //    if(!avlBalanced(current)){
         //        cout << "Rotate Nodes" << endl;
-        //        current = BST<T>::Rotate34(current);
+        //        current = BST<T>::Rotate34(tallerChild(tallerChild(current)));
         //    } else{
         //        current = current->parent;
         //    }
@@ -115,11 +129,12 @@ inline bool AVL<T>::Delete(const int &key) {
             current = current->parent;
         }
 
-        //check balanced by 3+4 Tree
+        // check balanced by 3+4 Tree
+        // get unbalanced node "current" and get "current's" grandson to Rotate34
         //while(BST<T>::isNode(current)) {
         //    if(!avlBalanced(current)){
         //        cout << "Rotate Nodes" << endl;
-        //        current = BST<T>::Rotate34(current);
+        //        current = BST<T>::Rotate34(tallerChild(tallerChild(current)));
         //    } else{
         //        current = current->parent;
         //    }
@@ -139,11 +154,11 @@ inline Node<T>* AVL<T>::RotateAt(Node<T> *current) {
         cout << "Rotate Nodes" << endl;
 
         if (BalFac(current) > 0) { // decrease left, rotateRight
-            return BST<T>::RotateRight(current);
-            //return BST<T>::Connect23(current, current->left, current->left->left, current->left->right, current->right);
+            //return BST<T>::RotateRight(current);
+            return BST<T>::Connect23(current, current->left, current->left->left, current->left->right, current->right);
         } else { // decrease right, rotateLeft
-            return BST<T>::RotateLeft(current);
-            //return BST<T>::Connect23(current, current->right, current->left, current->right->left, current->right->right);
+            //return BST<T>::RotateLeft(current);
+            return BST<T>::Connect23(current, current->right, current->left, current->right->left, current->right->right);
         }
     } else{
         return current;

@@ -573,10 +573,6 @@ inline Node<T>* BST<T>::Connect34(Node<T> *a, Node<T> *b, Node<T> *c,
             c->parent = b;
         }
 
-        if(isRoot(b)){
-            root = b;
-        }
-
         updateSize(b);
         updateHeight(b);
     }
@@ -606,17 +602,21 @@ inline Node<T>* BST<T>::Rotate34(Node<T> *child){
 
         if(p->left == child){
             if(g->left == p){ // rotate(g) right
+                FromParentTo(g, p);
                 p->parent = g->parent;
                 return Connect34(child, p, g, child->left, child->right, p->right, g->right);
             } else{ // rotate(p) right, rotate(g) left 
+                FromParentTo(g, child);
                 child->parent = g->parent;
                 return Connect34(g, child, p, g->left, child->left, child->right, p->right);
             }
         } else{
             if(g->left == p){ // rotate(p) left, rotate(g) right
+                FromParentTo(g, child);
                 child->parent = g->parent;
                 return Connect34(p, child, g, p->left, child->left, child->right, g->right);
             } else{ // rotate(g) left
+                FromParentTo(g, p);
                 p->parent = g->parent;
                 return Connect34(g, p, child, g->left, p->left, child->left, child->right);
             }
@@ -635,14 +635,14 @@ inline Node<T>* BST<T>::Connect23(Node<T> *p, Node<T> *c,
     // origin: p->parent <=> p <=> c <=> T1
     // Rotate: parent <=> c <=> p <=> T1
     if(isNode(c) && isNode(p)){
-            FromParentTo(p, c);
+            FromParentTo(p, c); // parent->c
             // T1 may null
-            if(c->key > p->key){
+            if(c->key > p->key){ // c->p
                 c->left = p;
             } else{
                 c->right = p;
             }
-            FromParentTo(c, T1);
+            FromParentTo(c, T1); // p->T1
 
             c->parent = p->parent; 
             p->parent = c;
