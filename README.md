@@ -326,7 +326,7 @@ class Tree {
 > inference: `root` **>** `each node of the left subtree`
 ### 為何需要平衡？*
 因為一顆樹的高度(深度)可以從logn到n-1，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
-### BST ADT [compare rewrited](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
+### BST ADT [(compare rewrited)](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
 ```C++
 // define
 template <typename T> class AVL;
