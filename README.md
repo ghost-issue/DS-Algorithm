@@ -308,6 +308,9 @@ class Tree {
         - Balanced factor: `balFac(current) = height(current->left) - height(current->right)`
             - avlBalanced: `-2 < balFac(current) < 2`
     - [Splay Tree](/7_searchtree/Splay.h)
+        - Balanced: **Data locality**
+            - 剛被訪問的資料可能會被再次訪問
+            - 將被訪問的資料可能跟前不久訪問的資料很接近
     - [B-Tree](/7_searchtree/BTree.h)
     - [B+Tree](/7_searchtree/BpTree.h)
     - [Red-Black Tree](/7_searchtree/RedBlack.h)
