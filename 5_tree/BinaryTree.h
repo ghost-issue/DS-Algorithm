@@ -75,6 +75,11 @@ inline void Tree::InsertLevelorder(char data) {
     queue<Node *> q;
     q.push(root);
 
+    if(isEmpty()){
+        q.pop();
+        root = new Node(data);
+    }
+
     while(!q.empty()){
         Node *current = q.front();
         q.pop();
@@ -126,7 +131,7 @@ inline void Tree::Levelorder() {
     queue<Node *> q;
     q.push(root);
 
-    while (!q.empty()) {
+    while (!q.empty() && !isEmpty()) {
         Node *tmp = q.front();
         q.pop();
 
