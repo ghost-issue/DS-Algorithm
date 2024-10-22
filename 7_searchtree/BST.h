@@ -7,6 +7,7 @@
 using namespace std;
 
 template <typename T> class AVL;
+template <typename T> class Splay;
 
 template <typename T> 
 struct Node {
@@ -81,6 +82,7 @@ class BST {
 
     // BBST friend
     friend class AVL<T>;
+    friend class Splay<T>;
     // friend class RedBlack<T>;
     // friend class BTree<T>; // B-Tree
     // friend class BpTree<T>; // B+Tree

@@ -7,29 +7,74 @@ class Splay : public BST<T> {
     Node<T> *splay(Node<T> *node);
 
   public:
-    Node<T> *Search(const int &key) override;
+    Node<T> *SSearch(const int &key); //Splay Search
     void Insert(const int &key, const T &data) override;
     bool Delete(const int &key) override;
 };
 
 template <typename T>
-inline Node<T>* Splay<T>::Search(const int &key){
-    Node<T> *current = this->root;
+inline Node<T>* Splay<T>::splay(Node<T> *node){
+    if(isNode(node) && !this->isRoot(node)){
+        Node<T> *attachR = this->Successor(this->Max(node));
+        Node<T> *attachL = this->Predecessor(this->Min(node));
+        BST<T> *newTree = this->Secede(node);
 
-    while (this->isNode(current) && current->key != key) {
-        if (current->key > key) {
-            current = current->left;
-        } else {
-            current = current->right;
+        // 雙層splay Successor
+        while(isNode(attachR)){
+            Node<T> *attachRR = this->Successor(this->Max(attachR)); // i++
+            BST<T> originR = this->Secede(node->right);
+            if(isNode(attachRR)){
+                attachR = this->Successor(this->Max(attachRR)); // i++
+
+                BST<T> *newR = this->Secede(attachRR);
+                newR->AttachAsLS(newR->root->left, originR);
+                newTree->AttachAsRS(newTree->root->right, newR);
+            } else{ // 最後的單層
+                BST<T> *newR = this->Secede(attachR);
+                newR->AttachAsLS(newR->root->left, originR);
+                newTree->AttachAsRS(newTree->root->right, newR);
+                break;
+            }
         }
-    }
 
-    return current;
+
+        // 雙層splay Predecessor
+        while(isNode(attachL)){
+            Node<T> *attachLL = this->Predecessor(this->Min(attachL)); // i++
+            BST<T> originL = this->Secede(node->left);
+            if(isNode(attachLL)){
+                attachL = this->Successor(this->Max(attachLL)); // i++
+
+                BST<T> *newL = this->Secede(attachLL);
+                newL->AttachAsRS(newL->root->right, originL);
+                newTree->AttachAsLS(newTree->root->left, newL);
+            } else{ // 最後的單層
+                BST<T> *newL = this->Secede(attachL);
+                newL->AttachAsRS(newL->root->right, originL);
+                newTree->AttachAsLS(newTree->root->left, newL);
+                break;
+            }
+        }
+
+        this->updateHeight(newTree->root);
+        this->updateSize(newTree->root);
+
+        return newTree->root;
+    } else{
+        return this->root;
+    }
+}
+
+template <typename T>
+inline Node<T>* Splay<T>::SSearch(const int &key){
+    Node<T> *r = this->Search(key);
+    this->root = splay(r);
+    return this->root;
 }
 
 template <typename T>
 void Splay<T>::Insert(const int &key, const T &data){
-    if (!this->isNode(Search(key))) {
+    if (!this->isNode(SSearch(key))) {
         Node<T> *current = this->root;
         Node<T> *newNode = new Node<T>(key, data);
 
@@ -40,12 +85,16 @@ void Splay<T>::Insert(const int &key, const T &data){
         // insert rewrite
         while (this->isNode(current)) {
             if (current->key > key && !this->hasLChild(current)) {
-                newNode->parent = current;
-                current->left = newNode;
+                this->root = splay(current);
+                current->parent = newNode;
+                newNode->right = current;
+                this->root = newNode;
                 break;
             } else if (current->key < key && !this->hasRChild(current)) {
-                newNode->parent = current;
-                current->right = newNode;
+                this->root = splay(current);
+                current->parent = newNode;
+                newNode->left = current;
+                this->root = newNode;
                 break;
             }
 
@@ -60,7 +109,7 @@ void Splay<T>::Insert(const int &key, const T &data){
 
 
     } else {
-        Node<T> *exist = Search(key);
+        Node<T> *exist = SSearch(key);
         exist->data = data;
         cout << key << " is already in tree!!" << endl;
     }
@@ -69,31 +118,26 @@ void Splay<T>::Insert(const int &key, const T &data){
 template <typename T>
 bool Splay<T>::Delete(const int &key){
     Node<T> *current = nullptr;
-    current = Search(key);
+    current = SSearch(key);
 
     if (this->isNode(current)) {
-        if (!this->hasChild(current)) { // 0 subtree
-            this->FromParentTo(current, nullptr);
-        } else if (!this->hasLChild(current)) { // 1 right subtree
-            this->FromParentTo(current, current->right);
-            current->right->parent = current->parent;
-        } else if (!this->hasRChild(current)) { // 1 left subtree
-            this->FromParentTo(current, current->left);
-            current->left->parent = current->parent;
-        } else { // 2 subtrees
-            Node<T> *previous = this->Predecessor(current->key);
-
-            if (this->isNode(previous)) {
-                Node<T> *tmp = previous;
-                current->key = previous->key;
-                current->data = previous->data;
-                previous = current;
-                current = tmp;
-
-                this->FromParentTo(current, current->left);
-                if (this->hasLChild(current))
-                    current->left->parent = current->parent;
-            }
+        this->root = splay(current);
+        if(this->hasRChild(this->root)){
+            Node<T> *rootSucc = this->Successor(this->root->key);
+            rootSucc->left = current->left;
+            rootSucc->left->parent = rootSucc;
+            current->left = nullptr;
+            current->right->parent = nullptr;
+            this->root = splay(rootSucc);
+        } else if(this->hasLChild(this->root)){
+            Node<T> *rootPrev = this->Predecessor(this->root->key);
+            rootPrev->right = current->right;
+            rootPrev->right->parent = rootPrev;
+            current->right = nullptr;
+            current->right->parent = nullptr;
+            this->root = splay(rootPrev);
+        } else{
+            this->root = nullptr;
         }
 
         // height
