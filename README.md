@@ -331,11 +331,9 @@ class Tree {
 ### BST ADT [(compare rewrited)](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
 ```C++
 // define
-//template <typename T> class AVL;
-//template <typename T> class RedBlack;
-//template <typename T> class BTree;
-//template <typename T> class BpTree;
-//template <typename T> class kdTree;
+template <typename T> class AVL;
+template <typename T> class RedBlack;
+template <typename T> class Splay;
 
 template <typename T> 
 struct Node {
@@ -412,11 +410,9 @@ class BST {
     void Levelorder();                // level0->leveln, left->right
 
     // BBST friend and derive class(with template)
-    //friend class AVL<T>;
-    //friend class RedBlack<T>;
-    //friend class BTree<T>; // B-Tree
-    //friend class BpTree<T>; // B+Tree
-    //friend class kdTree<T>;
+    friend class AVL<T>;
+    friend class RedBlack<T>;
+    friend class Splay<T>;
 
     // BST extensions
     Node<T>* Min(Node<T> *current);
