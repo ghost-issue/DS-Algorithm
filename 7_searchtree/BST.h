@@ -6,6 +6,10 @@
 #include <queue>
 using namespace std;
 
+template <typename T> class AVL;
+template <typename T> class RedBlack;
+template <typename T> class Splay;
+
 template <typename T> 
 struct Node {
     Node *parent;
@@ -76,6 +80,11 @@ class BST {
     void Inorder(Node<T> *current);   // LVR, also sorting of BST
     void Postorder(Node<T> *current); // LRV
     void Levelorder();                // level0->leveln, left->right
+
+    // BBST friend and derive class(with template)
+    friend class AVL<T>;
+    friend class RedBlack<T>;
+    friend class Splay<T>;
 
     // BST extensions
     Node<T> *Min(Node<T> *current);
