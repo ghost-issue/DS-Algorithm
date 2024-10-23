@@ -97,7 +97,7 @@ class BST {
     void AttachAsLS(Node<T> *current, BST<T> *&subtree);
     void AttachAsRS(Node<T> *current, BST<T> *&subtree);
     void Remove(Node<T> *current); // Remove subtree
-    BST<T> *Secede(Node<T> *current); // Remove subtree and return a subtree
+    virtual BST<T> *Secede(Node<T> *current); // Remove subtree and return a subtree
     Node<T> *Rank(Node<T> *current, int i = 0);
 
     // Balance feature
@@ -434,19 +434,19 @@ inline void BST<T>::Remove(Node<T> *current){
 }
 template <typename T>
 inline BST<T>* BST<T>::Secede(Node<T> *current){
-    if(isNode(current)){
-        BST<T> *subtree = new BST<T>(current);
+    BST<T> *subtree = new BST<T>(current);
 
+    if(isNode(current)){
         FromParentTo(current, nullptr);
         updateSize(current->parent);
         updateHeight(current->parent);
         current->parent = nullptr;
 
-        return subtree;
     } else{
         cout << "Node is NULL!!" << endl;
-        return nullptr;
     }
+
+    return subtree;
 }
 template <typename T>
 inline Node<T>* BST<T>::Rank(Node<T> *current, int i) {
