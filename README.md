@@ -331,11 +331,11 @@ class Tree {
 ### BST ADT [(compare rewrited)](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
 ```C++
 // define
-template <typename T> class AVL;
-template <typename T> class RedBlack;
-template <typename T> class BTree;
-template <typename T> class BpTree;
-template <typename T> class kdTree;
+//template <typename T> class AVL;
+//template <typename T> class RedBlack;
+//template <typename T> class BTree;
+//template <typename T> class BpTree;
+//template <typename T> class kdTree;
 
 template <typename T> 
 struct Node {
@@ -356,7 +356,7 @@ struct Node {
 
 template <typename T> 
 class BST {
-  private:
+  protected:
     Node<T> *root;
 
     // type predicate
@@ -412,11 +412,11 @@ class BST {
     void Levelorder();                // level0->leveln, left->right
 
     // BBST friend and derive class(with template)
-    friend class AVL<T>;
-    friend class RedBlack<T>;
-    friend class BTree<T>; // B-Tree
-    friend class BpTree<T>; // B+Tree
-    friend class kdTree<T>;
+    //friend class AVL<T>;
+    //friend class RedBlack<T>;
+    //friend class BTree<T>; // B-Tree
+    //friend class BpTree<T>; // B+Tree
+    //friend class kdTree<T>;
 
     // BST extensions
     Node<T>* Min(Node<T> *current);
@@ -492,9 +492,9 @@ class BST {
 ```C++
 template <typename T> 
 class AVL : public BST<T> {
-  private:
-    bool Balanced(Node<T> *x){ return BST<T>::Height(x->left) == BST<T>::Height(x->right); }
-    int BalFac(Node<T> *x){ return BST<T>::Height(x->left) - BST<T>::Height(x->right); }
+  protected:
+    bool Balanced(Node<T> *x){ return this->Height(x->left) == this->Height(x->right); }
+    int BalFac(Node<T> *x){ return this->Height(x->left) - this->Height(x->right); }
     bool avlBalanced(Node<T> *x){ return (-2 < BalFac(x)) && (BalFac(x) < 2); }
     Node<T> *tallerChild(Node<T> *x){
         if(BalFac(x) > 0){
@@ -502,7 +502,7 @@ class AVL : public BST<T> {
         } else if(BalFac(x) < 0){
             return x->right;
         } else{
-            if(BST<T>::isLChild(x)){
+            if(this->isLChild(x)){ // 高度相同優先left-left or right-right
                 return x->left;
             } else{
                 return x->right;
