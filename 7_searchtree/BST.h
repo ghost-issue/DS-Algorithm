@@ -360,8 +360,8 @@ inline bool BST<T>::Delete(const int &key) {
 }
 template <typename T>
 inline void BST<T>::AttachAsLS(Node<T> *current, BST<T> *&subtree){
-    if(isNode(current) && !hasLChild(current) && isRoot(subtree->Root())){
-        current->left = subtree->Root(); 
+    if(isNode(current) && !hasLChild(current) && isRoot(subtree->root)){
+        current->left = subtree->root; 
         current->left->parent = current;
 
         updateSize(current);
@@ -378,8 +378,8 @@ inline void BST<T>::AttachAsLS(Node<T> *current, BST<T> *&subtree){
 }
 template <typename T>
 inline void BST<T>::AttachAsRS(Node<T> *current, BST<T> *&subtree){
-    if(isNode(current) && !hasRChild(current) && isRoot(subtree->Root())){
-        current->right = subtree->Root(); 
+    if(isNode(current) && !hasRChild(current) && isRoot(subtree->root)){
+        current->right = subtree->root; 
         current->right->parent = current;
 
         updateSize(current);
