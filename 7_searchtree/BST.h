@@ -6,9 +6,6 @@
 #include <queue>
 using namespace std;
 
-template <typename T> class AVL;
-template <typename T> class Splay;
-
 template <typename T> 
 struct Node {
     Node *parent;
@@ -26,7 +23,7 @@ struct Node {
 
 template <typename T> 
 class BST {
-  private:
+  protected:
     Node<T> *root;
     bool isNode(Node<T> *node) { return (node != nullptr) ? true : false; }
     bool isRoot(Node<T> *node) { return isNode(node) ? (node->parent == nullptr) : false; }
@@ -79,14 +76,6 @@ class BST {
     void Inorder(Node<T> *current);   // LVR, also sorting of BST
     void Postorder(Node<T> *current); // LRV
     void Levelorder();                // level0->leveln, left->right
-
-    // BBST friend
-    friend class AVL<T>;
-    friend class Splay<T>;
-    // friend class RedBlack<T>;
-    // friend class BTree<T>; // B-Tree
-    // friend class BpTree<T>; // B+Tree
-    // friend class kdTree<T>;
 
     // BST extensions
     Node<T> *Min(Node<T> *current);

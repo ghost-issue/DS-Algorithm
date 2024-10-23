@@ -6,9 +6,9 @@ using namespace std;
 
 template <typename T> 
 class AVL : public BST<T> {
-  private:
-    bool Balanced(Node<T> *x){ return BST<T>::Height(x->left) == BST<T>::Height(x->right); }
-    int BalFac(Node<T> *x){ return BST<T>::Height(x->left) - BST<T>::Height(x->right); }
+  protected:
+    bool Balanced(Node<T> *x){ return this->Height(x->left) == this->Height(x->right); }
+    int BalFac(Node<T> *x){ return this->Height(x->left) - this->Height(x->right); }
     bool avlBalanced(Node<T> *x){ return (-2 < BalFac(x)) && (BalFac(x) < 2); }
     Node<T> *tallerChild(Node<T> *x){
         if(BalFac(x) > 0){
@@ -16,7 +16,7 @@ class AVL : public BST<T> {
         } else if(BalFac(x) < 0){
             return x->right;
         } else{
-            if(BST<T>::isLChild(x)){
+            if(this->isLChild(x)){
                 return x->left;
             } else{
                 return x->right;
@@ -33,21 +33,21 @@ class AVL : public BST<T> {
 
 template <typename T>
 inline void AVL<T>::Insert(const int &key, const T &data) {
-    if (!BST<T>::isNode(BST<T>::Search(key))) {
-        Node<T> *current = BST<T>::root;
+    if (!this->isNode(this->Search(key))) {
+        Node<T> *current = this->root;
         Node<T> *newNode = new Node<T>(key, data);
 
-        if (BST<T>::isEmpty()) {
-            BST<T>::root = newNode;
+        if (this->isEmpty()) {
+            this->root = newNode;
         }
 
         // insert rewrite
-        while (BST<T>::isNode(current)) {
-            if (current->key > key && !BST<T>::hasLChild(current)) {
+        while (this->isNode(current)) {
+            if (current->key > key && !this->hasLChild(current)) {
                 newNode->parent = current;
                 current->left = newNode;
                 break;
-            } else if (current->key < key && !BST<T>::hasRChild(current)) {
+            } else if (current->key < key && !this->hasRChild(current)) {
                 newNode->parent = current;
                 current->right = newNode;
                 break;
@@ -58,29 +58,29 @@ inline void AVL<T>::Insert(const int &key, const T &data) {
         }
 
         // height
-        BST<T>::updateHeight(current);
+        this->updateHeight(current);
         // size
-        BST<T>::updateSize(current);
+        this->updateSize(current);
 
         // check balanced by RotateAt
-        while (BST<T>::isNode(current)) {
+        while (this->isNode(current)) {
             current = RotateAt(current);
             current = current->parent;
         }
 
         // check balanced by 3+4 Tree
         // get unbalanced node "current" and get "current's" grandson to Rotate34
-        //while(BST<T>::isNode(current)) {
+        //while(this->isNode(current)) {
         //    if(!avlBalanced(current)){
         //        cout << "Rotate Nodes" << endl;
-        //        current = BST<T>::Rotate34(tallerChild(tallerChild(current)));
+        //        current = this->Rotate34(tallerChild(tallerChild(current)));
         //    } else{
         //        current = current->parent;
         //    }
         //}
 
     } else {
-        Node<T> *exist = BST<T>::Search(key);
+        Node<T> *exist = this->Search(key);
         exist->data = data;
         cout << key << " is already in tree!!" << endl;
     }
@@ -89,52 +89,52 @@ inline void AVL<T>::Insert(const int &key, const T &data) {
 template <typename T>
 inline bool AVL<T>::Delete(const int &key) {
     Node<T> *current = nullptr;
-    current = BST<T>::Search(key);
+    current = this->Search(key);
 
-    if (BST<T>::isNode(current)) {
-        if (!BST<T>::hasChild(current)) { // 0 subtree
-            BST<T>::FromParentTo(current, nullptr);
-        } else if (!BST<T>::hasLChild(current)) { // 1 right subtree
-            BST<T>::FromParentTo(current, current->right);
+    if (this->isNode(current)) {
+        if (!this->hasChild(current)) { // 0 subtree
+            this->FromParentTo(current, nullptr);
+        } else if (!this->hasLChild(current)) { // 1 right subtree
+            this->FromParentTo(current, current->right);
             current->right->parent = current->parent;
-        } else if (!BST<T>::hasRChild(current)) { // 1 left subtree
-            BST<T>::FromParentTo(current, current->left);
+        } else if (!this->hasRChild(current)) { // 1 left subtree
+            this->FromParentTo(current, current->left);
             current->left->parent = current->parent;
         } else { // 2 subtrees
-            Node<T> *previous = BST<T>::Predecessor(current->key);
+            Node<T> *previous = this->Predecessor(current->key);
 
-            if (BST<T>::isNode(previous)) {
+            if (this->isNode(previous)) {
                 Node<T> *tmp = previous;
                 current->key = previous->key;
                 current->data = previous->data;
                 previous = current;
                 current = tmp;
 
-                BST<T>::FromParentTo(current, current->left);
-                if (BST<T>::hasLChild(current))
+                this->FromParentTo(current, current->left);
+                if (this->hasLChild(current))
                     current->left->parent = current->parent;
             }
         }
 
         // height
-        BST<T>::updateHeight(current);
+        this->updateHeight(current);
         // size
-        BST<T>::updateSize(current);
+        this->updateSize(current);
 
         Node<T> *tmp = current;
 
         // check balanced by RotateAt
-        while (BST<T>::isNode(current)) {
+        while (this->isNode(current)) {
             current = RotateAt(current);
             current = current->parent;
         }
 
         // check balanced by 3+4 Tree
         // get unbalanced node "current" and get "current's" grandson to Rotate34
-        //while(BST<T>::isNode(current)) {
+        //while(this->isNode(current)) {
         //    if(!avlBalanced(current)){
         //        cout << "Rotate Nodes" << endl;
-        //        current = BST<T>::Rotate34(tallerChild(tallerChild(current)));
+        //        current = this->Rotate34(tallerChild(tallerChild(current)));
         //    } else{
         //        current = current->parent;
         //    }
@@ -154,11 +154,11 @@ inline Node<T>* AVL<T>::RotateAt(Node<T> *current) {
         cout << "Rotate Nodes" << endl;
 
         if (BalFac(current) > 0) { // decrease left, rotateRight
-            //return BST<T>::RotateRight(current);
-            return BST<T>::Connect23(current, current->left, current->left->left, current->left->right, current->right);
+            //return this->RotateRight(current);
+            return this->Connect23(current, current->left, current->left->left, current->left->right, current->right);
         } else { // decrease right, rotateLeft
-            //return BST<T>::RotateLeft(current);
-            return BST<T>::Connect23(current, current->right, current->left, current->right->left, current->right->right);
+            //return this->RotateLeft(current);
+            return this->Connect23(current, current->right, current->left, current->right->left, current->right->right);
         }
     } else{
         return current;
