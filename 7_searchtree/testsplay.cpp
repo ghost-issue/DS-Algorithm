@@ -4,7 +4,7 @@
 using namespace std;
 
 int main(){
-    Splay<string> *dragonball = new Splay<string>();
+    BST<string> *dragonball = new Splay<string>();
     dragonball->Insert(513, "比克");
     dragonball->Insert(8, "龜");
     dragonball->Insert(2, "克林");
@@ -24,9 +24,9 @@ int main(){
     cout << dragonball->Root()->data << endl;
     cout << dragonball->Max(dragonball->Root())->data << endl;
     cout << dragonball->Min(dragonball->Root())->data << endl;
-    cout << dragonball->SSearch(999)->data << endl;
-    //cout << dragonball->SSearch(998)->data << endl;
-    cout << dragonball->SSearch(79)->data << endl;
+    cout << dragonball->Search(999)->data << endl;
+    //cout << dragonball->Search(998)->data << endl;
+    cout << dragonball->Search(79)->data << endl;
     cout << dragonball->Successor(666)->data << endl;
     cout << dragonball->Successor(513)->data << endl;
     cout << dragonball->Predecessor(513)->data << endl;
@@ -50,26 +50,5 @@ int main(){
     dragonball->Levelorder();
     cout << endl;
     cout << dragonball->Rank(dragonball->Root(), 5)->data;
-    cout << endl;
-
-    BST<string> *dragonball2 = dragonball->Secede(dragonball->SSearch(888));
-    dragonball2->Inorder(dragonball2->Root());
-    cout << endl;
-    dragonball2->Levelorder();
-    cout << endl;
-    dragonball->Inorder(dragonball->Root());
-    cout << endl;
-    dragonball->Levelorder();
-    cout << endl;
-    dragonball2->Insert(666, "西魯");
-    dragonball2->Insert(995, "撒旦");
-    dragonball2->Inorder(dragonball2->Root());
-    cout << endl;
-    dragonball2->Levelorder();
-    cout << endl;
-    dragonball2->Remove(dragonball2->Search(520));
-    dragonball2->Inorder(dragonball2->Root());
-    cout << endl;
-    dragonball2->Levelorder();
     cout << endl;
 }
