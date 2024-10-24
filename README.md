@@ -102,7 +102,7 @@ int main(){
  */
 ```
 
-> [See Splay Tree and BST]()
+> [See Splay Tree and BST](/7_searchtree/)
 ------
 
 ### Recursive Call *
@@ -560,11 +560,29 @@ class AVL : public BST<T> {
 ```C++
 template <typename T> 
 class Splay : public BST<T> {
-  private:
-    Node<T> *splay(Node<T> node);
+  protected:
+    Node<T> *splay(Node<T> *node);
+    Node<T> *SearchIn(const int &key); // If searching failed, get previous node(not nullptr)
+    void attachAsLChild(Node<T> *p, Node<T> *child){
+        p->left = child;
+        if(this->isNode(child)){
+            child->parent = p;
+        }
+    }
+    void attachAsRChild(Node<T> *p, Node<T> *child){
+        p->right = child;
+        if(this->isNode(child)){
+            child->parent = p;
+        }
+    }
 
   public:
-    Node<T> *Search(const int &key) override;
+    // consturctor(Because of Secede() new Splay<T>())
+    Splay() : BST<T>(){};
+    Splay(Node<T> *a) : BST<T>(a){};
+
+    Node<T> *SSearch(const int &key); //Splay Search, it can't override Search(), because it will affect Successor() and Predecessor()...
+    BST<T> *Secede(Node<T> *current) override;
     void Insert(const int &key, const T &data) override;
     bool Delete(const int &key) override;
 };
