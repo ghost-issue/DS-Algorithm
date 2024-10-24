@@ -60,6 +60,49 @@ int test(){
     - obj1 : If it goes **out of function scope**(test()), object is destroyed
     - obj2 : Object is destroyed by **delete obj2**(manually), if you forget delete, it results in a **memory leak**
 
+#### Polymorphism: it only work with `pointer` or `reference` to a object
+```C++
+template <typename T>
+class foo{ // base class
+    private:
+        int a;
+        T ...;
+    public:
+        foo(int a) : a(a){};
+        virtual int product(int b){
+            return a*b;
+        }
+};
+
+template <typename T>
+class bar : public bar{ // derived class
+    public:
+        int product(int b) override {
+            if b == 0
+                return 0;
+            else if b == 1
+                return this->a;
+            else
+                return this->a + product(--b);
+        }
+}
+
+int main(){
+    foo abc = new bar(3);
+
+    bar.product(2); // bar's method
+}
+
+/*
+ * If it is "template" derived class(bar), it must use "this->" or "foo<T>::" to access foo.
+ *
+ * Using override, you must use both keyword(virtual and override) in base and derived class.
+ *
+ * If derived class doesn't override the virtual method, it will keep same as base method.
+ */
+```
+
+> [See Splay Tree and BST]()
 ------
 
 ### Recursive Call *
@@ -425,8 +468,8 @@ class BST {
     //注意: 如果有樹中樹(使用了AttachAs), 刪除到小樹的root, 再使用小樹會造成core dumped
     void AttachAsLS(Node<T> *current, BST<T> *&subtree); // only * copy pointer value(address)
     void AttachAsRS(Node<T> *current, BST<T> *&subtree); // *& reference to pointer, can modify pointer itself
-    void Remove(Node<T> *current); // Remove subtree
-    BST<T> *secede(Node<T> *current); // Remove subtree and return a subtree
+    virtual void Remove(Node<T> *current); // Remove subtree
+    virtual BST<T> *secede(Node<T> *current); // Remove subtree and return a subtree
     Node<T> *Rank(Node<T> *current, int i = 0);
 
     // Balance feature
