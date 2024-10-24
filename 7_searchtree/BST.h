@@ -600,8 +600,8 @@ inline Node<T>* BST<T>::Rotate34(Node<T> *child){
             return nullptr;
         }
 
-        if(p->left == child){
-            if(g->left == p){ // rotate(g) right
+        if(isLChild(child)){
+            if(isLChild(p)){ // rotate(g) right
                 FromParentTo(g, p);
                 p->parent = g->parent;
                 return Connect34(child, p, g, child->left, child->right, p->right, g->right);
@@ -611,7 +611,7 @@ inline Node<T>* BST<T>::Rotate34(Node<T> *child){
                 return Connect34(g, child, p, g->left, child->left, child->right, p->right);
             }
         } else{
-            if(g->left == p){ // rotate(p) left, rotate(g) right
+            if(isLChild(p)){ // rotate(p) left, rotate(g) right
                 FromParentTo(g, child);
                 child->parent = g->parent;
                 return Connect34(p, child, g, p->left, child->left, child->right, g->right);
