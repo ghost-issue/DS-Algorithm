@@ -96,7 +96,7 @@ class BST {
     virtual bool Delete(const int &key);
     void AttachAsLS(Node<T> *current, BST<T> *&subtree);
     void AttachAsRS(Node<T> *current, BST<T> *&subtree);
-    void Remove(Node<T> *current); // Remove subtree
+    virtual void Remove(Node<T> *current); // Remove subtree
     virtual BST<T> *Secede(Node<T> *current); // Remove subtree and return a subtree
     Node<T> *Rank(Node<T> *current, int i = 0);
 

@@ -25,10 +25,14 @@ class AVL : public BST<T> {
     }
 
   public:
+    AVL() : BST<T>(){};
+    AVL(Node<T> *a) : BST<T>(a){};
+
     void Insert(const int &key, const T &data) override;
     bool Delete(const int &key) override;
     Node<T> *RotateAt(Node<T> *current); // depends on (RotateLeft and RotateRight) or 2+3 Tree
-    // Remove and Secede override with RotateAt and Rotate34
+    void Remove(Node<T> *current) override; // Remove subtree (only work with 3+4 Tree, why?)
+    BST<T> *Secede(Node<T> *current) override; // Remove subtree and return a subtree (only work with 3+4 Tree, why?)
 };
 
 template <typename T>
@@ -163,6 +167,78 @@ inline Node<T>* AVL<T>::RotateAt(Node<T> *current) {
     } else{
         return current;
     } 
+}
+
+template <typename T>
+inline void AVL<T>::Remove(Node<T> *current){
+    if(this->isNode(current)){
+        queue<Node<T> *> q; 
+        q.push(current);
+
+        this->FromParentTo(current, nullptr);
+        this->updateSize(current->parent);
+        this->updateHeight(current->parent);
+
+        Node<T> *node = current->parent;
+        // check balanced by 3+4 Tree
+        // get unbalanced node "current" and get "current's" grandson to Rotate34
+        while(this->isNode(node)) {
+            if(!avlBalanced(node)){
+                cout << "Rotate Nodes" << endl;
+                node = this->Rotate34(tallerChild(tallerChild(node)));
+            } else{
+                node = node->parent;
+            }
+        }
+
+        while(!q.empty()){
+            Node<T> *tmp = q.front();
+            q.pop();
+
+            if(this->isNode(tmp->left)){
+                q.push(tmp->left);
+            }
+
+            if(this->isNode(tmp->right)){
+                q.push(tmp->right);
+            }
+
+            delete tmp;
+        }
+
+    } else{
+        cout << "Node is NULL!!" << endl;
+    }
+}
+
+template <typename T>
+inline BST<T>* AVL<T>::Secede(Node<T> *current){
+    BST<T> *subtree = new AVL<T>(current);
+
+    if(this->isNode(current)){
+        Node<T> *node = current->parent;
+
+        this->FromParentTo(current, nullptr);
+        this->updateSize(current->parent);
+        this->updateHeight(current->parent);
+        current->parent = nullptr;
+
+        // check balanced by 3+4 Tree
+        // get unbalanced node "current" and get "current's" grandson to Rotate34
+        while(this->isNode(node)) {
+            if(!avlBalanced(node)){
+                cout << "Rotate Nodes" << endl;
+                node = this->Rotate34(tallerChild(tallerChild(node)));
+            } else{
+                node = node->parent;
+            }
+        }
+
+    } else{
+        cout << "Node is NULL!!" << endl;
+    }
+
+    return subtree;
 }
 
 #endif
