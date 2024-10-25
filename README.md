@@ -546,7 +546,7 @@ class AVL : public BST<T> {
         } else if(BalFac(x) < 0){
             return x->right;
         } else{
-            if(this->isLChild(x)){ // 高度相同優先left-left or right-right
+            if(this->isLChild(x)){
                 return x->left;
             } else{
                 return x->right;
@@ -555,10 +555,15 @@ class AVL : public BST<T> {
     }
 
   public:
+    AVL() : BST<T>(){};
+    AVL(Node<T> *a) : BST<T>(a){};
+
     void Insert(const int &key, const T &data) override;
     bool Delete(const int &key) override;
-    Node<T> *RotateAt(Node<T> *current) override; // depends on (RotateLeft and RotateRight) or 2+3 Tree
-    // Remove and Secede override with RotateAt and Rotate34
+    Node<T> *RotateAt(Node<T> *current); // depends on (RotateLeft and RotateRight) or 2+3 Tree
+    void Remove(Node<T> *current) override; // Remove subtree (only work with 3+4 Tree, why?)
+    BST<T> *Secede(Node<T> *current) override; // Remove subtree and return a subtree (only work with 3+4 Tree, why?)
+};
 };
 ```
 ### Splay ADT
