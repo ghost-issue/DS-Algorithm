@@ -360,9 +360,16 @@ class Tree {
         - Balanced factor: **搜索，插入，刪除的節點與節點附近的節點, 都會被往上移到root附近**
     - [Red-Black Tree](/7_searchtree/RedBlack.h)
         - Balanced:
-    - [B-Tree](/7_searchtree/BTree.h)
+    - [B-Tree](/7_searchtree/BTree.h): Based on **multi-way search tree**
+        - Balanced:
     - [B+Tree](/7_searchtree/BpTree.h)
     - [k-d Tree](/7_searchtree/kdTree.h)
+
+- **multi-way search tree**: 基於記憶體訪問速度比硬碟速度快上5~6個數量級，**儘可能少訪問硬碟**，可以有效降低時間成本。
+    - 結構為把**k** layers的節點結合成**大節點**
+    - 提供一次訪問(大)節點，即可獲取到連續資料。例如2層結合成四路的大節點，3層結合成八路的大節點... **k層**結合成**2^k路的大節點**
+
+    > 前提是資料量大到記憶體放不下，且會頻繁的訪問硬碟的前提下
 ### Rules*
 
 `root` **>** `left child`
@@ -449,6 +456,7 @@ class BST {
   public:
     BST() : root(nullptr){};
     BST(Node<T> *a) : root(a){};
+    BST(int key, T data){ root = new Node<T>(key, data); }
 
     bool isEmpty() { return root == nullptr; };
     Node<T>* Root() { return root; };
@@ -557,6 +565,7 @@ class AVL : public BST<T> {
   public:
     AVL() : BST<T>(){};
     AVL(Node<T> *a) : BST<T>(a){};
+    AVL(int key, T data) : BST<T>(key, data){};
 
     void Insert(const int &key, const T &data) override;
     bool Delete(const int &key) override;
@@ -590,6 +599,7 @@ class Splay : public BST<T> {
     // consturctor(Because of Secede() new Splay<T>())
     Splay() : BST<T>(){};
     Splay(Node<T> *a) : BST<T>(a){};
+    Splay(int key, T data) : BST<T>(key, data){};
 
     Node<T> *SSearch(const int &key); //Splay Search, it can't override Search(), because it will affect Successor() and Predecessor()...
     BST<T> *Secede(Node<T> *current) override;
