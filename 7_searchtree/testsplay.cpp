@@ -51,4 +51,25 @@ int main(){
     cout << endl;
     cout << dragonball->Rank(dragonball->Root(), 5)->data;
     cout << endl;
+
+    BST<string> *dragonball2 = dragonball->Secede(dragonball->Search(888));
+    dragonball2->Inorder(dragonball2->Root());
+    cout << endl;
+    dragonball2->Levelorder();
+    cout << endl;
+    dragonball->Inorder(dragonball->Root());
+    cout << endl;
+    dragonball->Levelorder();
+    cout << endl;
+    dragonball2->Insert(666, "西魯");
+    dragonball2->Insert(995, "撒旦");
+    dragonball2->Inorder(dragonball2->Root());
+    cout << endl;
+    dragonball2->Levelorder();
+    cout << endl;
+    dragonball2->Remove(dragonball2->Search(999));
+    dragonball2->Inorder(dragonball2->Root());
+    cout << endl;
+    dragonball2->Levelorder();
+    cout << endl;
 }

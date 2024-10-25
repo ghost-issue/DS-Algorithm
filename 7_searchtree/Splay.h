@@ -6,6 +6,18 @@ class Splay : public BST<T> {
   protected:
     Node<T> *splay(Node<T> *node);
     Node<T> *SearchIn(const int &key); // If searching failed, get previous node(not nullptr)
+    void attachAsLChild(Node<T> *p, Node<T> *child){
+        p->left = child;
+        if(this->isNode(child)){
+            child->parent = p;
+        }
+    }
+    void attachAsRChild(Node<T> *p, Node<T> *child){
+        p->right = child;
+        if(this->isNode(child)){
+            child->parent = p;
+        }
+    }
 
   public:
     // consturctor(Because of Secede() new Splay<T>())
@@ -20,77 +32,83 @@ class Splay : public BST<T> {
 
 template <typename T>
 inline Node<T>* Splay<T>::splay(Node<T> *node){
-    if(this->isNode(node) && !this->isRoot(node)){
-        Node<T> *attachR = this->Successor(this->Max(node)->key);
-        Node<T> *attachL = this->Predecessor(this->Min(node)->key);
-        BST<T> *newTree = Secede(node);
+    Node<T> *p = nullptr;
+    Node<T> *g = nullptr;
+    while(this->isNode(node)){
+        p = node->parent;
 
-        auto splay_succ_rotate = [&](){
-            // 雙層splay Successor
-            while(this->isNode(attachR)){
-                Node<T> *attachRR = this->Successor(this->Max(attachR)->key); // i++
-                BST<T> *originR = Secede(node->right);
-                if(this->isNode(attachRR)){
-                    attachR = this->Successor(this->Max(attachRR)->key); // i++
+        if(this->isNode(p)){
+            g = p->parent;
 
-                    BST<T> *newR = Secede(attachRR);
-                    newR->RotateRight(attachRR);
-                    newR->AttachAsLS(newR->root, originR);
-                    newTree->AttachAsRS(newTree->root, newR);
-                } else{ // 最後的單層
-                    BST<T> *newR = Secede(attachR);
-                    newR->AttachAsLS(newR->root, originR);
-                    newTree->AttachAsRS(newTree->root, newR);
+            // 雙層splay
+            if(this->isNode(g)){
+                Node<T> *gg = g->parent;
+
+                if(this->isRChild(node)){ // rotate(g) left, rotate(p) left
+                    if(this->isRChild(p)){ 
+                        attachAsRChild(p, node->left);
+                        attachAsRChild(g, p->left);
+                        attachAsLChild(node, p);
+                        attachAsLChild(p, g);
+                    } else{ // rotate(p) left, rotate(g) right
+                        attachAsRChild(p, node->left);
+                        attachAsLChild(g, node->right);
+                        attachAsRChild(node, g);
+                        attachAsLChild(node, p);
+                    }
+                } else{
+                    if(this->isRChild(p)){ // rotate(p) right, rotate(g) left
+                        attachAsRChild(g, node->left);
+                        attachAsLChild(p, node->right);
+                        attachAsRChild(node, p);
+                        attachAsLChild(node, g);
+                    } else{ // rotate(g) right, rotate(p) right
+                        attachAsLChild(p, node->right);
+                        attachAsLChild(g, p->right);
+                        attachAsRChild(node, p);
+                        attachAsRChild(p, g);
+                    }
+                }
+
+                node->parent = gg;
+                if(this->isNode(gg)){
+                    if(gg->left == g){
+                        gg->left = node;
+                    } else{
+                        gg->right = node;
+                    }
+                }
+
+                this->updateSize(p);
+                this->updateHeight(p);
+                this->updateSize(g);
+                this->updateHeight(g);
+                this->updateSize(node);
+                this->updateHeight(node);
+
+                if(this->isRoot(node)){
                     break;
                 }
-            }
-        };
-
-        auto splay_prede_rotate = [&](){
-            // 雙層splay Predecessor
-            while(this->isNode(attachL)){
-                Node<T> *attachLL = this->Predecessor(this->Min(attachL)->key); // i++
-                BST<T> *originL = Secede(node->left);
-                if(this->isNode(attachLL)){
-                    attachL = this->Predecessor(this->Min(attachLL)->key); // i++
-
-                    BST<T> *newL = Secede(attachLL);
-                    newL->RotateLeft(attachLL);
-                    newL->AttachAsRS(newL->root, originL);
-                    newTree->AttachAsLS(newTree->root, newL);
-                } else{ // 最後的單層
-                    BST<T> *newL = Secede(attachL);
-                    newL->AttachAsRS(newL->root, originL);
-                    newTree->AttachAsLS(newTree->root, newL);
-                    break;
+            } else{ // 單層splay
+                if(this->isLChild(node)){
+                    attachAsLChild(p, node->right);
+                    attachAsRChild(node, p);
+                } else{
+                    attachAsRChild(p, node->left);
+                    attachAsLChild(node, p);
                 }
-            }
-        };
+                node->parent = nullptr;
 
-
-        // 假設succ和prede都存在就需要注意先後順序
-        // 越接近newTree的要先做(size height較小者)
-        if(this->isNode(attachL) && this->isNode(attachR)){
-            if(attachL->size > attachR->size){
-                splay_succ_rotate();
-                splay_prede_rotate();
-            } else{
-                splay_prede_rotate();
-                splay_succ_rotate();
+                this->updateSize(p);
+                this->updateHeight(p);
+                break;
             }
         } else{
-            splay_succ_rotate();
-            splay_prede_rotate();
+            break;
         }
-
-
-        this->updateHeight(newTree->root);
-        this->updateSize(newTree->root);
-
-        return newTree->root;
-    } else{
-        return this->root;
     }
+
+    return node;
 }
 
 template <typename T>
