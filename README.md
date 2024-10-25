@@ -352,12 +352,12 @@ class Tree {
             - avlBalanced: `-2 < balFac(current) < 2`
     - [Splay Tree](/7_searchtree/Splay.h)
         - Splay(node):**把node升到root**
-            - **雙層Splay**:與3+4 Tree類似，不一樣的地方就是主要收縮Splay Tree的關鍵
+            - **雙層Splay**:與3+4 Tree類似，**不一樣的地方就是收縮Splay Tree的關鍵**
             - **單層Splay**:與2+3 Tree一樣
         - Balanced: **Data locality**
             - 剛被訪問的資料可能會被再次訪問
             - 將被訪問的資料可能跟前不久訪問的資料很接近
-        - Balanced factor: 搜索，插入，刪除的節點與節點附近的節點, 都會被往上移到root附近
+        - Balanced factor: **搜索，插入，刪除的節點與節點附近的節點, 都會被往上移到root附近**
     - [Red-Black Tree](/7_searchtree/RedBlack.h)
         - Balanced:
     - [B-Tree](/7_searchtree/BTree.h)
