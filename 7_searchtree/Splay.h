@@ -1,3 +1,6 @@
+#ifndef Splay_H
+#define Splay_H
+
 #include "BST.h"
 using namespace std;
 
@@ -23,6 +26,7 @@ class Splay : public BST<T> {
     // consturctor(Because of Secede() new Splay<T>())
     Splay() : BST<T>(){};
     Splay(Node<T> *a) : BST<T>(a){};
+    Splay(int key, T data) : BST<T>(key, data){};
 
     Node<T> *SSearch(const int &key); //Splay Search, it can't override Search(), because it will affect Successor() and Predecessor()...
     BST<T> *Secede(Node<T> *current) override; // Remove subtree and return a subtree
@@ -231,3 +235,5 @@ bool Splay<T>::Delete(const int &key){
         return false;
     }
 }
+
+#endif

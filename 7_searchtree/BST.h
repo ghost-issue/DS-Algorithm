@@ -73,6 +73,7 @@ class BST {
   public:
     BST() : root(nullptr){};
     BST(Node<T> *a) : root(a){};
+    BST(int key, T data){ root = new Node<T>(key, data); }
 
     bool isEmpty() { return root == nullptr; };
     Node<T> *Root() { return root; };

@@ -72,4 +72,8 @@ int main(){
     cout << endl;
     dragonball2->Levelorder();
     cout << endl;
+
+    BST<string>* dragonball4 = new Splay<string>(66, "大魔王");
+    dragonball4->Levelorder();
+    cout << endl;
 }
