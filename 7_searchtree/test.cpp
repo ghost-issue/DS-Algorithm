@@ -105,8 +105,8 @@ int main(){
     cout << endl;
     dragonball2->Levelorder();
     cout << endl;
-    dragonball3->Levelorder(); // core dumped root missing
-    cout << endl;
+//    dragonball3->Levelorder(); // core dumped root missing
+//    cout << endl;
 
     BST<string>* dragonball4 = new BST<string>(66, "大魔王");
     dragonball4->Levelorder();

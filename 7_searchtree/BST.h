@@ -30,11 +30,11 @@ template <typename T>
 class BST {
   protected:
     Node<T> *root;
-    bool isNode(Node<T> *node) { return (node != nullptr) ? true : false; }
+    bool isNode(Node<T> *node) { return node != nullptr; }
     bool isRoot(Node<T> *node) { return isNode(node) ? (node->parent == nullptr) : false; }
-    bool isLChild(Node<T> *node) { return !isRoot(node) && (node->parent->left == node); } // this node is left child of its parent?
-    bool isRChild(Node<T> *node) { return !isRoot(node) && (node->parent->right == node); } // this node is right child of its parent?
-    bool hasParent(Node<T> *node) { return !isRoot(node); }
+    bool isLChild(Node<T> *node) { return hasParent(node) && (node->parent->left == node); } // this node is left child of its parent?
+    bool isRChild(Node<T> *node) { return hasParent(node) && (node->parent->right == node); } // this node is right child of its parent?
+    bool hasParent(Node<T> *node) { return isNode(node) ? (node->parent != nullptr) : false; }
     bool hasLChild(Node<T> *node) { return isNode(node) ? isNode(node->left) : false; }
     bool hasRChild(Node<T> *node) { return isNode(node) ? isNode(node->right) : false; }
     bool hasChild(Node<T> *node) { return hasLChild(node) || hasRChild(node); }
