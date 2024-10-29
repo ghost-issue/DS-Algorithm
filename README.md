@@ -358,16 +358,20 @@ class Tree {
             - 剛被訪問的資料可能會被再次訪問
             - 將被訪問的資料可能跟前不久訪問的資料很接近
         - Balanced factor: **搜索，插入，刪除的節點與節點附近的節點, 都會被往上移到root附近**
-    - [Red-Black Tree](/7_searchtree/RedBlack.h)
+    - [Red-Black Tree](/7_searchtree/RedBlack.h): 放寬AVL的avlBalanced標準為**左右子樹不相差兩倍**，**紅黑樹等價4階B Tree**
         - Balanced:
     - [B-Tree](/7_searchtree/BTree.h): Based on **multi-way search tree**
-        - Balanced:
-    - [B+Tree](/7_searchtree/BpTree.h)
+        - BTree: 
+            - **internal nodes 不會有子節點是null，只有leaves(external nodes)才會是子節點皆為null**
+            - 只有root的樹成長是由下往上，當Insert到超出大節點的容量，就會向上建立新root
+        - Balanced: **扁平化分支**，降低層數，並且限制除了root以外的**節點的child(分支)數量的下限(m//2, m)**，像是3階樹又稱為(2, 3)樹， 8階樹又稱為(4, 8)樹...
+    - [B+Tree](/7_searchtree/BpTree.h): A variant of B Tree
     - [k-d Tree](/7_searchtree/kdTree.h)
 
 - **multi-way search tree**: 基於記憶體訪問速度比硬碟速度快上5~6個數量級，**儘可能少訪問硬碟**，可以有效降低時間成本。
-    - 結構為把**k** layers的節點結合成**大節點**
-    - 提供一次訪問(大)節點，即可獲取到連續資料。例如2層結合成四路的大節點，3層結合成八路的大節點... **k層**結合成**2^k路的大節點**
+    - 結構為把**k** layers的Binary Tree節點結合成**大節點**
+    - 提供一次訪問(大)節點，即可獲取到連續資料。例如2層結合成四路(4 children)的大節點，3層結合成八路(8 children)的大節點... **k層**結合成**2^k階的大節點**
+    - m階B Tree代表著一個大節點最多可以有m個sub-tree。
 
     > 前提是資料量大到記憶體放不下，且會頻繁的訪問硬碟的前提下
 ### Rules*
@@ -399,12 +403,13 @@ struct Node {
     int size; // node size = left subtree size + right subtree size + 1
     int height; // node height(edges) = 1 + max(left child height, right child height)
     T data;
+    bool color; // black: false, red: true
 
-    // 1 node: default size = 1, default height = 0(no edges)
-    // 0 node: default size = 0, default height = -1(for AVL)
-    Node(int key, T data, int size=1, int height=0)
-        : parent(nullptr), left(nullptr), right(nullptr), key(key),
-          size(size), height(height), data(data){};
+    // 1 node: default size = 1, default height = 0(no edges), default color = red
+    // 0 node: default size = 0, default height = -1(for AVL), default color = black
+    Node(int key, T data, int size = 1, int height = 0, bool color = false)
+        : parent(nullptr), left(nullptr), right(nullptr), key(key), size(size),
+          height(height), data(data), color(color){};
 };
 
 template <typename T> 
@@ -609,6 +614,50 @@ class Splay : public BST<T> {
 ```
 ### RedBlack ADT
 ### B-Tree ADT
+```C++
+template <typename T>
+struct BTNode{
+    BTNode<T> *parent;
+    vector<T> key;
+    vector<BTNode<T> *> child; // 數量是key + 1
+
+    BTNode() : parent(nullptr){};
+    BTNode(T e, BTNode<T> *left=nullptr, BTNode<T> *right=nullptr):
+        parent(nullptr){
+        key.insert(0, e);
+        child.insert(0, left);
+        child.insert(1, right);
+        if(left != nullptr){ left->parent = this; }
+        if(right != nullptr){ right->parent = this; }
+    }
+};
+
+template <typename T>
+class BTree{
+    protected:
+        BTNode<T> *root;
+        BTNode<T> *prev; // search()最後訪問的非空節點
+        int size;
+        int order; // B Tree layer
+        void solveOverflow(BTNode<T> *);
+        void solveUnderflow(BTNode<T> *);
+
+    public:
+        BTree(int order=3) : size(0), order(order){ // 初始化預設3階B Tree，又稱為2-3樹，代表child的數量
+            root = new BTree<T>();
+            prev = nullptr;
+        };
+
+        bool isBTNode(BTNode<T> *node){ return node != nullptr; }
+        const int Order() { return order; }
+        const int Size() { return size; }
+        BTNode<T> *&Root() { return root; }
+        bool isEmpty() { return root == nullptr; }
+        BTNode<T> *Search(const T &e);
+        void Insert(const T &e);
+        bool Delete(const T &e);
+};
+```
 ### B+Tree ADT
 ### kd-Tree ADT
 ## Table
