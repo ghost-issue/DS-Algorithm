@@ -19,10 +19,11 @@ struct Node {
     int size;
     int height;
     T data;
+    bool color;
 
-    Node(int key, T data, int size = 1, int height = 0)
+    Node(int key, T data, int size = 1, int height = 0, bool color = true)
         : parent(nullptr), left(nullptr), right(nullptr), key(key), size(size),
-          height(height), data(data){};
+          height(height), data(data), color(color){};
 };
 
 template <typename T> 
