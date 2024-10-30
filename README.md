@@ -616,44 +616,118 @@ class Splay : public BST<T> {
 ### B-Tree ADT
 ```C++
 template <typename T>
-struct BTNode{
-    BTNode<T> *parent;
+struct BNode{
+    BNode<T> *parent;
     vector<T> key;
-    vector<BTNode<T> *> child; // 數量是key + 1
+    vector<BNode<T> *> child; // 數量是key + 1
 
-    BTNode() : parent(nullptr){};
-    BTNode(T e, BTNode<T> *left=nullptr, BTNode<T> *right=nullptr):
+    BNode() : parent(nullptr){};
+    BNode(T e, BNode<T> *lchild=nullptr, BNode<T> *rchild=nullptr):
         parent(nullptr){
-        key.insert(0, e);
-        child.insert(0, left);
-        child.insert(1, right);
-        if(left != nullptr){ left->parent = this; }
-        if(right != nullptr){ right->parent = this; }
+        key.insert(key.begin(), e);
+        child.insert(child.begin(), rchild);
+        child.insert(child.begin(), lchild);
+        if(lchild != nullptr){ lchild->parent = this; }
+        if(rchild != nullptr){ rchild->parent = this; }
     }
 };
 
 template <typename T>
 class BTree{
     protected:
-        BTNode<T> *root;
-        BTNode<T> *prev; // search()最後訪問的非空節點
+        BNode<T> *root;
+        BNode<T> *prev; // search()最後訪問的非空節點, 同時也用在左右兄弟姐妹
         int size;
         int order; // B Tree layer
-        void solveOverflow(BTNode<T> *);
-        void solveUnderflow(BTNode<T> *);
+        void solveOverflow(BNode<T> *);
+        void solveUnderflow(BNode<T> *);
 
+        // type predicate
+        bool isBNode(BNode<T> *node){ return node != nullptr; }
+        bool hasParent(BNode<T> *node){ return isBNode(node) ? isBNode(node->parent) : false; }
+        bool hasSibling(BNode<T> *node){
+            if(hasParent(node)){
+                for(auto sibling : node->parent->child){
+                    if(isBNode(sibling) && sibling != node){
+                        return true;
+                    }
+                }
+
+                return false;
+            } else{
+                return false;
+            }
+        }
+        bool hasLSibling(BNode<T> *node){
+            if(hasSibling(node)){
+                for(int i = 1; i < node->parent->child.size(); ++i){
+                    if(node->parent->child[i] == node){
+                        prev = node->parent->child[i-1]; // prev = left sibling
+                        return true;
+                    }
+                }
+
+                return false;
+            } else{
+                return false;
+            }
+        }
+        bool hasRSibling(BNode<T> *node){
+            if(hasSibling(node)){
+                for(int i = 0; i < node->parent->child.size() - 1; ++i){
+                    if(node->parent->child[i] == node){
+                        prev = node->parent->child[i+1]; // prev = right sibling
+                        return true;
+                    }
+                }
+
+                return false;
+            } else{
+                return false;
+            }
+        }
+        int isNChild(BNode<T> *node){
+            if(hasParent(node)){
+                for(int i = 0; i < node->parent->child.size(); ++i){
+                    if(node->parent->child[i] == node){
+                        return i;
+                    }
+                }
+
+                cout << "it is werid!!" << endl;
+                return -1;
+            } else{
+                cout << "it is root!!" << endl;
+                return -1;
+            }
+        }
+        int isNKey(BNode<T> *node,const T &key){
+            if(isBNode(node)){
+                for(int i = 0; i < node->key.size(); ++i){
+                    if(node->key[i] == key){
+                        return i;
+                    }
+                }
+            }
+
+            return -1;
+        }
     public:
         BTree(int order=3) : size(0), order(order){ // 初始化預設3階B Tree，又稱為2-3樹，代表child的數量
-            root = new BTree<T>();
+            root = new BNode<T>();
+            root->child.push_back(nullptr); // init: Child KeyC KC KC
             prev = nullptr;
         };
 
-        bool isBTNode(BTNode<T> *node){ return node != nullptr; }
+        void Levelorder(); // level0->leveln, left->right
+
         const int Order() { return order; }
         const int Size() { return size; }
-        BTNode<T> *&Root() { return root; }
-        bool isEmpty() { return root == nullptr; }
-        BTNode<T> *Search(const T &e);
+        BNode<T> *&Root() { return root; }
+        bool isEmpty() { return size == 0; }
+        BNode<T> *Min(BNode<T> *current);
+        BNode<T> *Max(BNode<T> *current);
+        BNode<T> *Search(const T &e);
         void Insert(const T &e);
         bool Delete(const T &e);
 };
