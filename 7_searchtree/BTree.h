@@ -1,47 +1,44 @@
 #include <iostream>
 #include <vector>
+#include <queue>
 #include "Entry.h"
+#include "print.h"
 using namespace std;
 
 template <typename T>
-struct BTNode{
-    BTNode<T> *parent;
+struct BNode{
+    BNode<T> *parent;
     vector<T> key;
-    vector<BTNode<T> *> child; // 數量是key + 1
+    vector<BNode<T> *> child; // 數量是key + 1
 
-    BTNode() : parent(nullptr){};
-    BTNode(T e, BTNode<T> *left=nullptr, BTNode<T> *right=nullptr):
+    BNode() : parent(nullptr){};
+    BNode(T e, BNode<T> *lchild=nullptr, BNode<T> *rchild=nullptr):
         parent(nullptr){
-        key.insert(0, e);
-        child.insert(0, left);
-        child.insert(1, right);
-        if(left != nullptr){ left->parent = this; }
-        if(right != nullptr){ right->parent = this; }
+        key.insert(key.begin(), e);
+        child.insert(child.begin(), rchild);
+        child.insert(child.begin(), lchild);
+        if(lchild != nullptr){ lchild->parent = this; }
+        if(rchild != nullptr){ rchild->parent = this; }
     }
 };
 
 template <typename T>
 class BTree{
     protected:
-        BTNode<T> *root;
-        BTNode<T> *prev; // search()最後訪問的非空節點
+        BNode<T> *root;
+        BNode<T> *prev; // search()最後訪問的非空節點, 同時也用在左右兄弟姐妹
         int size;
-        int order; // B Tree layer
-        void solveOverflow(BTNode<T> *);
-        void solveUnderflow(BTNode<T> *);
+        int order; // m階B Tree，為child數量上限
+        void solveOverflow(BNode<T> *);
+        void solveUnderflow(BNode<T> *);
 
-    public:
-        BTree(int order=3) : size(0), order(order){ // 初始化預設3階B Tree，又稱為2-3樹，代表child的數量
-            root = new BTree<T>();
-            prev = nullptr;
-        };
-
-        bool isBTNode(BTNode<T> *node){ return node != nullptr; }
-        bool hasParent(BTNode<T> *node){ return isBTNode(node) ? isBTNode(node->parent) : false; }
-        bool hasSibling(BTNode<T> *node){
+        // type predicate
+        bool isBNode(BNode<T> *node){ return node != nullptr; }
+        bool hasParent(BNode<T> *node){ return isBNode(node) ? isBNode(node->parent) : false; }
+        bool hasSibling(BNode<T> *node){
             if(hasParent(node)){
                 for(auto sibling : node->parent->child){
-                    if(isBTNode(sibling) && sibling != node){
+                    if(isBNode(sibling) && sibling != node){
                         return true;
                     }
                 }
@@ -51,9 +48,9 @@ class BTree{
                 return false;
             }
         }
-        bool hasLSibling(BTNode<T> *node){
+        bool hasLSibling(BNode<T> *node){
             if(hasSibling(node)){
-                for(int i = 1; i < node->parent->child.size(); i++){
+                for(int i = 1; i < node->parent->child.size(); ++i){
                     if(node->parent->child[i] == node){
                         prev = node->parent->child[i-1]; // prev = left sibling
                         return true;
@@ -65,9 +62,9 @@ class BTree{
                 return false;
             }
         }
-        bool hasRSibling(BTNode<T> *node){
+        bool hasRSibling(BNode<T> *node){
             if(hasSibling(node)){
-                for(int i = 0; i < node->parent->child.size() - 1; i++){
+                for(int i = 0; i < node->parent->child.size() - 1; ++i){
                     if(node->parent->child[i] == node){
                         prev = node->parent->child[i+1]; // prev = right sibling
                         return true;
@@ -79,9 +76,9 @@ class BTree{
                 return false;
             }
         }
-        int isNChild(BTNode<T> *node){
+        int isNChild(BNode<T> *node){
             if(hasParent(node)){
-                for(int i = 0; i < node->parent->child.size(); i++){
+                for(int i = 0; i < node->parent->child.size(); ++i){
                     if(node->parent->child[i] == node){
                         return i;
                     }
@@ -94,21 +91,84 @@ class BTree{
                 return -1;
             }
         }
+        int isNKey(BNode<T> *node,const T &key){
+            if(isBNode(node)){
+                for(int i = 0; i < node->key.size(); ++i){
+                    if(node->key[i] == key){
+                        return i;
+                    }
+                }
+            }
+
+            return -1;
+        }
+    public:
+        BTree(int order=3) : size(0), order(order){ // 初始化預設3階B Tree，又稱為2-3樹，代表child的數量
+            root = new BNode<T>();
+            root->child.push_back(nullptr); // 跟child比key多一，所以預設0key, 1 null child
+            prev = nullptr;
+        };
+
+        void Levelorder(); // level0->leveln, left->right
+
         const int Order() { return order; }
         const int Size() { return size; }
-        BTNode<T> *&Root() { return root; }
+        BNode<T> *&Root() { return root; }
         bool isEmpty() { return size == 0; }
-        BTNode<T> *Search(const T &e);
+        BNode<T> *Min(BNode<T> *current);
+        BNode<T> *Max(BNode<T> *current);
+        BNode<T> *Search(const T &e);
         void Insert(const T &e);
         bool Delete(const T &e);
 };
 
+template <typename T> 
+inline void BTree<T>::Levelorder() {
+    queue<BNode<T> *> q;
+    q.push(root);
+
+    while (!q.empty() && !isEmpty()) {
+        BNode<T> *tmp = q.front();
+        q.pop();
+
+        print(tmp->key.begin(), tmp->key.end());
+
+        for(auto child : tmp->child){
+            if(isBNode(child)){
+                q.push(child);
+            }
+        }
+    }
+}
+
 template <typename T>
-inline BTNode<T> *BTree<T>::Search(const T &e){
-    BTNode<T> *current = root;
+inline BNode<T>* BTree<T>::Min(BNode<T> *current){
+    if(isBNode(current)){
+        while(isBNode( *(current->child.begin())) ){
+            current = *(current->child.begin());
+        }
+    }
+
+    return current;
+}
+
+template <typename T>
+inline BNode<T>* BTree<T>::Max(BNode<T> *current){
+    if(isBNode(current)){
+        while(isBNode( *(current->child.rbegin())) ){
+            current = *(current->child.rbegin());
+        }
+    }
+
+    return current;
+}
+
+template <typename T>
+inline BNode<T> *BTree<T>::Search(const T &e){
+    BNode<T> *current = root;
     prev = nullptr;
 
-    while(isBTNode(current)){
+    while(isBNode(current)){
         auto child = current->child.begin(), key = current->key.begin();
         
         while(child != current->child.end() && key != current->key.end()){
@@ -123,7 +183,10 @@ inline BTNode<T> *BTree<T>::Search(const T &e){
         }
 
         prev = current;
-        current = child;
+        if(current->child.size() > 0)
+            current = *child;
+        else
+            break;
     }
 
     return current;
@@ -131,61 +194,71 @@ inline BTNode<T> *BTree<T>::Search(const T &e){
 
 template <typename T>
 inline void BTree<T>::Insert(const T &e){
-    BTNode<T> *v = Search(e);
-    if(isBTNode(v)){
+    BNode<T> *v = Search(e);
+    int i = isNKey(v, e);
+
+    if(isBNode(v) && i != -1){
         cout << e << " is exist in Tree!!" << endl;
         return;
     } else{
-        int i;
         for(i = 0; i < prev->key.size(); i++){
             if(e < prev->key[i]){
                 break;
             }
         }
-        prev->key.insert(i, e);
-        prev->child.insert(i+1, nullptr);
+        prev->key.insert(prev->key.begin() + i, e);
+        prev->child.insert(prev->child.begin() + i, nullptr);
         solveOverflow(prev);
-        size++;
+        ++size;
     }
 }
 
 template <typename T>
-inline void BTree<T>::solveOverflow(BTNode<T> *current){
-    while(isBTNode(current) && current->key.size() > order){
+inline void BTree<T>::solveOverflow(BNode<T> *current){
+    while(isBNode(current) && current->child.size() > order){
         int index = order/2;
-        BTNode<T> *p = current->parent;
+        BNode<T> *p = current->parent;
 
-        if(isBTNode(p)){
-            BTNode<T> *newLeft= new BTNode<T>();
+        cout << "Overflow" << endl;
+        if(isBNode(p)){
+            BNode<T> *newLeft= new BNode<T>();
             newLeft->parent = p;
             int left_index = isNChild(current);
             p->key.insert(p->key.begin() + left_index, current->key[index]);
             p->child.insert(p->child.begin() + left_index, newLeft);
 
-            for(int j = 0; j < index; j++){
+            for(int j = 0; j < index; ++j){
                 newLeft->key.push_back(current->key[j]);
             }
-            current->key.erase(current->key.begin(), current->key.begin() + index);
+            current->key.erase(current->key.begin(), current->key.begin() + index + 1);
 
-            for(int j = 0; j <= index; j++){
+            for(int j = 0; j <= index; ++j){
                 newLeft->child.push_back(current->child[j]);
+
+                if(isBNode(current->child[j])){
+                    current->child[j]->parent = newLeft;
+                }
             }
-            current->child.erase(current->child.begin(), current->child.begin() + index);
+            current->child.erase(current->child.begin(), current->child.begin() + index + 1);
 
             current = p;
         } else{ // 原root容量滿了，建立新root
-            BTNode<T> *newRight = new BTNode<T>();
-            BTNode<T> *newRoot = new BTNode<T>(current->key[index], left=current, right=newRight);
+            BNode<T> *newRight = new BNode<T>();
+            BNode<T> *newRoot = new BNode<T>(current->key[index], current, newRight);
             current->parent = newRoot;
             newRight->parent = newRoot;
 
-            for(int j = index+1; j < current->key.size(); j++){
+            for(int j = index+1; j < current->key.size(); ++j){
                 newRight->key.push_back(current->key[j]);
             }
             current->key.erase(current->key.begin() + index, current->key.end());
 
-            for(int j = index+1; j < current->child.size(); j++){
+            for(int j = index+1; j < current->child.size(); ++j){
                 newRight->child.push_back(current->child[j]);
+
+                if(isBNode(current->child[j])){
+                    current->child[j]->parent = newRight;
+                }
             }
             current->child.erase(current->child.begin() + index + 1, current->child.end());
 
@@ -197,17 +270,12 @@ inline void BTree<T>::solveOverflow(BTNode<T> *current){
 
 template <typename T>
 inline bool BTree<T>::Delete(const T &e){
-    BTNode<T> *v = Search(e);
+    BNode<T> *v = Search(e);
+    int i = isNKey(v, e);
 
-    if(isBTNode(v)){
-        int i;
-        for(i = 0; i < v->key.size(); i++){
-            if(v->key[i] == e)
-                break;
-        }
-
+    if(isBNode(v) && i != -1){
         if(v->child[0] != nullptr){ // find Successor
-            BTNode<T> *u = v->child[i+1];
+            BNode<T> *u = v->child[i+1];
             while(u->child[0] != nullptr){
                 u = u->child[0];
             }
@@ -219,70 +287,96 @@ inline bool BTree<T>::Delete(const T &e){
         v->child.erase(v->child.begin() + i);
         solveUnderflow(v);
         size--;
+        return true;
     } else{
-        cout << e << "is not in Tree!!" << endl;
+        cout << e << " is not in Tree!!" << endl;
         return false;
     }
 }
 
 template <typename T>
-inline void BTree<T>::solveUnderflow(BTNode<T> *current){
+inline void BTree<T>::solveUnderflow(BNode<T> *current){
     int underbound = order/2;
 
-    while(current->key.size() < underbound && current != root){
+    while(isBNode(current) && current->child.size() < underbound + 1){
+        cout << "Underflow" << endl;
+
         if(hasLSibling(current)){
+            BNode<T> *p = current->parent;
             int parent_index = isNChild(prev);
             int left_index = prev->key.size();
             --left_index;
-            if(prev->child.size() >= underbound + 1){
-                current->key.insert(0, current->parent->key[parent_index]);
-                current->child.insert(0, prev->child[left_index]);
-                current->parent->key.erase(current->parent->key.begin() + parent_index);
-                current->parent->key.insert(current->parent->key.begin() + parent_index, prev->key[left_index]);
+
+            if(prev->child.size() > underbound + 1){ // prev is current's left sibling
+                current->key.insert(current->key.begin(), p->key[parent_index]);
+                current->child.insert(current->child.begin(), prev->child[left_index]);
+                if(isBNode(prev->child[left_index])){ prev->child[left_index]->parent = current; }
+                p->key.erase(p->key.begin() + parent_index);
+                p->key.insert(p->key.begin() + parent_index, prev->key[left_index]);
                 prev->key.pop_back();
                 prev->child.pop_back();
                 break;
             } else{
-                current->key.insert(0, current->parent->key[parent_index]);
-                current->parent->key.erase(current->parent->key.begin() + parent_index);
-                current->parent->child.erase(current->parent->child.begin() + parent_index);
+                current->key.insert(current->key.begin(), p->key[parent_index]);
+                p->key.erase(p->key.begin() + parent_index);
+                p->child.erase(p->child.begin() + parent_index);
                 
                 for(auto rbegin = prev->key.rbegin(); rbegin != prev->key.rend(); ++rbegin){
-                    current->key.insert(0, rbegin);
+                    current->key.insert(current->key.begin(), *rbegin);
                 }
 
                 for(auto rbegin = prev->child.rbegin(); rbegin != prev->child.rend(); ++rbegin){
-                    current->child.insert(0, rbegin);
+                    current->child.insert(current->child.begin(), *rbegin);
+
+                    if(isBNode(*rbegin)){
+                        (*rbegin)->parent = current;
+                    }
                 }
 
+                current = p;
                 delete prev;
             }
         } else if(hasRSibling(current)){
+            BNode<T> *p = current->parent;
             int parent_key_index = isNChild(current);
 
-            if(prev->child.size() >= underbound + 1){
-                current->key.push_back(current->parent->key[parent_key_index]);
+            if(prev->child.size() > underbound + 1){ // prev is current's right sibling
+                current->key.push_back(p->key[parent_key_index]);
                 current->child.push_back(prev->child[0]);
-                current->parent->key.erase(current->parent->key.begin() + parent_key_index);
-                current->parent->key.insert(current->parent->key.begin() + parent_key_index, prev->key[0]);
-                prev->key.erase(0);
-                prev->child.erase(0);
+                if(isBNode(prev->child[0])){ prev->child[0]->parent = current; }
+                p->key.erase(p->key.begin() + parent_key_index);
+                p->key.insert(p->key.begin() + parent_key_index, prev->key[0]);
+                prev->key.erase(prev->key.begin());
+                prev->child.erase(prev->child.begin());
                 break;
             } else{
-                current->key.push_back(current->parent->key[parent_key_index]);
-                current->parent->key.erase(current->parent->key.begin() + parent_key_index);
-                current->parent->child.erase(current->parent->child.begin() + parent_key_index + 1);
+                current->key.push_back(p->key[parent_key_index]);
+                p->key.erase(p->key.begin() + parent_key_index);
+                p->child.erase(p->child.begin() + parent_key_index + 1);
 
-                for(auto rbegin = prev->key.rbegin(); rbegin != prev->key.rend(); ++rbegin){
-                    current->key.push_back(rbegin);
+                for(auto begin = prev->key.begin(); begin != prev->key.end(); ++begin){
+                    current->key.push_back(*begin);
                 }
 
-                for(auto rbegin = prev->child.rbegin(); rbegin != prev->child.rend(); ++rbegin){
-                    current->child.push_back(rbegin);
+                for(auto begin = prev->child.begin(); begin != prev->child.end(); ++begin){
+
+                    current->child.push_back(*begin);
+                    if(isBNode(*begin)){
+                        (*begin)->parent = current;
+                    }
                 }
 
+                current = p;
                 delete prev;
             }
+        } else{ // 沒有左右sibling就是root
+            if(current->child.size() == 1){
+                root = current->child[0];
+                root->parent = nullptr;
+                delete current;
+            }
+            break;
         }
     }
 }
+
