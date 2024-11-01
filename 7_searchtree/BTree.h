@@ -1,7 +1,9 @@
+#ifndef BTree_H
+#define BTree_H
+
 #include <iostream>
 #include <vector>
 #include <queue>
-#include "Entry.h"
 #include "print.h"
 using namespace std;
 
@@ -29,8 +31,8 @@ class BTree{
         BNode<T> *prev; // search()最後訪問的非空節點, 同時也用在左右兄弟姐妹
         int size;
         int order; // m階B Tree，為child數量上限
-        void solveOverflow(BNode<T> *);
-        void solveUnderflow(BNode<T> *);
+        virtual void solveOverflow(BNode<T> *);
+        virtual void solveUnderflow(BNode<T> *);
 
         // type predicate
         bool isBNode(BNode<T> *node){ return node != nullptr; }
@@ -117,9 +119,9 @@ class BTree{
         bool isEmpty() { return size == 0; }
         BNode<T> *Min(BNode<T> *current);
         BNode<T> *Max(BNode<T> *current);
-        BNode<T> *Search(const T &e);
-        void Insert(const T &e);
-        bool Delete(const T &e);
+        virtual BNode<T> *Search(const T &e);
+        virtual void Insert(const T &e);
+        virtual bool Delete(const T &e);
 };
 
 template <typename T> 
@@ -380,3 +382,4 @@ inline void BTree<T>::solveUnderflow(BNode<T> *current){
     }
 }
 
+#endif

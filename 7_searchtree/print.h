@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include "Entry.h"
 using namespace std;
 
 // print
@@ -21,4 +22,12 @@ void print(T a[], int size){
 
 inline void print(string str){
     cout << str << endl;
+}
+
+template <typename K, typename V>
+void print(const Entry<K, V> &begin, const Entry<K, V> &end){
+    for(auto elem = begin; elem != end; ++elem){
+        cout << (*elem).key << "-" << (*elem).data << ' ';
+    }
+    cout << endl;
 }
