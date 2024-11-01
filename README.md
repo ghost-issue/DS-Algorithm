@@ -366,6 +366,11 @@ class Tree {
             - 只有root的樹成長是由下往上，當Insert到超出大節點的容量，就會向上建立新root
         - Balanced: **扁平化分支**，降低層數，並且限制除了root以外的**節點的child(分支)數量的下限(m//2, m)**，像是3階樹又稱為(2, 3)樹， 8階樹又稱為(4, 8)樹...
     - [B+Tree](/7_searchtree/BpTree.h): A variant of B Tree
+        - structure:
+            - 所有key和data都放置在leaves上，且internal nodes只放置key(B Tree是不區分data和key，且不會像B+樹出現重複的key值)
+            - leaves node帶有next指針指向下一個leaf
+        - Pros
+            - 可以更好地使用連續資料(leaf2->leaf3->leaf4...)，像是硬碟
     - [k-d Tree](/7_searchtree/kdTree.h)
 
 - **multi-way search tree**: 基於記憶體訪問速度比硬碟速度快上5~6個數量級，**儘可能少訪問硬碟**，可以有效降低時間成本。
@@ -471,9 +476,9 @@ class BST {
     void Levelorder();                // level0->leveln, left->right
 
     // BBST friend and derive class(with template)
-    friend class AVL<T>;
-    friend class RedBlack<T>;
-    friend class Splay<T>;
+    //friend class AVL<T>;
+    //friend class RedBlack<T>;
+    //friend class Splay<T>;
 
     // BST extensions
     Node<T>* Min(Node<T> *current);
@@ -715,7 +720,7 @@ class BTree{
     public:
         BTree(int order=3) : size(0), order(order){ // 初始化預設3階B Tree，又稱為2-3樹，代表child的數量
             root = new BNode<T>();
-            root->child.push_back(nullptr); // init: Child KeyC KC KC
+            root->child.push_back(nullptr); // init: C KC KC KC
             prev = nullptr;
         };
 
