@@ -164,7 +164,7 @@ inline BST<T>* Splay<T>::Secede(Node<T> *current){
 
 template <typename T>
 void Splay<T>::Insert(const int &key, const T &data){
-    Node<T> *current = SSearch(key);
+    Node<T> *current = SearchIn(key);
 
     if (this->isNode(current) && current->key == key){
         current->data = data;
@@ -178,25 +178,15 @@ void Splay<T>::Insert(const int &key, const T &data){
 
         if (this->isNode(current)) {
             if (current->key > key) {
-                current->parent = newNode;
-                newNode->right = current;
-                BST<T> *treeL = Secede(current->left);
-                this->AttachAsLS(newNode, treeL);
-                this->root = newNode;
+                current->left = newNode;
+                newNode->parent = current;
+                this->root = splay(newNode);
             } else if (current->key < key) {
-                current->parent = newNode;
-                newNode->left = current;
-                BST<T> *treeR = Secede(current->right);
-                this->AttachAsRS(newNode, treeR);
-                this->root = newNode;
+                current->right = newNode;
+                newNode->parent = current;
+                this->root = splay(newNode);
             }
         }
-
-        // height
-        this->updateHeight(current);
-        // size
-        this->updateSize(current);
-
     }
 }
 
