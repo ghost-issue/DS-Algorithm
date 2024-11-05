@@ -345,14 +345,14 @@ class Tree {
 - **Balanced Binary Search Tree(BBST)**
     - [AVL Tree](/7_searchtree/AVL.h)
         - Rotate methods:
-            - **2+3 Tree** structure {T0, p, T1, c, T2}
+            - **2+3 Tree** structure {T0, p, T1, c, T2} (少了雙旋轉，會導致不平衡)
             - **3+4 Tree** structure {T0, a, T1, b, T2, c, T3}
         - Balanced: **height**
         - Balanced factor: `balFac(current) = height(current->left) - height(current->right)`
             - avlBalanced: `-2 < balFac(current) < 2`
     - [Splay Tree](/7_searchtree/Splay.h)
         - Splay(node):**把node升到root**
-            - **雙層Splay**:與3+4 Tree類似，**不一樣的地方就是收縮Splay Tree的關鍵**
+            - **雙層Splay**:與3+4 Tree類似，**不一樣的地方就是Splay Tree收縮是為了把c節點帶到最上層，而AVL是為了平衡**
             - **單層Splay**:與2+3 Tree一樣
         - Balanced: **Data locality**
             - 剛被訪問的資料可能會被再次訪問
@@ -390,6 +390,11 @@ class Tree {
 > inference: `root` **<** `each node of the right subtree`
 
 > inference: `root` **>** `each node of the left subtree`
+### Height and Depth?
+簡單來說**Height**是**從leaf往root計算edge數**，**Depth**則是**從root往leaf計算edge數**
+
+- leaf是高度為0
+- root是深度為0
 ### 為何需要平衡？*
 因為一顆樹的高度(深度)可以從logn到n-1，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
 ### BST ADT [(compare rewrited)](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
