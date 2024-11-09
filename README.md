@@ -365,10 +365,11 @@ class Tree {
             - **internal nodes 不會有子節點是null，只有leaves(external nodes)才會是子節點皆為null**
             - 只有root的樹成長是由下往上，當Insert到超出大節點的容量，就會向上建立新root
         - Balanced: **扁平化分支**，降低層數，並且限制除了root以外的**節點的child(分支)數量的下限(m//2, m)**，像是3階樹又稱為(2, 3)樹， 8階樹又稱為(4, 8)樹...
-    - [B+Tree](/7_searchtree/BpTree.h): A variant of B Tree
+    - [B+Tree](/7_searchtree/BpTree.py): A variant of B Tree
         - structure:
             - 所有key和data都放置在leaves上，且internal nodes只放置key(B Tree是不區分data和key，且不會像B+樹出現重複的key值)
             - leaves node帶有next指針指向下一個leaf
+            - 可以分成兩種形式的B+Tree，一種是**key值為其子樹的最大值**，或是**key值為其子樹的最小值(範例是這一種)**
         - Pros
             - 可以更好地使用連續資料(leaf2->leaf3->leaf4...)，像是硬碟
     - [k-d Tree](/7_searchtree/kdTree.h)
