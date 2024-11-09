@@ -7,6 +7,7 @@
 #include "print.h"
 using namespace std;
 
+
 template <typename T>
 struct BNode{
     BNode<T> *parent;
@@ -31,8 +32,8 @@ class BTree{
         BNode<T> *prev; // search()最後訪問的非空節點, 同時也用在左右兄弟姐妹
         int size;
         int order; // m階B Tree，為child數量上限
-        virtual void solveOverflow(BNode<T> *);
-        virtual void solveUnderflow(BNode<T> *);
+        void solveOverflow(BNode<T> *);
+        void solveUnderflow(BNode<T> *);
 
         // type predicate
         bool isBNode(BNode<T> *node){ return node != nullptr; }
@@ -111,7 +112,8 @@ class BTree{
             prev = nullptr;
         };
 
-        void Levelorder(); // level0->leveln, left->right
+
+        virtual void Levelorder(); // level0->leveln, left->right
 
         const int Order() { return order; }
         const int Size() { return size; }
@@ -119,8 +121,8 @@ class BTree{
         bool isEmpty() { return size == 0; }
         BNode<T> *Min(BNode<T> *current);
         BNode<T> *Max(BNode<T> *current);
-        virtual BNode<T> *Search(const T &e);
-        virtual void Insert(const T &e);
+        BNode<T> *Search(const T &e);
+        void Insert(const T &e);
         virtual bool Delete(const T &e);
 };
 
@@ -225,9 +227,9 @@ inline void BTree<T>::solveOverflow(BNode<T> *current){
         if(isBNode(p)){
             BNode<T> *newLeft= new BNode<T>();
             newLeft->parent = p;
-            int left_index = isNChild(current);
-            p->key.insert(p->key.begin() + left_index, current->key[index]);
-            p->child.insert(p->child.begin() + left_index, newLeft);
+            int parent_index = isNChild(current);
+            p->key.insert(p->key.begin() + parent_index, current->key[index]);
+            p->child.insert(p->child.begin() + parent_index, newLeft);
 
             for(int j = 0; j < index; ++j){
                 newLeft->key.push_back(current->key[j]);
@@ -311,8 +313,8 @@ inline void BTree<T>::solveUnderflow(BNode<T> *current){
 
             if(prev->child.size() > underbound + 1){ // prev is current's left sibling
                 current->key.insert(current->key.begin(), p->key[parent_index]);
-                current->child.insert(current->child.begin(), prev->child[left_index]);
-                if(isBNode(prev->child[left_index])){ prev->child[left_index]->parent = current; }
+                current->child.insert(current->child.begin(), prev->child[left_index+1]);
+                if(isBNode(prev->child[left_index+1])){ prev->child[left_index+1]->parent = current; }
                 p->key.erase(p->key.begin() + parent_index);
                 p->key.insert(p->key.begin() + parent_index, prev->key[left_index]);
                 prev->key.pop_back();
@@ -340,21 +342,21 @@ inline void BTree<T>::solveUnderflow(BNode<T> *current){
             }
         } else if(hasRSibling(current)){
             BNode<T> *p = current->parent;
-            int parent_key_index = isNChild(current);
+            int parent_index= isNChild(current);
 
             if(prev->child.size() > underbound + 1){ // prev is current's right sibling
-                current->key.push_back(p->key[parent_key_index]);
+                current->key.push_back(p->key[parent_index]);
                 current->child.push_back(prev->child[0]);
                 if(isBNode(prev->child[0])){ prev->child[0]->parent = current; }
-                p->key.erase(p->key.begin() + parent_key_index);
-                p->key.insert(p->key.begin() + parent_key_index, prev->key[0]);
+                p->key.erase(p->key.begin() + parent_index);
+                p->key.insert(p->key.begin() + parent_index, prev->key[0]);
                 prev->key.erase(prev->key.begin());
                 prev->child.erase(prev->child.begin());
                 break;
             } else{
-                current->key.push_back(p->key[parent_key_index]);
-                p->key.erase(p->key.begin() + parent_key_index);
-                p->child.erase(p->child.begin() + parent_key_index + 1);
+                current->key.push_back(p->key[parent_index]);
+                p->key.erase(p->key.begin() + parent_index);
+                p->child.erase(p->child.begin() + parent_index + 1);
 
                 for(auto begin = prev->key.begin(); begin != prev->key.end(); ++begin){
                     current->key.push_back(*begin);
@@ -372,7 +374,7 @@ inline void BTree<T>::solveUnderflow(BNode<T> *current){
                 delete prev;
             }
         } else{ // 沒有左右sibling就是root
-            if(current->child.size() == 1){
+            if(current->child.size() == 1 && current->child[0] != nullptr){
                 root = current->child[0];
                 root->parent = nullptr;
                 delete current;
