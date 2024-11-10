@@ -754,7 +754,7 @@ class BTree{
         bool Delete(const K &e);
 };
 ```
-### B+Tree ADT (python) [rewrited]()
+### B+Tree ADT (python) [rewrited?](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
 ```python
 # why python?
 # Because Inheritant is tricky between with BTree and B+Tree.(C++ worse way)
@@ -779,7 +779,7 @@ class BpTree:
         self.size = 0
         self.order = order
 
-    def isLeaf(self, node): # Must for B+Tree
+    def isLeaf(self, node): # necessary for B+Tree
         if not node.child[0]:
             return True
         else:
