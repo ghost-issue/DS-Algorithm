@@ -22,6 +22,12 @@ class BpTree:
         self.size = 0
         self.order = order
 
+    def isLeaf(self, node):
+        if not node.child[0]:
+            return True
+        else:
+            return False
+
     def hasParent(self, node):
         if isinstance(node, Node):
             return isinstance(node.parent, Node)
@@ -50,9 +56,6 @@ class BpTree:
                 if node.parent.child[i] == node:
                     self.prev = node.parent.child[i + 1]
                     return True
-        elif node.followup:
-            self.prev = node.followup
-            return True
 
         return False
 
@@ -91,14 +94,16 @@ class BpTree:
                 new_right.parent = p
                 parent_index = self.isNChild(node)
 
-                parent_key = self.getDictKey(node.pair, node_index)
-                if not parent_key:  # internal node
+                if self.isLeaf(node):
+                    parent_key = self.getDictKey(node.pair, node_index)
+                else:
                     parent_key = node.keys[node_index]
+
                 p.keys.insert(parent_index, parent_key)
                 p.child.insert(parent_index + 1, new_right)
 
                 # pair or keys
-                if len(node.pair) > 0:
+                if self.isLeaf(node):
                     new_right.pair = {
                         key: value
                         for key, value in node.pair.items()
@@ -122,14 +127,15 @@ class BpTree:
                     if isinstance(node.child[-1], Node):
                         node.child[-1].parent = new_right
                     new_right.child.insert(0, node.child.pop())
-                if len(node.pair) > 0:
+                if self.isLeaf(node):
                     new_right.child.insert(0, node.child[-1])
 
                 self.solveOverflow(p)
             else:
                 new_right = Node()
-                parent_key = self.getDictKey(node.pair, node_index)
-                if not parent_key:  # internal node
+                if self.isLeaf(node):
+                    parent_key = self.getDictKey(node.pair, node_index)
+                else:
                     parent_key = node.keys[node_index]
                 new_root = Node(keys=[parent_key], child=[node, new_right])
 
@@ -137,7 +143,7 @@ class BpTree:
                 new_right.parent = new_root
 
                 # pair or keys
-                if len(node.pair) > 0:
+                if self.isLeaf(node):
                     new_right.pair = {
                         key: value
                         for key, value in node.pair.items()
@@ -160,7 +166,7 @@ class BpTree:
                     if isinstance(node.child[-1], Node):
                         node.child[-1].parent = new_right
                     new_right.child.insert(0, node.child.pop())
-                if len(node.pair) > 0:
+                if self.isLeaf(node):
                     new_right.child.insert(0, node.child[-1])
 
                 self.root = new_root
@@ -176,22 +182,38 @@ class BpTree:
                 parent_index = self.isNChild(node)
 
                 if len(self.prev.child) > underbound + 1:
-                    node.keys.insert(-1, p.keys[parent_index])
+                    if self.isLeaf(node): # node maybe empty as internal nodes
+                        mini_key = min(self.prev.pair.keys())
+                        node.pair[mini_key] = self.prev.pair.pop(mini_key)
+                        p.keys.pop(parent_index)
+                        p.keys.insert(parent_index, min(self.prev.pair.keys()))
+                    else:
+                        node.keys.append(p.keys[parent_index])
+                        p.keys.pop(parent_index)
+                        p.keys.insert(parent_index, self.prev.keys.pop(0))
                     if isinstance(self.prev.child[0], Node):
                         self.prev.child[0].parent = node
-                    node.child.insert(-1, self.prev.child.pop(0))
-                    p.keys.pop(parent_index)
-                    p.keys.insert(parent_index, self.prev.keys.pop(0))
+                    node.child.append(self.prev.child.pop(0))
                     break
                 else:
-                    node.keys.append(p.keys.pop(parent_index))
-                    p.child.pop(parent_index + 1)
+                    if self.isLeaf(node):
+                        node.pair.update(self.prev.pair)
+                        p.keys.pop(parent_index)
+                        p.child.pop(parent_index + 1)
+                        self.prev.pair.clear()
+                    else:
+                        node.keys.append(p.keys.pop(parent_index))
+                        p.child.pop(parent_index + 1)
+                        node.keys.extend(self.prev.keys)
+                        self.prev.keys.clear()
 
-                    node.keys.extend(self.prev.keys)
                     for child in self.prev.child:
-                        node.child.insert(-1, child)
+                        node.child.append(child)
                         if isinstance(child, Node):
                             child.parent = node
+                    self.prev.child.clear()
+                    if self.isLeaf(node):
+                        node.child.pop()
 
                     node.followup = self.prev.followup
                     node = p
@@ -199,36 +221,33 @@ class BpTree:
                 p = node.parent
                 parent_index = self.isNChild(self.prev)
 
-                if len(self.prev.child) > underbound + 1:
-                    node.keys.insert(0, p.keys[parent_index])
-                    if isinstance(self.prev.child[-1], Node):
-                        self.prev.child[-1].parent = node
-                    node.child.insert(0, self.prev.child.pop())
+                if self.isLeaf(self.prev):
+                    self.prev.pair.update(node.pair)
                     p.keys.pop(parent_index)
-                    p.keys.insert(parent_index, self.prev.pop(-1))
-                    break
+                    p.child.pop(parent_index + 1)
+                    node.pair.clear()
                 else:
-                    node.keys.insert(0, p.keys.pop(parent_index))
-                    p.child.pop(parent_index)
+                    self.prev.keys.append(p.keys.pop(parent_index))
+                    p.child.pop(parent_index + 1)
+                    self.prev.keys.extend(node.keys)
+                    node.keys.clear()
 
-                    for key in prev.keys:
-                        node.keys.insert(0, key)
-                    prev.keys.clear()
+                for child in node.child:
+                    self.prev.child.append(child)
+                    if isinstance(child, Node):
+                        child.parent = self.prev
+                node.child.clear()
+                if self.isLeaf(self.prev):
+                    self.prev.child.pop()
 
-                    for child in prev.child:
-                        node.child.insert(0, child)
-
-                        if isinstance(child, Node):
-                            child.parent = node
-
-                    
-                    node = p
+                self.prev.followup = node.followup
+                node = p
             else:
                 if len(node.child) == 1 and node.child[0]:
                     self.root = node.child[0]
                     self.root.parent = None
+                    break
 
-                break
 
     def Min(self, node):
         if isinstance(node, Node):
@@ -250,6 +269,19 @@ class BpTree:
         while isinstance(current, Node):
             print(current.pair)
             current = current.followup
+
+    def LevelorderKey(self):
+        q = queue.Queue()
+        q.put(self.root)
+
+        while not q.empty() and self.size > 0:
+            current = q.get()
+
+            print(current.keys)
+
+            for child in current.child:
+                if not self.isLeaf(child):
+                    q.put(child)
 
     def Predecessor(self, node, key): # node: internal node
         i = self.isNKey(node, key)
@@ -295,7 +327,7 @@ class BpTree:
 
     def Insert(self, key, value):
         v = self.Search(key)
-        if isinstance(v, Node):
+        if isinstance(v, Node) or key in self.prev.pair:
             print(f"{key} is exist in Tree!")
         else:
             self.prev.pair[key] = value
@@ -308,12 +340,17 @@ class BpTree:
     def Delete(self, key):
         v = self.Search(key)
         if isinstance(v, Node):
-            if key in v.pair:
-                del v.pair[key]
-                v.child.pop()
-                self.solveUnderflow(v)
-                self.size = self.size - 1
-                return True
+            del v.pair[key]
+            v.child.pop()
+            self.solveUnderflow(v)
+            self.size = self.size - 1
+            return True
+        elif key in self.prev.pair:
+            del self.prev.pair[key]
+            self.prev.child.pop()
+            self.solveUnderflow(self.prev)
+            self.size = self.size - 1
+            return True
 
         print(f"{key} is not in Tree!")
         return False
@@ -334,6 +371,7 @@ tree1.Insert(75, "75")
 tree1.Insert(79, "79")
 tree1.Insert(84, "84")
 tree1.Insert(97, "97")
+tree1.LevelorderKey()
 tree1.Sequence()
 
 
@@ -350,14 +388,19 @@ tree2.Insert(64, "64")
 tree2.Insert(79, "79")
 tree2.Insert(84, "84")
 tree2.Insert(97, "97")
+tree2.LevelorderKey()
 tree2.Sequence()
 
-##tree2.Delete(41)
-##tree2.Delete(53)
-##tree2.Delete(75)
-##tree2.Delete(84)
-##tree2.Delete(51)
-##tree2.Sequence()
-##
-##tree2.Delete(87)
-##tree2.Insert(64, "64")
+tree2.Delete(41)
+tree2.Delete(53)
+tree2.Delete(75)
+tree2.Delete(84)
+tree2.Delete(51)
+tree2.LevelorderKey()
+tree2.Sequence()
+
+tree2.Delete(87)
+tree2.Insert(53, "53")
+tree2.Insert(64, "64")
+tree2.LevelorderKey()
+tree2.Sequence()
