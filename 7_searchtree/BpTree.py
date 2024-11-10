@@ -89,86 +89,56 @@ class BpTree:
             p = node.parent
             print("Overflow")
 
+            if self.isLeaf(node):
+                parent_key = self.getDictKey(node.pair, node_index)
+            else:
+                parent_key = node.keys[node_index]
+
             if isinstance(p, Node):
                 new_right = Node()
                 new_right.parent = p
                 parent_index = self.isNChild(node)
-
-                if self.isLeaf(node):
-                    parent_key = self.getDictKey(node.pair, node_index)
-                else:
-                    parent_key = node.keys[node_index]
-
                 p.keys.insert(parent_index, parent_key)
                 p.child.insert(parent_index + 1, new_right)
 
-                # pair or keys
-                if self.isLeaf(node):
-                    new_right.pair = {
-                        key: value
-                        for key, value in node.pair.items()
-                        if key >= parent_key
-                    }
-                    node.pair = {
-                        key: value
-                        for key, value in node.pair.items()
-                        if key < parent_key
-                    }
-                    new_right.pair = dict(sorted(new_right.pair.items()))
-                    node.pair = dict(sorted(node.pair.items()))
-                    new_right.followup = node.followup
-                    node.followup = new_right
-                else:
-                    new_right.keys = [key for key in node.keys if key > parent_key]
-                    node.keys = [key for key in node.keys if key < parent_key]
-
-                # child
-                for i in range(node_index + 1, len(node.child)):
-                    if isinstance(node.child[-1], Node):
-                        node.child[-1].parent = new_right
-                    new_right.child.insert(0, node.child.pop())
-                if self.isLeaf(node):
-                    new_right.child.insert(0, node.child[-1])
-
-                self.solveOverflow(p)
             else:
                 new_right = Node()
-                if self.isLeaf(node):
-                    parent_key = self.getDictKey(node.pair, node_index)
-                else:
-                    parent_key = node.keys[node_index]
                 new_root = Node(keys=[parent_key], child=[node, new_right])
-
                 node.parent = new_root
                 new_right.parent = new_root
 
-                # pair or keys
-                if self.isLeaf(node):
-                    new_right.pair = {
-                        key: value
-                        for key, value in node.pair.items()
-                        if key >= parent_key
-                    }
-                    node.pair = {
-                        key: value
-                        for key, value in node.pair.items()
-                        if key < parent_key
-                    }
-                    new_right.pair = dict(sorted(new_right.pair.items()))
-                    node.pair = dict(sorted(node.pair.items()))
-                    node.followup = new_right
-                else:
-                    new_right.keys = [key for key in node.keys if key > parent_key]
-                    node.keys = [key for key in node.keys if key < parent_key]
+            # pair or keys
+            if self.isLeaf(node):
+                new_right.pair = {
+                    key: value
+                    for key, value in node.pair.items()
+                    if key >= parent_key
+                }
+                node.pair = {
+                    key: value
+                    for key, value in node.pair.items()
+                    if key < parent_key
+                }
+                new_right.pair = dict(sorted(new_right.pair.items()))
+                node.pair = dict(sorted(node.pair.items()))
+                new_right.followup = node.followup
+                node.followup = new_right
+            else:
+                new_right.keys = [key for key in node.keys if key > parent_key]
+                node.keys = [key for key in node.keys if key < parent_key]
 
-                # child
-                for i in range(node_index + 1, len(node.child)):
-                    if isinstance(node.child[-1], Node):
-                        node.child[-1].parent = new_right
-                    new_right.child.insert(0, node.child.pop())
-                if self.isLeaf(node):
-                    new_right.child.insert(0, node.child[-1])
+            # child
+            for i in range(node_index + 1, len(node.child)):
+                if isinstance(node.child[-1], Node):
+                    node.child[-1].parent = new_right
+                new_right.child.insert(0, node.child.pop())
+            if self.isLeaf(node):
+                new_right.child.insert(0, node.child[-1])
 
+            # Until no overflow or node is root
+            if isinstance(p, Node):
+                self.solveOverflow(p)
+            else:
                 self.root = new_root
 
     def solveUnderflow(self, node):
@@ -195,7 +165,7 @@ class BpTree:
                         self.prev.child[0].parent = node
                     node.child.append(self.prev.child.pop(0))
                     break
-                else:
+                else: # delete self.prev
                     if self.isLeaf(node):
                         node.pair.update(self.prev.pair)
                         p.keys.pop(parent_index)
@@ -217,7 +187,7 @@ class BpTree:
 
                     node.followup = self.prev.followup
                     node = p
-            elif self.hasLSibling(node):
+            elif self.hasLSibling(node): # direct delete node(because of followup problem)
                 p = node.parent
                 parent_index = self.isNChild(self.prev)
 
