@@ -1,5 +1,5 @@
 # 資料結構與算法 筆記 
-> Code written by C++
+> Code written by C++ and python 3.10
 ## 從數學(Math)到計算科學(Computing Science)，都離不開一層層的抽象(Abstract)。
 ## Contents
 - [簡介(Intro)](#Introduction)
@@ -365,19 +365,19 @@ class Tree {
             - **internal nodes 不會有子節點是null，只有leaves(external nodes)才會是子節點皆為null**
             - 只有root的樹成長是由下往上，當Insert到超出大節點的容量，就會向上建立新root
         - Balanced: **扁平化分支**，降低層數，並且限制除了root以外的**節點的child(分支)數量的下限(m//2, m)**，像是3階樹又稱為(2, 3)樹， 8階樹又稱為(4, 8)樹...
-    - [B+Tree](/7_searchtree/BpTree.py): A variant of B Tree
+    - [B+Tree](/7_searchtree/BpTree.py): **A variant of B Tree**
         - B+Tree:
             - **所有key和value都放置在leaves上，且internal nodes只放置key**(B Tree是node帶有key跟value，且不會像B+Tree出現重複的key值)
-            - 每一個leaf node都帶有next指針指向下一個leaf
-            - 依照B+Tree的特性可以分成兩種實現(跟internal node的key值配對的value要放在哪裡？):
+            - 每一個leaf node都帶有**next指針**指向下一個leaf
+            - 依照B+Tree的特性可以分成兩種實現(**跟internal node的key值配對的value要放在哪裡？**):
                 - **key值為其左子樹的最大值**
                 - **key值為其右子樹的最小值(範例是這一種)**
         - Pros
-            - 可以更好地使用連續資料(leaf2->leaf3->leaf4...)，像是硬碟
+            - 可以更好地使用連續資料(leaf2->leaf3->leaf4...)，像是硬碟跟file system
 
-    > B*Tree: A variant of B+Tree，在B+Tree的internal nodes也帶有next指針指向下一個leaf
+    > B*Tree: **A variant of B+Tree**，在B+Tree的internal nodes也帶有next指針指向下一個leaf
     >
-    >   - Pros: 下限上升到(2//3)*m，node的重複利用律提高，減少創造新node
+    >   - **Pros**: 下限上升到(2//3)*m，node的重複利用律提高，減少創造新node
 
     - [k-d Tree](/7_searchtree/kdTree.h)
 
@@ -405,7 +405,7 @@ class Tree {
 - root是深度為0
 ### 為何需要平衡？*
 因為一顆樹的高度(深度)可以從logn到n-1，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
-### BST ADT [(compare rewrited)](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
+### BST ADT [(rewrited)](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
 ```C++
 // define
 template <typename T> class AVL;
@@ -633,14 +633,18 @@ class Splay : public BST<T> {
 ### RedBlack ADT
 ### B-Tree ADT
 ```C++
-template <typename T>
+template <typename K, typename V=void>
 struct BNode{
-    BNode<T> *parent;
-    vector<T> key;
-    vector<BNode<T> *> child; // 數量是key + 1
+    BNode *parent;
+    vector<K> key;
+    vector<BNode *> child; // 數量是key + 1
+
+    // B+Tree is tricky in C++
+    //BNode *next;
+    //map<K, V> pair; // map<K, void> is error
 
     BNode() : parent(nullptr){};
-    BNode(T e, BNode<T> *lchild=nullptr, BNode<T> *rchild=nullptr):
+    BNode(K e, BNode *lchild=nullptr, BNode *rchild=nullptr, BNode *next=nullptr):
         parent(nullptr){
         key.insert(key.begin(), e);
         child.insert(child.begin(), rchild);
@@ -650,20 +654,20 @@ struct BNode{
     }
 };
 
-template <typename T>
+template <typename K>
 class BTree{
     protected:
-        BNode<T> *root;
-        BNode<T> *prev; // search()最後訪問的非空節點, 同時也用在左右兄弟姐妹
+        BNode<K> *root;
+        BNode<K> *prev; // search()最後訪問的非空節點, 同時也用在左右兄弟姐妹
         int size;
-        int order; // B Tree layer
-        void solveOverflow(BNode<T> *);
-        void solveUnderflow(BNode<T> *);
+        int order; // B Kree layer
+        void solveOverflow(BNode<K> *);
+        void solveUnderflow(BNode<K> *);
 
         // type predicate
-        bool isBNode(BNode<T> *node){ return node != nullptr; }
-        bool hasParent(BNode<T> *node){ return isBNode(node) ? isBNode(node->parent) : false; }
-        bool hasSibling(BNode<T> *node){
+        bool isBNode(BNode<K> *node){ return node != nullptr; }
+        bool hasParent(BNode<K> *node){ return isBNode(node) ? isBNode(node->parent) : false; }
+        bool hasSibling(BNode<K> *node){
             if(hasParent(node)){
                 for(auto sibling : node->parent->child){
                     if(isBNode(sibling) && sibling != node){
@@ -676,7 +680,7 @@ class BTree{
                 return false;
             }
         }
-        bool hasLSibling(BNode<T> *node){
+        bool hasLSibling(BNode<K> *node){
             if(hasSibling(node)){
                 for(int i = 1; i < node->parent->child.size(); ++i){
                     if(node->parent->child[i] == node){
@@ -690,7 +694,7 @@ class BTree{
                 return false;
             }
         }
-        bool hasRSibling(BNode<T> *node){
+        bool hasRSibling(BNode<K> *node){
             if(hasSibling(node)){
                 for(int i = 0; i < node->parent->child.size() - 1; ++i){
                     if(node->parent->child[i] == node){
@@ -704,7 +708,7 @@ class BTree{
                 return false;
             }
         }
-        int isNChild(BNode<T> *node){
+        int isNChild(BNode<K> *node){
             if(hasParent(node)){
                 for(int i = 0; i < node->parent->child.size(); ++i){
                     if(node->parent->child[i] == node){
@@ -719,7 +723,7 @@ class BTree{
                 return -1;
             }
         }
-        int isNKey(BNode<T> *node,const T &key){
+        int isNKey(BNode<K> *node,const K &key){
             if(isBNode(node)){
                 for(int i = 0; i < node->key.size(); ++i){
                     if(node->key[i] == key){
@@ -731,8 +735,8 @@ class BTree{
             return -1;
         }
     public:
-        BTree(int order=3) : size(0), order(order){ // 初始化預設3階B Tree，又稱為2-3樹，代表child的數量
-            root = new BNode<T>();
+        BTree(int order=3) : size(0), order(order){ // 初始化預設3階B Kree，又稱為2-3樹，代表child的數量
+            root = new BNode<K>();
             root->child.push_back(nullptr); // init: C KC KC KC
             prev = nullptr;
         };
@@ -741,18 +745,105 @@ class BTree{
 
         const int Order() { return order; }
         const int Size() { return size; }
-        BNode<T> *&Root() { return root; }
+        BNode<K> *&Root() { return root; }
         bool isEmpty() { return size == 0; }
-        BNode<T> *Min(BNode<T> *current);
-        BNode<T> *Max(BNode<T> *current);
-        BNode<T> *Search(const T &e);
-        void Insert(const T &e);
-        bool Delete(const T &e);
+        BNode<K> *Min(BNode<K> *current);
+        BNode<K> *Max(BNode<K> *current);
+        BNode<K> *Search(const K &e);
+        void Insert(const K &e);
+        bool Delete(const K &e);
 };
 ```
-### B+Tree ADT
+### B+Tree ADT (python) [rewrited]()
 ```python
+# why python?
+# Because Inheritant is tricky between with BTree and B+Tree.(C++ worse way)
 
+# leaf has empty keys
+# internal node has empty pair
+class Node:
+    # Again mutable, when [] {} as arguments
+    def __init__(self, keys : Optional[List] = None, child : Optional[List] = None) -> None:
+        self.keys = keys if keys is not None else []
+        self.child = child if child is not None else []
+        self.pair = {}
+        self.parent: Optional[Node] = None
+        self.followup: Optional[Node] = None
+
+
+class BpTree:
+    def __init__(self, order=3) -> None:
+        self.root = Node()
+        self.root.child.insert(0, None)
+        self.prev: Optional[Node] = None
+        self.size = 0
+        self.order = order
+
+    def isLeaf(self, node): # Must for B+Tree
+        if not node.child[0]:
+            return True
+        else:
+            return False
+
+    def hasParent(self, node):
+        if isinstance(node, Node):
+            return isinstance(node.parent, Node)
+        else:
+            return False
+
+    def hasSibling(self, node):
+        if self.hasParent(node):
+            if node.parent.child != node:
+                return True
+
+        return False
+
+    def hasLSibling(self, node):
+        if self.hasSibling(node):
+            for i in range(1, len(node.parent.child)):
+                if node.parent.child[i] == node:
+                    self.prev = node.parent.child[i - 1]
+                    return True
+
+        return False
+
+    def hasRSibling(self, node):
+        if self.hasSibling(node):
+            for i in range(0, len(node.parent.child) - 1):
+                if node.parent.child[i] == node:
+                    self.prev = node.parent.child[i + 1]
+                    return True
+
+        return False
+
+    def isNChild(self, node):
+        if self.hasParent(node):
+            for i in range(len(node.parent.child)):
+                if node.parent.child[i] == node:
+                    return i
+
+        return None
+
+    def isNKey(self, node, key):
+        if isinstance(node, Node):
+            for i in range(len(node.keys)):
+                if node.keys[i] == key:
+                    return i
+
+        return None
+
+    def getDictKey(self, d: dict, i: int):
+    def solveOverflow(self, node):
+    def solveUnderflow(self, node):
+    def Min(self, node):
+    def Max(self, node):
+    def Sequence(self):
+    def LevelorderKey(self):
+    def Predecessor(self, node, key): # node: internal node
+    def Successor(self, node, key): # node: internal node
+    def Search(self, key):
+    def Insert(self, key, value):
+    def Delete(self, key):
 ```
 ### kd-Tree ADT
 ## Table
