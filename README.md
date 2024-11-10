@@ -757,7 +757,7 @@ class BTree{
 ### B+Tree ADT (python) [rewrited?](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
 ```python
 # why python?
-# Because Inheritant is tricky between with BTree and B+Tree.(C++ worse way)
+# Because Inheritant is tricky between BTree and B+Tree.(C++ worse way)
 
 # leaf has empty keys
 # internal node has empty pair
