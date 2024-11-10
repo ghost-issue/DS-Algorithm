@@ -345,7 +345,7 @@ class Tree {
 - **Balanced Binary Search Tree(BBST)**
     - [AVL Tree](/7_searchtree/AVL.h)
         - Rotate methods:
-            - **2+3 Tree** structure {T0, p, T1, c, T2} (少了雙旋轉，會導致不平衡)
+            - **2+3 Tree** structure {T0, p, T1, c, T2} (少了雙旋轉，會導致些微的不平衡)
             - **3+4 Tree** structure {T0, a, T1, b, T2, c, T3}
         - Balanced: **height**
         - Balanced factor: `balFac(current) = height(current->left) - height(current->right)`
@@ -366,12 +366,19 @@ class Tree {
             - 只有root的樹成長是由下往上，當Insert到超出大節點的容量，就會向上建立新root
         - Balanced: **扁平化分支**，降低層數，並且限制除了root以外的**節點的child(分支)數量的下限(m//2, m)**，像是3階樹又稱為(2, 3)樹， 8階樹又稱為(4, 8)樹...
     - [B+Tree](/7_searchtree/BpTree.py): A variant of B Tree
-        - structure:
-            - 所有key和data都放置在leaves上，且internal nodes只放置key(B Tree是node帶有key跟data，且不會像B+Tree出現重複的key值)
-            - leaves node帶有next指針指向下一個leaf
-            - 可以分成兩種形式的B+Tree，一種是**key值為其左子樹的最大值**，或是**key值為其右子樹的最小值(範例是這一種)**
+        - B+Tree:
+            - **所有key和value都放置在leaves上，且internal nodes只放置key**(B Tree是node帶有key跟value，且不會像B+Tree出現重複的key值)
+            - 每一個leaf node都帶有next指針指向下一個leaf
+            - 依照B+Tree的特性可以分成兩種實現(跟internal node的key值配對的value要放在哪裡？):
+                - **key值為其左子樹的最大值**
+                - **key值為其右子樹的最小值(範例是這一種)**
         - Pros
             - 可以更好地使用連續資料(leaf2->leaf3->leaf4...)，像是硬碟
+
+    > B*Tree: A variant of B+Tree，在B+Tree的internal nodes也帶有next指針指向下一個leaf
+    >
+    >   - Pros: 下限上升到(2//3)*m，node的重複利用律提高，減少創造新node
+
     - [k-d Tree](/7_searchtree/kdTree.h)
 
 - **multi-way search tree**: 基於記憶體訪問速度比硬碟速度快上5~6個數量級，**儘可能少訪問硬碟**，可以有效降低時間成本。
@@ -744,6 +751,9 @@ class BTree{
 };
 ```
 ### B+Tree ADT
+```python
+
+```
 ### kd-Tree ADT
 ## Table
 ### 實現
