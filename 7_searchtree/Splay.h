@@ -194,7 +194,7 @@ template <typename T>
 bool Splay<T>::Delete(const int &key){
     Node<T> *current = SSearch(key);
     if(this->isNode(current) && current->key == key){
-        Node<T> *p = this->DeleteAt(current); // parent of deleted node
+        this->DeleteAt(current);
         return true;
     }
     return false;

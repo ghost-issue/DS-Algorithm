@@ -96,22 +96,22 @@ inline bool AVL<T>::Delete(const int &key) {
     Node<T> *current = this->Search(key);
     bool found_it = false;
     if(this->isNode(current)){ found_it = true; }
-    Node<T> *p = this->DeleteAt(current); // parent of deleted node
+    Node<T> *succ = this->DeleteAt(current); // succ of deleted node
 
     // check balanced by RotateAt
-    while (this->isNode(p)) {
-        p = RotateAt(p);
-        p = p->parent;
+    while (this->isNode(succ)) {
+        succ = RotateAt(succ);
+        succ = succ->parent;
     }
 
     // check balanced by 3+4 Tree
-    // get unbalanced node "p" and get "p's" grandson to Rotate34
-    //while(this->isNode(p)) {
-    //    if(!avlBalanced(p)){
+    // get unbalanced node "succ" and get "succ's" grandson to Rotate34
+    //while(this->isNode(succ)) {
+    //    if(!avlBalanced(succ)){
     //        cout << "Rotate Nodes" << endl;
-    //        p = this->Rotate34(tallerChild(tallerChild(p)));
+    //        succ = this->Rotate34(tallerChild(tallerChild(succ)));
     //    } else{
-    //        p = p->parent;
+    //        succ = succ->parent;
     //    }
     //}
     

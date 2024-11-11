@@ -96,7 +96,7 @@ class BST {
     Node<T> *Search(const int &key);
     virtual void Insert(const int &key, const T &data);
     virtual bool Delete(const int &key);
-    Node<T> *DeleteAt(Node<T> *current); // first Search(), then DeleteAt() ,and it returns parent of deleted node(for AVL and RedBlack)
+    Node<T> *DeleteAt(Node<T> *current); // succ of deleted node
     void AttachAsLS(Node<T> *current, BST<T> *&subtree);
     void AttachAsRS(Node<T> *current, BST<T> *&subtree);
     virtual void Remove(Node<T> *current); // Remove subtree
@@ -372,15 +372,19 @@ inline bool BST<T>::Delete(const int &key) {
 }
 template <typename T>
 inline Node<T>* BST<T>::DeleteAt(Node<T> *current){
+    Node<T> * succ = nullptr;
     if (isNode(current)) {
         if (!hasChild(current)) { // 0 subtree
             FromParentTo(current, nullptr);
+            succ = nullptr;
         } else if (!hasLChild(current)) { // 1 right subtree
             FromParentTo(current, current->right);
             current->right->parent = current->parent;
+            succ = current->right;
         } else if (!hasRChild(current)) { // 1 left subtree
             FromParentTo(current, current->left);
             current->left->parent = current->parent;
+            succ = current->left;
         } else { // 2 subtrees
             Node<T> *previous = Predecessor(current->key);
 
@@ -394,6 +398,7 @@ inline Node<T>* BST<T>::DeleteAt(Node<T> *current){
                 FromParentTo(current, current->left);
                 if (hasLChild(current))
                     current->left->parent = current->parent;
+                succ = current->left;
             }
         }
 
@@ -402,11 +407,9 @@ inline Node<T>* BST<T>::DeleteAt(Node<T> *current){
         // size
         updateSize(current);
 
-        Node<T> *p = current->parent;
-
         delete current;
 
-        return p;
+        return succ;
     } else{
         return nullptr;
     }
