@@ -359,7 +359,12 @@ class Tree {
             - 將被訪問的資料可能跟前不久訪問的資料很接近
         - Balanced factor: **搜索，插入，刪除的節點與節點附近的節點, 都會被往上移到root附近**
     - [Red-Black Tree](/7_searchtree/RedBlack.h): 放寬AVL的avlBalanced標準為**左右子樹不相差兩倍**，**紅黑樹等價4階B Tree**
-        - Balanced:
+        - Red-Black Tree:
+            - **把null都視為leaf**
+            - **root和leaves都始終是黑色**
+            - **如果node為紅色，則它的子節點必為黑色**(p->q)，這也意味著**如果子節點為紅色，則父節點必為黑色**(not(q)->not(p))
+            - 所有葉子節點到root的black depth都一樣
+        - Balanced: **black height**
     - [B-Tree](/7_searchtree/BTree.h): Based on **multi-way search tree**
         - BTree: 
             - **internal nodes 不會有子節點是null，只有leaves(external nodes)才會是子節點皆為null**
@@ -374,8 +379,9 @@ class Tree {
                 - **key值為其右子樹的最小值(範例是這一種)**
         - Pros
             - 可以更好地使用連續資料(leaf2->leaf3->leaf4...)，像是硬碟跟file system
+            - 搜尋時間固定(資料都在葉子上)
 
-    > B*Tree: **A variant of B+Tree**，在B+Tree的internal nodes也帶有next指針指向下一個leaf
+    > B*Tree: **A variant of B+Tree**，在B+Tree的internal nodes(except root)也帶有next指針指向下一個leaf
     >
     >   - **Pros**: 下限上升到(2//3)*m，node的重複利用律提高，減少創造新node
 
@@ -501,6 +507,7 @@ class BST {
     Node<T>* Search(int key);
     virtual void Insert(int key, T data); // for override
     virtual bool Delete(int key); // for override
+    Node<T> *DeleteAt(Node<T> *current); // first Search(), then DeleteAt() ,and it returns parent of deleted node(for AVL and RedBlack)
     //注意: 如果有樹中樹(使用了AttachAs), 刪除到小樹的root, 再使用小樹會造成core dumped
     void AttachAsLS(Node<T> *current, BST<T> *&subtree); // only * copy pointer value(address)
     void AttachAsRS(Node<T> *current, BST<T> *&subtree); // *& reference to pointer, can modify pointer itself
