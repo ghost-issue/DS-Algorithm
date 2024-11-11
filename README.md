@@ -605,7 +605,7 @@ class AVL : public BST<T> {
 };
 };
 ```
-### Splay ADT [rewrited](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
+### Splay ADT [(rewrited)](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
 ```C++
 template <typename T> 
 class Splay : public BST<T> {
