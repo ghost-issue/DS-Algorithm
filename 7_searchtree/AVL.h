@@ -93,64 +93,29 @@ inline void AVL<T>::Insert(const int &key, const T &data) {
 
 template <typename T>
 inline bool AVL<T>::Delete(const int &key) {
-    Node<T> *current = nullptr;
-    current = this->Search(key);
+    Node<T> *current = this->Search(key);
+    bool found_it = false;
+    if(this->isNode(current)){ found_it = true; }
+    Node<T> *p = this->DeleteAt(current); // parent of deleted node
 
-    if (this->isNode(current)) {
-        if (!this->hasChild(current)) { // 0 subtree
-            this->FromParentTo(current, nullptr);
-        } else if (!this->hasLChild(current)) { // 1 right subtree
-            this->FromParentTo(current, current->right);
-            current->right->parent = current->parent;
-        } else if (!this->hasRChild(current)) { // 1 left subtree
-            this->FromParentTo(current, current->left);
-            current->left->parent = current->parent;
-        } else { // 2 subtrees
-            Node<T> *previous = this->Predecessor(current->key);
-
-            if (this->isNode(previous)) {
-                Node<T> *tmp = previous;
-                current->key = previous->key;
-                current->data = previous->data;
-                previous = current;
-                current = tmp;
-
-                this->FromParentTo(current, current->left);
-                if (this->hasLChild(current))
-                    current->left->parent = current->parent;
-            }
-        }
-
-        // height
-        this->updateHeight(current);
-        // size
-        this->updateSize(current);
-
-        Node<T> *tmp = current;
-
-        // check balanced by RotateAt
-        while (this->isNode(current)) {
-            current = RotateAt(current);
-            current = current->parent;
-        }
-
-        // check balanced by 3+4 Tree
-        // get unbalanced node "current" and get "current's" grandson to Rotate34
-        //while(this->isNode(current)) {
-        //    if(!avlBalanced(current)){
-        //        cout << "Rotate Nodes" << endl;
-        //        current = this->Rotate34(tallerChild(tallerChild(current)));
-        //    } else{
-        //        current = current->parent;
-        //    }
-        //}
-
-        delete tmp;
-
-        return true;
-    } else{
-        return false;
+    // check balanced by RotateAt
+    while (this->isNode(p)) {
+        p = RotateAt(p);
+        p = p->parent;
     }
+
+    // check balanced by 3+4 Tree
+    // get unbalanced node "p" and get "p's" grandson to Rotate34
+    //while(this->isNode(p)) {
+    //    if(!avlBalanced(p)){
+    //        cout << "Rotate Nodes" << endl;
+    //        p = this->Rotate34(tallerChild(tallerChild(p)));
+    //    } else{
+    //        p = p->parent;
+    //    }
+    //}
+    
+    return found_it;
 }
 
 template <typename T>

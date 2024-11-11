@@ -192,38 +192,12 @@ void Splay<T>::Insert(const int &key, const T &data){
 
 template <typename T>
 bool Splay<T>::Delete(const int &key){
-    Node<T> *current = nullptr;
-    current = SSearch(key);
-
-    if (this->isNode(current) && current->key == key) {
-        if(this->hasRChild(current)){
-            Node<T> *rootSucc = this->Successor(this->root->key);
-            rootSucc->left = current->left;
-            if(this->hasLChild(rootSucc)){
-                rootSucc->left->parent = rootSucc;
-            }
-            current->left = nullptr;
-            current->right->parent = nullptr;
-            this->root = splay(rootSucc);
-        } else if(this->hasLChild(current)){
-            Node<T> *rootPrev = this->Predecessor(this->root->key);
-            rootPrev->right = current->right;
-            if(this->hasRChild(rootPrev)){
-                rootPrev->right->parent = rootPrev;
-            }
-            current->right = nullptr;
-            current->left->parent = nullptr;
-            this->root = splay(rootPrev);
-        } else{
-            this->root = nullptr;
-        }
-
-        delete current;
-
+    Node<T> *current = SSearch(key);
+    if(this->isNode(current) && current->key == key){
+        Node<T> *p = this->DeleteAt(current); // parent of deleted node
         return true;
-    } else{
-        return false;
     }
+    return false;
 }
 
 #endif

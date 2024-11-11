@@ -41,7 +41,7 @@ class BST {
     bool hasBothChild(Node<T> *node) { return hasLChild(node) && hasRChild(node); }
     int Height(Node<T> *node) { return (isNode(node)) ? node->height : -1; }
     int Size(Node<T> *node) { return (isNode(node)) ? node->size : 0; }
-    void updateHeight(Node<T> *current){
+    virtual void updateHeight(Node<T> *current){
         while (isNode(current)) {
             current->height =
                 1 + max(Height(current->left), Height(current->right));
@@ -96,6 +96,7 @@ class BST {
     Node<T> *Search(const int &key);
     virtual void Insert(const int &key, const T &data);
     virtual bool Delete(const int &key);
+    Node<T> *DeleteAt(Node<T> *current); // first Search(), then DeleteAt() ,and it returns parent of deleted node(for AVL and RedBlack)
     void AttachAsLS(Node<T> *current, BST<T> *&subtree);
     void AttachAsRS(Node<T> *current, BST<T> *&subtree);
     virtual void Remove(Node<T> *current); // Remove subtree
@@ -367,6 +368,47 @@ inline bool BST<T>::Delete(const int &key) {
         return true;
     } else{
         return false;
+    }
+}
+template <typename T>
+inline Node<T>* BST<T>::DeleteAt(Node<T> *current){
+    if (isNode(current)) {
+        if (!hasChild(current)) { // 0 subtree
+            FromParentTo(current, nullptr);
+        } else if (!hasLChild(current)) { // 1 right subtree
+            FromParentTo(current, current->right);
+            current->right->parent = current->parent;
+        } else if (!hasRChild(current)) { // 1 left subtree
+            FromParentTo(current, current->left);
+            current->left->parent = current->parent;
+        } else { // 2 subtrees
+            Node<T> *previous = Predecessor(current->key);
+
+            if (isNode(previous)) {
+                Node<T> *tmp = previous;
+                current->key = previous->key;
+                current->data = previous->data;
+                previous = current;
+                current = tmp;
+
+                FromParentTo(current, current->left);
+                if (hasLChild(current))
+                    current->left->parent = current->parent;
+            }
+        }
+
+        // height
+        updateHeight(current);
+        // size
+        updateSize(current);
+
+        Node<T> *p = current->parent;
+
+        delete current;
+
+        return p;
+    } else{
+        return nullptr;
     }
 }
 template <typename T>
