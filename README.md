@@ -919,7 +919,7 @@ class HashTable{
 ## String
 ## Sorting
 | Name | Code | Stable | Dependencies |
-| ----------- | ----------- | ----------- |
+| ----------- | ----------- | ----------- | ----------- |
 | Selection Sort |  | Yes ||
 | Bubble Sort | [version A](/2_introalg/bubblesortA.cpp), [version B](/2_introalg/bubblesort_for.cpp) | Yes ||
 | Insertion Sort |  | Yes | 
