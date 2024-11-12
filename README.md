@@ -160,10 +160,11 @@ int main(){
   - base case: nullptr
 - [Circularly Linked list](/3_list/CircularLinkedlist.cpp)
   - base case: head
-> Random Core dumped
-- [Doubly Linked list(Circular)](/3_list/DoubleLinkedlist.cpp)
+    > Random Core dumped
+- [Doubly Circular list](/3_list/DoubleCircular.cpp)
   - base case: head
-> Random Core dumped
+    > Random Core dumped
+- [Doubly Linked list]()
 
 ------
 
