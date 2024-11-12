@@ -155,7 +155,8 @@ int main(){
 - **省略了低階變數**，因為輸入規模很大可以可以忽略它
 ## List
 ### 實現各種List方法
-- [Dynamic arrays](/3_list/ArrayList.cpp)
+- [Dynamic arrays](/3_list/ArrayList.h)
+- [Vector](/3_list/Vector.h): based on Dynamic Arrays
 - [Singly Linked list](/3_list/LinkedList.cpp) 
   - base case: nullptr
 - [Circularly Linked list](/3_list/CircularLinkedlist.cpp)
