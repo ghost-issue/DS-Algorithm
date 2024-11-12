@@ -164,7 +164,6 @@ int main(){
 - [Doubly Circular list](/3_list/DoubleCircular.cpp)
   - base case: head
     > Random Core dumped
-- [Doubly Linked list]()
 
 ------
 
