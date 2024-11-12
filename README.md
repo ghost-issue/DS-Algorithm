@@ -276,7 +276,9 @@ class Queue {
 ## Tree
 ### 實作
 - [Binary Tree](/5_tree/BinaryTree.h)
-### ADT
+- [VLR, LVR, LRV -> Binary Tree]()
+- [Huffman Codes]()
+### Binary Tree ADT
 ```C++
 class Node {
   public:
@@ -321,24 +323,24 @@ class Tree {
 ```
 ## Graph
 ### 分類
-- [Breadth-First Search(BFS)](): based on Queue*
-- [Depth-First Search(DFS)](): based on Stack*
+- [Breadth-First Search(BFS)](/6_graph/BFS.py): based on Queue*
+- Depth-First Search(DFS)[Iter](/6_graph/DFS_Iter.py), [Recursive](/6_graph/DFS_Rec.py): based on Stack*
 ### Connected Component(CC)
-- [UCC(BFS version)]()
-- [UCC(DFS version)]()
-- [DAG(TopoSort)](): based on DFS
-- [Strongly Connected Component(SCC)](): based on DFS and 2 times TopoSort(exist only 1 time algorithms)
+- [UCC(BFS version)](/6_graph/UCC_BFS.py)
+- [UCC(DFS version)](/6_graph/UCC_DFS.py)
+- DAG(TopoSort)[version A](/6_graph/TopoSort_DFS_A.py), [version B](/6_graph/TopoSort_DFS.py): based on DFS
+- [Strongly Connected Component(SCC)](/6_graph/SCC_DFS.py): based on DFS and 2 times TopoSort(exist only 1 time algorithms)
 ### Minimum Spanning Tree(MST)
-- [Kruskal's Algorithm]()
-- [Prim's Algorithm]()
-- [Prim's Algorithm(Min-Heap version)]()
+- [Kruskal's Algorithm](/6_graph/)
+- [Prim's Algorithm](/6_graph/)
+- [Prim's Algorithm(Min-Heap version)](/6_graph/)
 ### Single-Source Shortest Path
-- [Bellman-Ford Algorithm]()
-- [Dijkstra's Algorithm(Queue version)](): based on BFS
-- [Dijkstra's Algorithm(Heap version)](): based on BFS
-- [DAG(TopoSort)](): based on DFS
+- [Bellman-Ford Algorithm](/6_graph/)
+- [Dijkstra's Algorithm(Queue version)](/6_graph/Dijkstra.py): based on BFS
+- [Dijkstra's Algorithm(Heap version)](/6_graph/Dijkstra_heap.py): based on BFS
+- [DAG(TopoSort)](/6_graph/): based on DFS
 ### All-Pairs Shortest Path
-- [Floyd-Warshall Algorithm]()
+- [Floyd-Warshall Algorithm](/6_graph/)
 ## Searching Tree
 ### 實現
 - [Binary Search Tree(BST)](/7_searchtree/BST.h)
@@ -507,7 +509,7 @@ class BST {
     Node<T>* Search(int key);
     virtual void Insert(int key, T data); // for override
     virtual bool Delete(int key); // for override
-    Node<T> *DeleteAt(Node<T> *current); // first Search(), then DeleteAt() ,and it returns parent of deleted node(for AVL and RedBlack)
+    Node<T> *DeleteAt(Node<T> *current); // succ of deleted node
     //注意: 如果有樹中樹(使用了AttachAs), 刪除到小樹的root, 再使用小樹會造成core dumped
     void AttachAsLS(Node<T> *current, BST<T> *&subtree); // only * copy pointer value(address)
     void AttachAsRS(Node<T> *current, BST<T> *&subtree); // *& reference to pointer, can modify pointer itself
@@ -855,15 +857,16 @@ class BpTree:
 ### kd-Tree ADT
 ## Table
 ### 實現
-- [Hash Table(array+linear probing)]()
-- [Bloom Filter]()
+- [Hash Table(array+linear probing)](/8_table/HashTable.py)
+- [Bloom Filter](/8_table/BloomFilter.py)
+- [Skip Table](/8_table/)
 ### 結構
 主要由**Hash function** 和 **Collision 處理**組成
-- Collision的方法:
-    - Chaining: 讓每一個位置(slot)中維護一個linkedlist，形成一個個bucket
-    - Open Addressing(通常適用於不需要Delete的情況)
-        - Linear probing: 假如h(k1) = h(k2), k1已經在slot中，就讓h(k2)+1...依此類推
-        - Double hashing(Rehashing): 具有兩個hash function, 沒發生collision就把值放入h1(k), 當發生collision時，就讓值放入h1(k) + h2(k)(**再發生h1(k) + h2(k) + h2(k)...**)
+- 處理Collision的方法:
+    - **Chaining**: 讓每一個位置(slot)中維護一個linkedlist，形成一個個bucket
+    - **Open Addressing**(通常適用於不需要Delete的情況)
+        - **Linear probing**: 假如h(k1) = h(k2), k1已經在slot中，就讓h(k2)+1...依此類推
+        - **Double hashing(Rehashing)**: 具有兩個hash function, 沒發生collision就把值放入h1(k), 當發生collision時，就讓值放入h1(k) + h2(k)(**再發生h1(k) + h2(k) + h2(k)...**)
 ### ADT
 ```C++
 Template <typename T>
@@ -880,10 +883,14 @@ class HashTable{
 ```
 ## Priority Queue
 ### 實現(結構可以使用Binary Tree或是(通常)Array)
-- [Max-Heap]()
-    - root is max
-- [Min-Heap]()
-    - root is mini
+- Binary Heap(!= [Binomial Heap](https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%A1%B9%E5%A0%86))
+    - [Max-Heap](/9_priority_queue/MaxHeap.h)
+        - root is max
+    - [Min-Heap](/9_priority_queue/MinHeap.py)
+        - root is mini
+- [Pairing Heap](/9_priority_queue/)
+- [Leftist Heap](/9_priority_queue/)
+- [Fibonacci Heap](/9_priority_queue/)
 
 > 如使用Binary Tree會需要更多空間存放指針。
 ### BST 和 Heap 的差異？*
@@ -908,17 +915,17 @@ class HashTable{
 #### 目標
 - BST: 更複雜的目標，像是快速搜索...
 - Heap: 通常為了提供Min或是Max值為目的
-### ADT
+### Heap ADT
 ## String
 ## Sorting
-| Name | Code | Stable |
+| Name | Code | Stable | Dependencies |
 | ----------- | ----------- | ----------- |
-| Selection Sort |  | Yes |
-| Bubble Sort | [while version](/2_introalg/bubblesortA.cpp), [for version](/2_introalg/bubblesort_for.cpp) | Yes |
+| Selection Sort |  | Yes ||
+| Bubble Sort | [version A](/2_introalg/bubblesortA.cpp), [version B](/2_introalg/bubblesort_for.cpp) | Yes ||
 | Insertion Sort |  | Yes | 
-| Merge Sort |  | Yes |
-| Quick Sort |  | No |
-| Heap Sort |  | No |
+| Merge Sort | [python](/11_sort/MergeSort.py) | Yes | Recursive |
+| Quick Sort | [python](/11_sort/QuickSort.py) [Syntactic sugar by python](/11_sort/QuickSort-clean.py) | No | Recursive and Probability |
+| Heap Sort | [python](/11_sort/HeapSort.py) | No | Heap |
 
 ### Stability
 ![](/img/Stability.png)
@@ -926,4 +933,7 @@ class HashTable{
 # Reference
 - [數據結構3rd-鄧俊輝](https://dsa.cs.tsinghua.edu.cn/~deng/ds/dsacpp/)
 - [演算法與資料結構](https://alrightchiu.github.io/SecondRound/mu-lu-yan-suan-fa-yu-zi-liao-jie-gou.html)
+- [Algorithm illuminated, Some codes](https://github.com/ITILLI/Algorithm-Illuminated)
+- [Algorithm Visualizations](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html)
+- [OI Wiki/Data Structure](https://oi-wiki.org/ds/)
 - 大話資料結構-程杰
