@@ -276,8 +276,8 @@ class Queue {
 ## Tree
 ### 實作
 - [Binary Tree](/5_tree/BinaryTree.h)
-- [VLR, LVR, LRV -> Binary Tree]()
-- [Huffman Codes]()
+- [VLR, LVR, LRV -> Binary Tree](/5_tree/ConstructTree.cpp)
+- [Huffman Codes](/5_tree/Huffman.h)
 ### Binary Tree ADT
 ```C++
 class Node {
@@ -324,7 +324,7 @@ class Tree {
 ## Graph
 ### 分類
 - [Breadth-First Search(BFS)](/6_graph/BFS.py): based on Queue*
-- Depth-First Search(DFS)[Iter](/6_graph/DFS_Iter.py), [Recursive](/6_graph/DFS_Rec.py): based on Stack*
+- Depth-First Search(DFS)[Iterative](/6_graph/DFS_Iter.py), [Recursive](/6_graph/DFS_Rec.py): based on Stack*
 ### Connected Component(CC)
 - [UCC(BFS version)](/6_graph/UCC_BFS.py)
 - [UCC(DFS version)](/6_graph/UCC_DFS.py)
