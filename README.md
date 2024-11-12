@@ -933,7 +933,7 @@ class HashTable{
 # Reference
 - [數據結構3rd-鄧俊輝](https://dsa.cs.tsinghua.edu.cn/~deng/ds/dsacpp/)
 - [演算法與資料結構](https://alrightchiu.github.io/SecondRound/mu-lu-yan-suan-fa-yu-zi-liao-jie-gou.html)
-- [Algorithm illuminated, Some codes](https://github.com/ITILLI/Algorithm-Illuminated)
+- [Algorithm illuminated, Some python programs](https://github.com/ITILLI/Algorithm-Illuminated)
 - [Algorithm Visualizations](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html)
 - [OI Wiki/Data Structure](https://oi-wiki.org/ds/)
 - 大話資料結構-程杰
