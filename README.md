@@ -174,7 +174,7 @@ int main(){
 >
 > 從List刪除node: 先調整好list內部指向，再刪除node
 
-### ADT
+### LinkedList ADT
 ```C++
 // generic
 template <typename T>
@@ -868,7 +868,7 @@ class BpTree:
     - **Open Addressing**(通常適用於不需要Delete的情況)
         - **Linear probing**: 假如h(k1) = h(k2), k1已經在slot中，就讓h(k2)+1...依此類推
         - **Double hashing(Rehashing)**: 具有兩個hash function, 沒發生collision就把值放入h1(k), 當發生collision時，就讓值放入h1(k) + h2(k)(**再發生h1(k) + h2(k) + h2(k)...**)
-### ADT
+### HashTable ADT
 ```C++
 Template <typename T>
 class HashTable{
@@ -917,6 +917,10 @@ class HashTable{
 - BST: 更複雜的目標，像是快速搜索...
 - Heap: 通常為了提供Min或是Max值為目的
 ### Heap ADT
+```python
+class Heap:
+    def 
+```
 ## String
 ## Sorting
 | Name | Code | Stable | Dependencies |
