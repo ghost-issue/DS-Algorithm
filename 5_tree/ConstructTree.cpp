@@ -7,8 +7,6 @@ using namespace std;
  *
  * Construct tree by 2 of traversal(only 1 is impossible)
  * 
- *
- *
  */
 
 int Tree::nthChar(stringstream &ss, char special){ // remove nth and return i
@@ -90,7 +88,7 @@ void Tree::LVR_LRV_Construct(string &inorder, string &postorder, Node *current){
     }
 }
 
-// Know root and leftmost(lrv) and rightmost(vlr)
+// known root and leftmost(lrv) and rightmost(vlr)
 void Tree::VLR_LRV_Construct(string &preorder, string &postorder, Node *current){
     if(preorder.length() > 0 && postorder.length() > 0){
         stringstream vlr(preorder);
@@ -108,6 +106,7 @@ void Tree::VLR_LRV_Construct(string &preorder, string &postorder, Node *current)
         vlr_str = vlr.str().substr(1);
         postorder.pop_back();
 
+        // when removing V, you would get left_root or right_root
         left_root = *vlr_str.begin();
         index = findChar(postorder, left_root);
         // or
