@@ -38,7 +38,7 @@ class Vector{
         void reserve(int l){ vec->DoubleCapacity(l); }
         int capacity(){ return vec->capacity; }
         void clear(){ vec->Clear(); }
-        void sort(int lo, int len, function<void(int, int)> sort_method=nullptr);
+        void sort(int lo=0, int len=0, function<void(int, int)> sort_method=nullptr);
         int find(const T &x);
         int search(const T &x);
         void insert(const int &pos, T x);
@@ -50,6 +50,7 @@ class Vector{
         T pop_back(){ return vec->PopBack(); }
         T pop_front(){ return vec->PopFront(); }
         void append(Vector other){ vec->Append(other.vec); } // other still alive, after append
+        void printvec(){ vec->PrintList(); }
 };
 
 template <typename T>
@@ -110,10 +111,14 @@ inline void Vector<T>::mergeSort(int lo, int len){
 
 template <typename T>
 inline void Vector<T>::sort(int lo, int len, function<void(int, int)> sort_method){
+    if(lo == 0 && len == 0){ // init
+        len = vec->length;
+    }
+
     if(sort_method){
         sort_method(lo, len);
     } else{ // default mergeSort()
-        mergeSort(lo, len);
+        bubbleSort(lo, len);
     }
 }
 
@@ -167,6 +172,7 @@ inline void Vector<T>::erase(const int &pos){
         int i = pos;
         while(i < vec->length){
             vec->array[i] = vec->array[i+1];
+            i++;
         }
     }
     vec->length--;
