@@ -278,7 +278,17 @@ class Queue {
 ### 實作
 - [Binary Tree](/5_tree/BinaryTree.h)
 - [VLR, LVR, LRV -> Binary Tree](/5_tree/ConstructTree.cpp)
+    - **You Can not construct tree without inorder**
+    - VLR(Preorder) and LRV(Postorder) only work at **Full Binary Tree**
+    - ex: VLR(AB), LRV(BA), Levelorder(AB)?
+
+    > [If you are given 2 traversal sequences, can you construct the binary tree?](https://request.geeksforgeeks.org/?p=657/)
 - [Huffman Codes](/5_tree/Huffman.h)
+### Complete Binary Tree and Full Binary Tree?
+- **Complete Binary Tree**:
+    - **Levelorder Sequence**
+- **Full Binary Tree**:
+    - each **internal node** has 2 sub tree
 ### Binary Tree ADT
 ```C++
 class Node {
@@ -932,6 +942,7 @@ class Heap:
 | Quick Sort | [python](/11_sort/QuickSort.py) [Syntactic sugar by python](/11_sort/QuickSort-clean.py) | No | Recursive and Probability |
 | Heap Sort | [python](/11_sort/HeapSort.py) | No | Heap |
 
+> [Comparison Sorts](https://sortingalgos.miraheze.org/wiki/Sorting_algorithm)
 ### Stability
 ![](/img/Stability.png)
 
