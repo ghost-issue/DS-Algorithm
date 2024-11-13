@@ -20,6 +20,8 @@ class Node {
 class Tree {
   private:
     Node *root;
+    int nthChar(stringstream &ss, char special); // remove special char from ss and return index
+    int findChar(const string &str, char ch); // just return index
 
   public:
     Tree() : root(nullptr){};
@@ -33,6 +35,19 @@ class Tree {
 
         LevelorderConstruct(ss);
     }
+    Tree(string &str1, string &str2, const string &traversal){
+        root = new Node();
+
+        if(traversal == "vlr_lvr"){
+            VLR_LVR_Construct(str1, str2, root);
+        } else if(traversal == "lvr_lrv"){
+            LVR_LRV_Construct(str1, str2, root);
+        } else if(traversal == "vlr_lrv"){ // only working at full binary tree
+            VLR_LRV_Construct(str1, str2, root);
+        } else{
+            cerr << "construct tree failed" << endl;
+        }
+    }
 
     void LevelorderConstruct(stringstream &ss);
     void InsertLevelorder(char data);
@@ -43,6 +58,11 @@ class Tree {
     void Inorder(Node *current);   // LVR
     void Postorder(Node *current); // LRV
     void Levelorder();             // level0->leveln, left->right
+
+    // VLR, LVR, LRV -> Tree
+    void VLR_LVR_Construct(string &, string &, Node *);
+    void LVR_LRV_Construct(string &, string &, Node *);
+    void VLR_LRV_Construct(string &, string &, Node *);
 };
 
 inline void Tree::LevelorderConstruct(stringstream &ss) {
@@ -145,4 +165,6 @@ inline void Tree::Levelorder() {
             q.push(tmp->right);
         }
     }
+
+    cout << endl;
 };
