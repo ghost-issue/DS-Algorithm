@@ -154,6 +154,10 @@ int main(){
 - **省略了係數**，因為太依賴系統
 - **省略了低階變數**，因為輸入規模很大可以可以忽略它
 ## List
+### array vs vector vs list*
+- **array**: 排序僅參照記憶體上的順序(連續的記憶體)
+- **vector**: Dynamic Array + 邏輯上的順序(1,2,3.. a,b,c...)
+- **list**: 往前或是往後訪問單一節點，不需像array一樣需要連續的記憶體。
 ### 實現各種List方法
 - [Dynamic arrays](/3_list/ArrayList.h)
 - [Vector](/3_list/Vector.h): based on Dynamic Arrays
@@ -283,7 +287,7 @@ class Queue {
     - ex: VLR(AB), LRV(BA), Levelorder(AB)?
 
     > [If you are given 2 traversal sequences, can you construct the binary tree?](https://request.geeksforgeeks.org/?p=657/)
-- [Huffman Codes](/5_tree/Huffman.h)
+- [Huffman Codes](/5_tree/Huffman.h): based on prefix-free codes(prefix codes)
 ### Complete Binary Tree and Full Binary Tree?
 - **Complete Binary Tree**:
     - **Levelorder Sequence**
@@ -870,8 +874,8 @@ class BpTree:
 ### 實現
 - [Hash Table(array+linear probing)](/8_table/HashTable.py)
 - [Bloom Filter](/8_table/BloomFilter.py)
-- [Skip Table](/8_table/)
-### 結構
+- [Skip List](/8_table/)
+### Hash Table結構
 主要由**Hash function** 和 **Collision 處理**組成
 - 處理Collision的方法:
     - **Chaining**: 讓每一個位置(slot)中維護一個linkedlist，形成一個個bucket
@@ -935,9 +939,9 @@ class Heap:
 ## Sorting
 | Name | Code | Stable | Dependencies |
 | ----------- | ----------- | ----------- | ----------- |
-| Selection Sort |  | Yes ||
+| Selection Sort | [python](/11_sort/SelectSort.py) | Yes ||
 | Bubble Sort | [version A](/2_introalg/bubblesortA.cpp), [version B](/2_introalg/bubblesort_for.cpp) | Yes ||
-| Insertion Sort |  | Yes | 
+| Insertion Sort | [python](/11_sort/InsertSort.py) | Yes | 
 | Merge Sort | [python](/11_sort/MergeSort.py) | Yes | Recursive |
 | Quick Sort | [python](/11_sort/QuickSort.py) [Syntactic sugar by python](/11_sort/QuickSort-clean.py) | No | Recursive and Probability |
 | Heap Sort | [python](/11_sort/HeapSort.py) | No | Heap |
