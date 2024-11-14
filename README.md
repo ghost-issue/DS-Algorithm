@@ -932,10 +932,19 @@ class HashTable{
 - Heap: 通常為了提供Min或是Max值為目的
 ### Heap ADT
 ```python
-class Heap:
-    def 
+def heapify(): # making list to heap
+def heappop():
+def heappush():
 ```
 ## String
+### String-matching Algorithm
+- [Naive(Brute Force)]()
+- [Knuth–Morris–Pratt algorithm(KMP algorithm)]()
+- [Boyer–Moore algorithm(BM algorithm)]()
+### String ADT
+```C++
+
+```
 ## Sorting
 | Name | Code | Stable | Dependencies |
 | ----------- | ----------- | ----------- | ----------- |
