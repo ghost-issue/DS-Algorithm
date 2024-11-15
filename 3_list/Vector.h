@@ -84,8 +84,8 @@ template <typename T>
 inline void Vector<T>::merge(int lo, int mid, int len){
     bool flag = false; // modify right side(mid+1, hi)
     while(lo < mid){
-        if(vec->array[lo] >= vec->array[mid+1]){
-            swap(vec->array[lo], vec->array[mid+1]);
+        if(vec->array[lo] >= vec->array[mid]){
+            swap(vec->array[lo], vec->array[mid]);
             flag = true;
         }
         lo++;
@@ -118,7 +118,7 @@ inline void Vector<T>::sort(int lo, int len, function<void(int, int)> sort_metho
     if(sort_method){
         sort_method(lo, len);
     } else{ // default mergeSort()
-        bubbleSort(lo, len);
+        mergeSort(lo, len);
     }
 }
 
