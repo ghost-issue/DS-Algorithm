@@ -30,6 +30,7 @@ template <typename T>
 class BST {
   protected:
     Node<T> *root;
+    Node<T> *p_c; // parent of current, only using in RBTree
     bool isNode(Node<T> *node) { return node != nullptr; }
     bool isRoot(Node<T> *node) { return isNode(node) ? (node->parent == nullptr) : false; }
     bool isLChild(Node<T> *node) { return hasParent(node) && (node->parent->left == node); } // this node is left child of its parent?
@@ -72,9 +73,9 @@ class BST {
     }
 
   public:
-    BST() : root(nullptr){};
-    BST(Node<T> *a) : root(a){};
-    BST(int key, T data){ root = new Node<T>(key, data); }
+    BST() : root(nullptr), p_c(nullptr){};
+    BST(Node<T> *a) : root(a), p_c(nullptr){};
+    BST(int key, T data) : p_c(nullptr){ root = new Node<T>(key, data); }
 
     bool isEmpty() { return root == nullptr; };
     Node<T> *Root() { return root; };
@@ -407,6 +408,7 @@ inline Node<T>* BST<T>::DeleteAt(Node<T> *current){
         // size
         updateSize(current);
 
+        p_c = current->parent;
         delete current;
 
         return succ;

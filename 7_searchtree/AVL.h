@@ -97,6 +97,7 @@ inline bool AVL<T>::Delete(const int &key) {
     bool found_it = false;
     if(this->isNode(current)){ found_it = true; }
     Node<T> *succ = this->DeleteAt(current); // succ of deleted node
+    current = nullptr; // dangling pointer
 
     // check balanced by RotateAt
     while (this->isNode(succ)) {
