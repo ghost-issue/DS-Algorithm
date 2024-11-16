@@ -11,15 +11,15 @@ class Fib{
             while(g < n)
                 next();
         }
-        int get(){
+        __int64_t get(){
             return g;
         }
-        int next(){
+        __int64_t  next(){
             g += f;
             f = g -f;
             return g;
         }
-        int prev(){
+        __int64_t  prev(){
             f = g - f;
             g -= f;
             return g;
