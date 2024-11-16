@@ -125,11 +125,60 @@ int main(){
 ```
 - **tabulation**: 自頂向下(recursive case -> base case), 調閱已有的答案記錄
 - **memoization**: 自底像上(base case -> recursive case), 記錄各個答案記錄直到原問題的解出現
-#### 尾遞歸tail recursion
-若遞歸呼叫(Recursive Call)在遞迴實例中恰好以最後一步操作的形式出現,則稱作尾遞歸(tail recursion)
+#### 尾遞歸tail recursion: based on tail call *
+- **Tail Call**: 在函數的最後是function call
+- **Tail Recursive**: 
+    - **Tail Call**自身函數
+    - 若遞歸呼叫(Recursive Call)在遞迴實例中恰好以最後一步操作的形式出現,則稱作尾遞歸(tail recursion)
+- **Proper Tail Recursive**:?
+- **Tail Call Optimization(Elimination)**: 優化Tail Call，來達到節省系統stack
+    - 消除tail recursive的tail call比消除tail call其他function還要容易
+    > [python之父：搞不清**TCO**跟**proper tail recursive**](https://neopythonic.blogspot.com/2009/04/final-words-on-tail-calls.html)
+
+```C++
+void test1(){
+    int a = 1;
+    int b = 2;
+    test2(b); // tail call
+}
+
+void test2(n){
+    int k = 3;
+    test2(n-1); // tail recursive
+}
+// tail recursive is tail call
+// 
+// tail call elimination: local variable不被需要就可以讓被tail call的function(test2)覆蓋使用
+// 改變stack frame + jmp == TCO
+
+
+// asm
+// test1
+// push ebx
+// ...
+// add esp 10H
+// ...
+// jump test2
+//
+// sub esp 10H
+// pop ebx
+
+// test2
+// push ebx <- elimination
+// ...
+// add esp 10H <- elimination (可能增加同一個stack frame的空間)
+// ...
+//
+// sub esp 10H <- elimination
+// pop ebx <- elimination
+```
 
 [reverse array](/2_introalg/reversearray_recursive.cpp),
-[reverse array(goto)](/2_introalg/reversearray_goto.cpp)
+[reverse array(goto)](/2_introalg/reversearray_goto.cpp),
+[fact_TCO](/2_introalg/fact.cpp)
+[fib_TCO](/2_introalg/fib_TCO.cpp)
+### Back Tracking
+**DFS就是最典型的back tracking**
 ## Algorithm
 ### 什麼是算法？
 **找到問題的規律,提取出通用性方法，讓它可以被機械式執行, 這個通用性方法就稱為算法。**
@@ -287,7 +336,8 @@ class Queue {
     - ex: VLR(AB), LRV(BA), Levelorder(AB)?
 
     > [If you are given 2 traversal sequences, can you construct the binary tree?](https://request.geeksforgeeks.org/?p=657/)
-- [Huffman Codes](/5_tree/Huffman.h): based on prefix-free codes(prefix codes)
+- [Prefix-free codes](/5_tree/PFC.py)
+- [Huffman Codes](/5_tree/): based on prefix-free codes(prefix codes)
 ### Complete Binary Tree and Full Binary Tree?
 - **Complete Binary Tree**:
     - **Levelorder Sequence**
@@ -524,6 +574,7 @@ class BST {
     Node<T>* Search(int key);
     virtual void Insert(int key, T data); // for override
     virtual bool Delete(int key); // for override
+    //注意: DeleteAT會導致dangling pointer, 執行完DeleteAt要current=nullptr     *
     Node<T> *DeleteAt(Node<T> *current); // succ of deleted node
     //注意: 如果有樹中樹(使用了AttachAs), 刪除到小樹的root, 再使用小樹會造成core dumped
     void AttachAsLS(Node<T> *current, BST<T> *&subtree); // only * copy pointer value(address)
@@ -874,7 +925,7 @@ class BpTree:
 ### 實現
 - [Hash Table(array+linear probing)](/8_table/HashTable.py)
 - [Bloom Filter](/8_table/BloomFilter.py)
-- [Skip List](/8_table/)
+- [Skip List](/8_table/skiplist.py): based on Quadlist
 ### Hash Table結構
 主要由**Hash function** 和 **Collision 處理**組成
 - 處理Collision的方法:
@@ -937,13 +988,17 @@ def heappop():
 def heappush():
 ```
 ## String
+- [String](/10_string/): based on char*
 ### String-matching Algorithm
-- [Naive(Brute Force)]()
-- [Knuth–Morris–Pratt algorithm(KMP algorithm)]()
-- [Boyer–Moore algorithm(BM algorithm)]()
+- [Naive(Brute Force)](/10_string/)
+- [Knuth–Morris–Pratt algorithm(KMP algorithm)](/10_string/)
+- [Boyer–Moore algorithm(BM algorithm)](/10_string/)
 ### String ADT
 ```C++
-
+class String{
+    protected:
+    public:
+}
 ```
 ## Sorting
 | Name | Code | Stable | Dependencies |
