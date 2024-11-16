@@ -1,0 +1,75 @@
+#include "RedBlack.h"
+#include <string>
+using namespace std;
+
+int main() {
+    BST<string> *dragonball = new RedBlack<string>();
+    dragonball->Insert(513, "比克");
+    dragonball->Insert(79, "弗力札");
+    dragonball->Insert(69, "基鈕");
+    dragonball->Insert(8, "龜");
+    dragonball->Insert(2, "克林");
+    dragonball->Insert(520, "16號");
+    dragonball->Insert(666, "西魯");
+    dragonball->Insert(888, "悟飯");
+    dragonball->Insert(999, "普烏");
+    dragonball->Insert(881, "達爾");
+    dragonball->Insert(995, "撒旦");
+    dragonball->Insert(1991, "悟空");
+    dragonball->Inorder(dragonball->Root());
+    cout << endl;
+    dragonball->Levelorder();
+    cout << endl;
+    cout << dragonball->Root()->data << endl;
+    cout << dragonball->Max(dragonball->Root())->data << endl;
+    cout << dragonball->Min(dragonball->Root())->data << endl;
+    cout << dragonball->Search(999)->data << endl;
+    //cout << dragonball->Search(998)->data << endl;
+    cout << dragonball->Search(79)->data << endl;
+    cout << dragonball->Successor(666)->data << endl;
+    cout << dragonball->Successor(513)->data << endl;
+    cout << dragonball->Predecessor(513)->data << endl;
+    cout << dragonball->Predecessor(79)->data << endl;
+    cout << dragonball->Successor(79)->data << endl;
+    cout << dragonball->Successor(69)->data << endl;
+    dragonball->Delete(666);
+    dragonball->Delete(888);
+    dragonball->Delete(667);
+    dragonball->Delete(520);
+    dragonball->Delete(79);
+    cout << dragonball->Search(999)->data << endl;
+    dragonball->Inorder(dragonball->Root());
+    cout << endl;
+    dragonball->Levelorder();
+    cout << endl;
+    cout << dragonball->Rank(dragonball->Root(), 7)->data;
+    cout << endl;
+    cout << dragonball->Rank(dragonball->Root(), 5)->data;
+    cout << endl;
+    dragonball->Insert(520, "16號");
+    dragonball->Insert(666, "西魯");
+    dragonball->Inorder(dragonball->Root());
+    cout << endl;
+    dragonball->Levelorder();
+    cout << endl;
+    dragonball->Delete(2);
+
+    BST<string> *dragonball1 = new RedBlack<string>();
+    dragonball1->Insert(513, "比克");
+    dragonball1->Insert(79, "弗力札");
+    dragonball1->Insert(69, "基鈕");
+    dragonball1->Insert(8, "龜");
+    dragonball1->Insert(2, "克林");
+    dragonball1->Insert(520, "16號");
+    dragonball1->Delete(520);
+    dragonball1->Delete(69);
+    dragonball1->Delete(2);
+    dragonball1->Delete(8);
+    cout << dragonball1->Root()->height << endl;
+    dragonball1->Levelorder();
+    cout << endl;
+
+    BST<string>* dragonball4 = new RedBlack<string>(66, "大魔王");
+    dragonball4->Levelorder();
+    cout << endl;
+}

@@ -10,6 +10,11 @@ template <typename T> class AVL;
 template <typename T> class RedBlack;
 template <typename T> class Splay;
 
+enum{
+    _black = false,
+    _red = true,
+};
+
 template <typename T> 
 struct Node {
     Node *parent;
@@ -21,7 +26,7 @@ struct Node {
     T data;
     bool color;
 
-    Node(int key, T data, int size = 1, int height = 0, bool color = true)
+    Node(int key, T data, int size = 1, int height = 0, bool color = _red)
         : parent(nullptr), left(nullptr), right(nullptr), key(key), size(size),
           height(height), data(data), color(color){};
 };
@@ -193,7 +198,7 @@ inline void BST<T>::Levelorder() {
         Node<T> *tmp = q.front();
         q.pop();
 
-        cout << tmp->data << " " << tmp->size << ", ";
+        cout << tmp->data << " size:" << tmp->size << " color:" << tmp->color << ", ";
 
         if (isNode(tmp->left)) {
             q.push(tmp->left);
