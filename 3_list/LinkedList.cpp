@@ -73,14 +73,14 @@ class LinkedList {
         } else if (first->next == nullptr) {
             value = first->data;
             delete first;
-            first = nullptr;
+            //first = nullptr;
         } else {
             while (previous->next->next != nullptr) {
                 previous = previous->next;
             }
             value = previous->next->data;
             delete previous->next;
-            previous->next = nullptr; // ->next is missing, then core dumped
+            previous->next = nullptr; // ->next is dangling, then core dumped
         }
         return value;
     };
@@ -101,11 +101,11 @@ class LinkedList {
         } else if (current == first) {
             first = current->next;
             delete current;
-            current = nullptr;
+            //current = nullptr;
         } else {
             previous->next = current->next;
             delete current;
-            current = nullptr;
+            //current = nullptr;
         }
     };
     
