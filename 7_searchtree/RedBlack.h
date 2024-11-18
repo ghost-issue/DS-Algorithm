@@ -187,13 +187,13 @@ inline bool RedBlack<T>::Delete(const int &key){
     Node<T> *current = this->Search(key);
     Node<T> *cc = nullptr;
     bool found_it = false;
+
     if(this->isNode(current)){ 
         found_it = true;
     }
     // 被optimizations搞到，init current->cc->foundit???
     //Node<T> *cc = this->DeleteAt(current);
     cc = this->DeleteAt(current); // after this line, you can't use current any more
-    current = nullptr;
 
     if(found_it){
         if(!this->isNode(this->p_c)){

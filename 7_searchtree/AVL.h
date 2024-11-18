@@ -94,10 +94,11 @@ inline void AVL<T>::Insert(const int &key, const T &data) {
 template <typename T>
 inline bool AVL<T>::Delete(const int &key) {
     Node<T> *current = this->Search(key);
+    Node<T> *succ = nullptr;
     bool found_it = false;
+
     if(this->isNode(current)){ found_it = true; }
-    Node<T> *succ = this->DeleteAt(current); // succ of deleted node
-    current = nullptr; // dangling pointer
+    succ = this->DeleteAt(current); // succ of deleted node
 
     // check balanced by RotateAt
     while (this->isNode(succ)) {

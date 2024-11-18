@@ -338,7 +338,7 @@ inline void BTree<T>::solveUnderflow(BNode<T> *current){
                 }
 
                 current = p;
-                delete prev;
+                delete prev; // avoids dangling, because of hasLSibling
             }
         } else if(hasRSibling(current)){
             BNode<T> *p = current->parent;
@@ -371,7 +371,7 @@ inline void BTree<T>::solveUnderflow(BNode<T> *current){
                 }
 
                 current = p;
-                delete prev;
+                delete prev; // avoids dangling, because of hasRSibling
             }
         } else{ // 沒有左右sibling就是root
             if(current->child.size() == 1 && current->child[0] != nullptr){

@@ -195,7 +195,6 @@ bool Splay<T>::Delete(const int &key){
     Node<T> *current = SSearch(key);
     if(this->isNode(current) && current->key == key){
         this->DeleteAt(current);
-        current = nullptr; // dangling pointer
         return true;
     }
     return false;

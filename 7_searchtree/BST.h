@@ -102,7 +102,7 @@ class BST {
     Node<T> *Search(const int &key);
     virtual void Insert(const int &key, const T &data);
     virtual bool Delete(const int &key);
-    Node<T> *DeleteAt(Node<T> *current); // succ of deleted node
+    Node<T> *DeleteAt(Node<T> *&current); // succ of deleted node
     void AttachAsLS(Node<T> *current, BST<T> *&subtree);
     void AttachAsRS(Node<T> *current, BST<T> *&subtree);
     virtual void Remove(Node<T> *current); // Remove subtree
@@ -377,7 +377,7 @@ inline bool BST<T>::Delete(const int &key) {
     }
 }
 template <typename T>
-inline Node<T>* BST<T>::DeleteAt(Node<T> *current){
+inline Node<T>* BST<T>::DeleteAt(Node<T> *&current){
     Node<T> * succ = nullptr;
     if (isNode(current)) {
         if (!hasChild(current)) { // 0 subtree
@@ -415,6 +415,7 @@ inline Node<T>* BST<T>::DeleteAt(Node<T> *current){
 
         p_c = current->parent;
         delete current;
+        current = nullptr; //fix dangling pointer
 
         return succ;
     } else{
