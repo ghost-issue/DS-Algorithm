@@ -90,9 +90,9 @@ class BST {
     void Levelorder();                // level0->leveln, left->right
 
     // BBST friend and derive class(with template)
-    friend class AVL<T>;
-    friend class RedBlack<T>;
-    friend class Splay<T>;
+    //friend class AVL<T>;
+    //friend class RedBlack<T>;
+    //friend class Splay<T>;
 
     // BST extensions
     Node<T> *Min(Node<T> *current);
