@@ -106,7 +106,7 @@ int main(){
 ------
 
 ### Recursive Call *
-- **loop => recursion (成立)**(數學意義上的"蘊含"), **recursion => loop (不成立)**
+- **loop == recursion**
 - Recursive **base case** is equal to **loop Invariant.**
 
 #### Recursive methods
@@ -123,19 +123,26 @@ int main(){
 // 所謂的空間換時間
 借助一定量的輔助空間,在各子問題求解之後,及時記錄下其對應的解答
 ```
-- **tabulation**: 自頂向下(recursive case -> base case), 調閱已有的答案記錄
-- **memoization**: 自底像上(base case -> recursive case), 記錄各個答案記錄直到原問題的解出現
+- **memoization**: 調閱已有的答案記錄
+- **dynamic programming(DP)**: 自頂向下(recursive case -> base case) 轉為 自底像上(base case -> recursive case) 推出各個子問題直到原問題的解出現
 #### 尾遞歸tail recursion: based on tail call *
 - **Tail Call**: 在函數的最後是function call
-- **Tail Recursive**: 
+- **Tail Recursion**: 
     - **Tail Call**自身函數
-    - 若遞歸呼叫(Recursive Call)在遞迴實例中恰好以最後一步操作的形式出現,則稱作尾遞歸(tail recursion)
-- **Proper Tail Recursive**:?
-- **Tail Call Optimization(Elimination)**: 優化Tail Call，來達到節省系統stack
-    - 消除tail recursive的tail call比消除tail call其他function還要容易
+    - 若遞歸呼叫(Recursive Call)在遞迴實例中恰好以**最後一步操作的形式出現**,則稱作尾遞歸(tail recursion)
+    - **Tail Recursion把所需的stack空間轉移到了Closure當中(如果compiler支持TCO)**
+- **Proper Tail Recursion**:?
+- **Tail Call Optimization(Elimination)**: 優化Tail Call，來達到**節省stack(call) frame數量**
+    - 消除tail recursion的tail call比消除一般tail call還要容易
     > [python之父：搞不清**TCO**跟**proper tail recursive**](https://neopythonic.blogspot.com/2009/04/final-words-on-tail-calls.html)
+- Why Tail Recursion? *
+    - functional programming 當中並沒有for, while, loop...，但是如果recursion call太多會導致**stack overflow**
+    - **tail recursion + TCO(declarative programming) == loop(imperative programming)**
+    - 上述在深入分析就是**重複修改arguments 對應 loop variant(for(int i = 0;i < 10; i++); // i 就是variant)**
+    - 終止條件就是** base case 對應 loop Invariant**
 
 ```C++
+// 前提支持TCO的Compiler
 void test1(){
     int a = 1;
     int b = 2;
@@ -158,7 +165,7 @@ void test2(n){
 // ...
 // add esp 10H
 // ...
-// jump test2
+// call test2 <- 被 jump test2 取代
 //
 // sub esp 10H
 // pop ebx
@@ -166,7 +173,7 @@ void test2(n){
 // test2
 // push ebx <- elimination
 // ...
-// add esp 10H <- elimination (可能增加同一個stack frame的空間)
+// add esp 10H <- elimination (可能增加同一個stack frame(test1)的空間)
 // ...
 //
 // sub esp 10H <- elimination
@@ -175,10 +182,15 @@ void test2(n){
 
 [reverse array](/2_introalg/reversearray_recursive.cpp),
 [reverse array(goto)](/2_introalg/reversearray_goto.cpp),
-[fact_TCO](/2_introalg/fact.cpp)
-[fib_TCO](/2_introalg/fib_TCO.cpp)
+[fact_TR](/2_introalg/fact.cpp)
+[fib_TR](/2_introalg/fib_TR.cpp)
+
+> [tail recursion and continuation](http://blog.zhaojie.me/2009/03/tail-recursion-and-continuation.html)
+>
+> [tail recursion elimination](http://blog.zhaojie.me/2009/04/tail-recursion-explanation.html)
 ### Back Tracking
 **DFS就是最典型的back tracking**
+- [n-Queen](): back tracking + pruning
 ## Algorithm
 ### 什麼是算法？
 **找到問題的規律,提取出通用性方法，讓它可以被機械式執行, 這個通用性方法就稱為算法。**
@@ -485,6 +497,11 @@ template <typename T> class AVL;
 template <typename T> class RedBlack;
 template <typename T> class Splay;
 
+enum{
+    _black = false,
+    _red = true,
+};
+
 template <typename T> 
 struct Node {
     Node *parent;
@@ -494,11 +511,11 @@ struct Node {
     int size; // node size = left subtree size + right subtree size + 1
     int height; // node height(edges) = 1 + max(left child height, right child height)
     T data;
-    bool color; // black: false, red: true
+    bool color; // _black: false, _red: true
 
-    // 1 node: default size = 1, default height = 0(no edges), default color = red
-    // 0 node: default size = 0, default height = -1(for AVL), default color = black
-    Node(int key, T data, int size = 1, int height = 0, bool color = false)
+    // 1 node: default size = 1, default height = 0(no edges), default color = _red
+    // 0 node: default size = 0, default height = -1, default color = _black
+    Node(int key, T data, int size = 1, int height = 0, bool color = _red)
         : parent(nullptr), left(nullptr), right(nullptr), key(key), size(size),
           height(height), data(data), color(color){};
 };
@@ -706,6 +723,63 @@ class Splay : public BST<T> {
 };
 ```
 ### RedBlack ADT
+```C++
+// color: _red, _black
+// height == black height
+template <typename T>
+class RedBlack : public BST<T> {
+    protected:
+        bool Color(Node<T> *node){ return this->isNode(node) ? node->color : _black; }
+        bool isBlack(Node<T> *node){ return node == nullptr || !Color(node); }
+        bool isRed(Node<T> *node){ return Color(node); }
+        bool BlackHeightUpdated(Node<T> *node){
+            return ( this->Height(node->left) == this->Height(node->right) ) &&
+                ( this->Height(node) == (isRed(node) ? this->Height(node->left) : this->Height(node->left) + 1) );
+        }
+        void updateHeight(Node<T> *node) override{
+            if(this->isNode(node)){
+                node->height = max(this->Height(node->left), this->Height(node->right));
+                if(isBlack(node)){ // Height(null) is -1
+                    (node->height)++;
+                }
+            }
+        }
+        Node<T> *getSibling(Node<T> *current){
+            Node<T> *p = nullptr;
+            if(this->isNode(current)){
+                p = current->parent;
+            }
+
+            if(this->isLChild(current)){
+                return p->right;
+            } else if(this->isRChild(current)){
+                return p->left;
+            } else{
+                cout << "No sibling!" << endl;
+                return nullptr;
+            }
+        }
+        Node<T> *getAnotherChild(Node<T> *p, Node<T> *c1){ // only working in special case
+            if(this->isNode(p)){
+                if(p->left == c1){
+                    return p->right;
+                } else{
+                    return p->left;
+                }
+            }
+            return nullptr;
+        }
+        void solveDoubleRed(Node<T> *); // like B Tree solveOverflow
+        void solveDoubleBlack(Node<T> *); // like B Tree solveUnderflow
+    public:
+        RedBlack() : BST<T>(){};
+        RedBlack(Node<T> *a) : BST<T>(a){ this->root->color = _black; };
+        RedBlack(int key, T data) : BST<T>(key, data){ this->root->color = _black; };
+
+        void Insert(const int &key, const T &data) override;
+        bool Delete(const int &key) override;
+};
+```
 ### B-Tree ADT
 ```C++
 template <typename K, typename V=void>
@@ -989,6 +1063,7 @@ def heappush():
 ```
 ## String
 - [String](/10_string/): based on char*
+- [Longest Common Subsequence, LCS](/10_string/LCS.cpp)
 ### String-matching Algorithm
 - [Naive(Brute Force)](/10_string/)
 - [Knuth–Morris–Pratt algorithm(KMP algorithm)](/10_string/)
