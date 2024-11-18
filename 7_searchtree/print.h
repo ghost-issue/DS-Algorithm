@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <type_traits>
 #include "Entry.h"
 using namespace std;
 
@@ -43,4 +44,21 @@ void print(const Entry<K, V> &begin, const Entry<K, V> &end){
         cout << (*elem).key << "-" << (*elem).data << ' ';
     }
     cout << endl;
+}
+
+// Base case: Print scalar types (like int, float, etc.)
+template <typename T>
+typename enable_if<is_arithmetic<T>::value>::type
+printVector(const T& value) {
+    cout << value << " ";
+}
+
+// Recursive case: Handle vectors of vectors (2D, 3D, ...)
+template <typename T>
+typename enable_if<!is_arithmetic<T>::value>::type
+printVector(const T& vec) {
+    for (const auto& inner : vec) {
+        printVector(inner); // Recursively print sub-vectors
+    }
+    cout << endl; // Add newline for 2D and higher dimensions
 }
