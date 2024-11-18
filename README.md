@@ -138,11 +138,11 @@ int main(){
 - Why Tail Recursion? *
     - functional programming 當中並沒有for, while, loop...，但是如果recursion call太多會導致**stack overflow**
     - **tail recursion + TCO(declarative programming) == loop(imperative programming)**
-    - 上述在深入分析就是**重複修改arguments 對應 loop variant(for(int i = 0;i < 10; i++); // i 就是variant)**
-    - 終止條件就是** base case 對應 loop Invariant**
+    - 上述在深入分析就是**重複修改arguments 對應 loop variant** `for(int i = 0; i < 10; i++); // i 就是variant`
+    - 終止條件就是**base case 對應 loop Invariant**
 
 ```C++
-// 前提支持TCO的Compiler
+// 前提:支持TCO的Compiler
 void test1(){
     int a = 1;
     int b = 2;
