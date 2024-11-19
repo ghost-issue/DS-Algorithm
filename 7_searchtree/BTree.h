@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <queue>
-#include "print.h"
+#include "../lib/print.h"
 using namespace std;
 
 

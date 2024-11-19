@@ -1,4 +1,4 @@
-#include "print.h"
+#include "../lib/print.h"
 
 int main() {
     Entry<int, std::string> e1(33, "test");  // Uses default int and default string
