@@ -378,7 +378,7 @@ class Queue {
     - **height** = `log2(n+1) - 1`, n is number of nodes
     - **nodes** = `2^(h+1) - 1`, h is height
     - **nodes** = `l + (l-1)`, **l** is number of leaves and **(l-1)** is number of internal nodes
-- **Relation**:
+- **彼此的關係**:
     - **Perfect Binary Tree** is both of Full Binary Tree and Complete Binary Tree
     - full binary tree + complete binary tree 不一定是 perfect binary tree
     - full binary tree 不一定是 complete binary tree，反過來也一樣
@@ -1072,7 +1072,7 @@ class HashTable{
     - malloc(), new 分配一塊記憶體空間
     - free(), delete 取消分配一塊記憶體空間
 ### 實現(結構可以使用Binary Tree或是(通常)Array)
-- Binary Heap(!= [Binomial Heap](https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%A1%B9%E5%A0%86)): based on **Complete Binary Tree(概念上)**
+- Binary Heap(!= [Binomial Heap](https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%A1%B9%E5%A0%86)): based on **概念上的Complete Binary Tree**
     - [Max-Heap](/9_priority_queue/MaxHeap.h)
         - root is max
     - [Min-Heap](/9_priority_queue/MinHeap.py)
