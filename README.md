@@ -11,7 +11,7 @@
 - [搜索樹(Searching Tree)](#Searching-Tree)
 - [表(Table)](#Table)
 - [優先級隊列(Priority Queue)](#Priority-Queue)
-    - [堆(Heap)*](#Heap-vs-Heap)
+    - [堆(Heap) *](#Heap-vs-Heap)
 - [字符串(String)](#String)
 - [排序(Sorting)](#Sorting)
 - [Reference](#Reference)
@@ -118,7 +118,7 @@ int main(){
 - **遞歸跟蹤(recursion trace)**: 畫圖推導
 - **遞歸方程式(recurrence equation)**: 公式推導(fib(n) = fib(n-1) + fib(n-2), ...)
 
-#### Recursive Algorithm 優化策略*
+#### Recursive Algorithm 優化策略 *
 ```
 // 所謂的空間換時間
 借助一定量的輔助空間,在各子問題求解之後,及時記錄下其對應的解答
@@ -126,37 +126,38 @@ int main(){
 - **memoization**: 調閱已有的答案記錄
 - **dynamic programming(DP)**: 自頂向下(recursive case -> base case) 轉為 自底像上(base case -> recursive case) 推出各個子問題直到原問題的解出現
 #### 尾遞歸tail recursion: based on tail call *
-- **Tail Call**: 在函數的最後是function call
+- **Tail Call**: 在函數的最後是**function call**
 - **Tail Recursion**: 
     - **Tail Call**自身函數
-    - 若遞歸呼叫(Recursive Call)在遞迴實例中恰好以**最後一步操作的形式出現**,則稱作尾遞歸(tail recursion)
-    - **Tail Recursion把所需的stack空間轉移到了Closure當中(如果compiler支持TCO)**
+    - 若**遞歸呼叫(Recursive Call)**在遞迴實例中恰好以**最後一步操作的形式出現**,則稱作**尾遞歸(tail recursion)**
+    - **Tail Recursion把所需的stack空間轉移到了Closure當中(如果compiler支持TCO, 且該語言使用call stack)**
 
-- **Proper Tail Call**(**PTC**, 也有叫它**Proper Tail Recursion/PTR**, 但是會跟tail recursion搞混, 因為**PTR**並沒有一定是**recursion**):
+- **Proper Tail Call**(**PTC**):
+    - 也有人叫它**Proper Tail Recursion/PTR**, 但是會跟tail recursion搞混, 因為**PTR**並沒有一定是**recursion**
     - 簡單來說就是**任何函數呼叫預設就滿足PTC**
     - **不是 TCO(tail call optimization)** ，因為它是一種保證，而不是最佳化。 
     - **思維定勢1**: 但凡function call就得push/pop stack frame ，這其實是毫無道理的實現細節，因為function call根本是語法上的東西，是不是會對應運行時狀態改變的動作這點都不確定，更別說對應到具體什麼操作了。
     - **思維定勢2**: 1980 年代初期對「function call一定對效能有害」的迷信也是類似的大腦短路混淆function call這種抽象機制和它在典型本機語言中的實現的結果——這個假象後來被 Scheme Compiler打破。現在的用戶來看這可能顯然很蠢：連內聯都想像不出來？(不現在也有些人覺得function call對效能有害)
 
-    > [Lua Proper Tail Calls](https://www.lua.org/pil/6.3.html)
+    > [Lua: Proper Tail Calls](https://www.lua.org/pil/6.3.html)
 
-    > [pl-doc PTC](https://github.com/FrankHB/pl-docs/blob/master/zh-CN/why-i-dislike-apple.md#54-safari)
+    > [pl-doc: PTC](https://github.com/FrankHB/pl-docs/blob/master/zh-CN/why-i-dislike-apple.md#54-safari)
 
-    > [PTC-wiki c2](https://wiki.c2.com/?ProperTailRecursion)
+    > [wiki c2: PTR](https://wiki.c2.com/?ProperTailRecursion)
 
 - **Tail Call Optimization(Elimination)**: 優化Tail Call，來達到**節省stack(call) frame數量**
     > [python之父：搞不清**TCO**跟**PTR**](https://neopythonic.blogspot.com/2009/04/final-words-on-tail-calls.html)
 
-    > [TCO-wiki c2](https://wiki.c2.com/?TailCallOptimization)
+    > [wiki c2: TCO](https://wiki.c2.com/?TailCallOptimization)
 
 
-- Why Tail Recursion? *
-    - functional programming 當中並沒有for, while, loop...，但是如果recursion call太多會導致**stack overflow**
+- **Why Tail Recursion? \***
+    - functional programming 當中並沒有for, while, loop...，但是太多recursion call會導致**stack overflow**
         - (前提是這個fp語言使用call stack)
     - **tail recursion + TCO(如果有使用call stack) == loop(imperative programming)**
-    - 上述在深入分析就是**重複修改arguments 對應 loop variant** 
+    - 上述在深入分析就是**重複修改arguments** 對應 **loop variant** 
         - `for(int i = 0; i < 10; i++); // i 就是variant`
-    - 不變條件就是**base case 對應 loop Invariant**
+    - 不變條件就是**base case** 對應 **loop Invariant**
 
 ```C++
 // 前提:支持TCO的Compiler
@@ -205,9 +206,9 @@ void test2(n){
 > [tail recursion and continuation](http://blog.zhaojie.me/2009/03/tail-recursion-and-continuation.html)
 >
 > [tail recursion elimination](http://blog.zhaojie.me/2009/04/tail-recursion-explanation.html)
-### Back Tracking
+### 回溯Back Tracking
 **DFS就是最典型的back tracking**
-- [n-Queen](): back tracking + pruning
+- [n-Queen](): **回溯back tracking** + **剪枝pruning**
 ## Algorithm
 ### 什麼是算法？
 **找到問題的規律,提取出通用性方法，讓它可以被機械式執行, 這個通用性方法就稱為算法。**
@@ -228,11 +229,11 @@ void test2(n){
 - **Big-O**:最壞情況
 - **Big-theta**:平均情況
 - **Big-Omega**:最佳情況
-### 漸近線分析的重點*
+### 漸近線分析的重點 *
 - **省略了係數**，因為太依賴系統
 - **省略了低階變數**，因為輸入規模很大可以可以忽略它
 ## List
-### array vs vector vs list*
+### array vs vector vs list *
 - **array**: 排序僅參照記憶體上的順序(連續的記憶體)
 - **vector**: Dynamic Array + 邏輯上的順序(1,2,3.. a,b,c...)
 - **list**: 往前或是往後訪問單一節點，不需像array一樣需要連續的記憶體。
@@ -367,11 +368,24 @@ class Queue {
     > [If you are given 2 traversal sequences, can you construct the binary tree?](https://request.geeksforgeeks.org/?p=657/)
 - [Prefix-free codes(prefix codes)](/5_tree/PFC.py)
 - [Huffman Codes](/5_tree/): based on **prefix-free codes**
-### Complete Binary Tree and Full Binary Tree?
+### Complete Binary Tree vs Full Binary Tree vs Perfect Binary Tree
 - **Complete Binary Tree**:
     - **Levelorder Sequence**
 - **Full Binary Tree**:
-    - each **internal node** has 2 sub tree
+    - Each **internal node** has 2 children, except leaves
+    - Each node has 2 or 0 child(ren)
+- **Perfect Binary Tree**:
+    - **height** = `log2(n+1) - 1`, n is number of nodes
+    - **nodes** = `2^(h+1) - 1`, h is height
+    - **nodes** = `l + (l-1)`, **l** is number of leaves and **(l-1)** is number of internal nodes
+- **Relation**:
+    - **Perfect Binary Tree** is both of Full Binary Tree and Complete Binary Tree
+    - full binary tree + complete binary tree 不一定是 perfect binary tree
+    - full binary tree 不一定是 complete binary tree，反過來也一樣
+
+> [Binary Tree](https://web.ntnu.edu.tw/~algo/BinaryTree.html)
+
+> [Complete vs Full vs Perfect](https://web.ntnu.edu.tw/~algo/BinaryTree.html)
 ### Binary Tree ADT
 ```C++
 class Node {
@@ -417,8 +431,8 @@ class Tree {
 ```
 ## Graph
 ### 分類
-- [Breadth-First Search(BFS)](/6_graph/BFS.py): based on **Queue\***
-- Depth-First Search(DFS)[Iterative](/6_graph/DFS_Iter.py), [Recursive](/6_graph/DFS_Rec.py): based on **Stack\***
+- [Breadth-First Search(BFS)](/6_graph/BFS.py): based on **Queue \***
+- Depth-First Search(DFS)[Iterative](/6_graph/DFS_Iter.py), [Recursive](/6_graph/DFS_Rec.py): based on **Stack \***
 ### Connected Component(CC)
 - [UCC(BFS version)](/6_graph/UCC_BFS.py)
 - [UCC(DFS version)](/6_graph/UCC_DFS.py)
@@ -459,12 +473,12 @@ class Tree {
             - **把null都視為leaf**
             - **root和leaves都始終是黑色**
             - **如果node為紅色，則它的子節點必為黑色**(p->q)，這也意味著**如果子節點為紅色，則父節點必為黑色**(not(q)->not(p))
-            - 所有葉子節點到root的black depth都一樣
+            - 所有leaf到root的**black depth**都一樣
         - Balanced: **black height**
     - [B-Tree](/7_searchtree/BTree.h): Based on **multi-way search tree**
         - BTree: 
             - **internal nodes 不會有子節點是null，只有leaves(external nodes)才會是子節點皆為null**
-            - 只有root的樹成長是由下往上，當Insert到超出大節點的容量，就會向上建立新root
+            - 只有root的樹的成長方向是由下往上，當Insert到超出大節點的容量，就會向上建立新root
         - Balanced: **扁平化分支**，降低層數，並且限制除了root以外的**節點的child(分支)數量的下限(m//2, m)**，像是3階樹又稱為(2, 3)樹， 8階樹又稱為(4, 8)樹...
     - [B+Tree](/7_searchtree/BpTree.py): **A variant of B Tree**
         - B+Tree:
@@ -477,18 +491,21 @@ class Tree {
             - 可以更好地使用連續資料(leaf2->leaf3->leaf4...)，像是硬碟跟file system
             - 搜尋時間固定(資料都在葉子上)
 
-    > B*Tree: **A variant of B+Tree**，在B+Tree的internal nodes(except root)也帶有next指針指向下一個leaf
-    >
-    >   - **Pros**: 下限上升到(2//3)*m，node的重複利用律提高，減少創造新node
+        > B*Tree: **A variant of B+Tree**
+        >   - B*Tree: 連internal nodes(except root)也帶有next指針指向下一個leaf
+        >
+        >   - **Pros**: 下限上升到(2//3)*m，node的重複利用律提高，減少創造新node
 
     - [k-d Tree](/7_searchtree/kdTree.h)
 
 - **multi-way search tree**: 基於記憶體訪問速度比硬碟速度快上5~6個數量級，**儘可能少訪問硬碟**，可以有效降低時間成本。
     - 結構為把**k** layers的Binary Tree節點結合成**大節點**
     - 提供一次訪問(大)節點，即可獲取到連續資料。例如2層結合成四路(4 children)的大節點，3層結合成八路(8 children)的大節點... **k層**結合成**2^k階的大節點**
-    - m階B Tree代表著一個大節點最多可以有m個sub-tree。
+    - **m階B Tree代表著一個大節點最多可以有m個sub-tree**
 
     > 前提是資料量大到記憶體放不下，且會頻繁的訪問硬碟的前提下
+
+    > ps: 這裡的 `路` `階` 都代表一個節點帶有多少children
 ### Rules*
 
 `root` **>** `left child`
@@ -505,8 +522,12 @@ class Tree {
 
 - leaf是高度為0
 - root是深度為0
+
+> Red Black Tree 有特殊的 **Black Height** 跟 **Black Depth**
 ### 為何需要平衡？*
-因為一顆樹的高度(深度)可以從logn到n-1，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
+因為一顆樹的高度(深度)跨度**log(n)** ~ **n-1**，所以當**n很大**的時候會有很大的影響(反之n規模不大，就不用特地實現平衡樹，BST就夠用了)。
+
+> n是節點的數量
 ### BST ADT [(rewrited)](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+rewrite&type=commits)
 ```C++
 // define
@@ -741,8 +762,14 @@ class Splay : public BST<T> {
 ```
 ### RedBlack ADT
 ```C++
-// color: _red, _black
-// height == black height
+// color _black: false
+//       _red: true
+//
+// height: black height
+// null(black height): -1
+// null to first red (black height): -1
+// null to first black (black height): 0
+
 template <typename T>
 class RedBlack : public BST<T> {
     protected:
@@ -925,8 +952,8 @@ class BTree{
 # why python?
 # Because Inheritant is tricky between BTree and B+Tree.(C++ worse way)
 
-# leaf has empty keys
-# internal node has empty pair
+# leaf has empty "self.keys"
+# internal node has empty "self.pair"
 class Node:
     # Again mutable, when [] {} as arguments
     def __init__(self, keys : Optional[List] = None, child : Optional[List] = None) -> None:
@@ -1045,7 +1072,7 @@ class HashTable{
     - malloc(), new 分配一塊記憶體空間
     - free(), delete 取消分配一塊記憶體空間
 ### 實現(結構可以使用Binary Tree或是(通常)Array)
-- Binary Heap(!= [Binomial Heap](https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%A1%B9%E5%A0%86))
+- Binary Heap(!= [Binomial Heap](https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%A1%B9%E5%A0%86)): based on **Complete Binary Tree(概念上)**
     - [Max-Heap](/9_priority_queue/MaxHeap.h)
         - root is max
     - [Min-Heap](/9_priority_queue/MinHeap.py)
@@ -1074,9 +1101,9 @@ class HashTable{
 `root` **<** `right child`
 
 > inference: `root` **<** `each node of the subtree`
-#### 目標
-- BST: 更複雜的目標，像是快速搜索...
-- Heap: 通常為了提供Min或是Max值為目的
+#### 目標 *
+- BST: **更複雜的目標，像是快速搜索...**
+- Heap: **通常為了提供Min或是Max值為目的**
 ### Heap ADT
 ```python
 def heapify(): # making list to heap
@@ -1146,6 +1173,7 @@ void replace(String* str, size_t begin, size_t length, char *ch); // [begin, beg
 # Reference
 - [數據結構3rd-鄧俊輝](https://dsa.cs.tsinghua.edu.cn/~deng/ds/dsacpp/)
 - [演算法與資料結構](https://alrightchiu.github.io/SecondRound/mu-lu-yan-suan-fa-yu-zi-liao-jie-gou.html)
+- [臺師大-演算法](https://web.ntnu.edu.tw/~algo/)
 - [Algorithm illuminated, Some python programs](https://github.com/ITILLI/Algorithm-Illuminated)
 - [Algorithm Visualizations](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html)
 - [OI Wiki/Data Structure](https://oi-wiki.org/ds/)

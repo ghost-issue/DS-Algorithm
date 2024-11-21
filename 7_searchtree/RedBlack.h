@@ -9,8 +9,8 @@ using namespace std;
 //
 // height: black height
 // null(black height): -1
-// red leaf(black height): -1
-// null to first black node: 0
+// null to first red (black height): -1
+// null to first black (black height): 0
 //
 template <typename T>
 class RedBlack : public BST<T> {
