@@ -151,9 +151,11 @@ int main(){
 
 
 - Why Tail Recursion? *
-    - functional programming 當中並沒有for, while, loop...，但是如果recursion call太多會導致**stack overflow(前提是這個fp語言是stack-based language)**
+    - functional programming 當中並沒有for, while, loop...，但是如果recursion call太多會導致**stack overflow**
+        - (前提是這個fp語言使用call stack)
     - **tail recursion + TCO(如果有使用call stack) == loop(imperative programming)**
-    - 上述在深入分析就是**重複修改arguments 對應 loop variant** `for(int i = 0; i < 10; i++); // i 就是variant`
+    - 上述在深入分析就是**重複修改arguments 對應 loop variant** 
+        - `for(int i = 0; i < 10; i++); // i 就是variant`
     - 不變條件就是**base case 對應 loop Invariant**
 
 ```C++
@@ -236,14 +238,14 @@ void test2(n){
 - **list**: 往前或是往後訪問單一節點，不需像array一樣需要連續的記憶體。
 ### 實現各種List方法
 - [Dynamic arrays](/3_list/ArrayList.h)
-- [Vector](/3_list/Vector.h): based on Dynamic Arrays
+- [Vector](/3_list/Vector.h): based on **Dynamic Arrays**
 - [Singly Linked list](/3_list/LinkedList.cpp) 
-  - base case: nullptr
+  - **base case**: nullptr
 - [Circularly Linked list](/3_list/CircularLinkedlist.cpp)
-  - base case: head
+  - **base case**: head
     > Random Core dumped
 - [Doubly Circular list](/3_list/DoubleCircular.cpp)
-  - base case: head
+  - **base case**: head
     > Random Core dumped
 
 ------
@@ -289,7 +291,7 @@ class LinkedList {
 ### Stack: LIFO(Last In, First Out)
 #### 實現stack的方法
 - [Stack(LinkedList)](/4_stack_queue/stack.cpp)
-  - base case: top
+  - **base case**: top
 - Stack(Array)
 #### ADT
 ```C++
@@ -323,7 +325,7 @@ class Stack {
 ### Queue: FIFO(First In, First Out)
 #### Queue實作
 - [Queue(LinkedList)](/4_stack_queue/queue.cpp)
-  - base case: first
+  - **base case**: first
 - Queue(Array)
 #### ADT
 ```C++
@@ -363,8 +365,8 @@ class Queue {
     - ex: VLR(AB), LRV(BA), Levelorder(AB)?
 
     > [If you are given 2 traversal sequences, can you construct the binary tree?](https://request.geeksforgeeks.org/?p=657/)
-- [Prefix-free codes](/5_tree/PFC.py)
-- [Huffman Codes](/5_tree/): based on prefix-free codes(prefix codes)
+- [Prefix-free codes(prefix codes)](/5_tree/PFC.py)
+- [Huffman Codes](/5_tree/): based on **prefix-free codes**
 ### Complete Binary Tree and Full Binary Tree?
 - **Complete Binary Tree**:
     - **Levelorder Sequence**
@@ -415,22 +417,22 @@ class Tree {
 ```
 ## Graph
 ### 分類
-- [Breadth-First Search(BFS)](/6_graph/BFS.py): based on Queue*
-- Depth-First Search(DFS)[Iterative](/6_graph/DFS_Iter.py), [Recursive](/6_graph/DFS_Rec.py): based on Stack*
+- [Breadth-First Search(BFS)](/6_graph/BFS.py): based on **Queue\***
+- Depth-First Search(DFS)[Iterative](/6_graph/DFS_Iter.py), [Recursive](/6_graph/DFS_Rec.py): based on **Stack\***
 ### Connected Component(CC)
 - [UCC(BFS version)](/6_graph/UCC_BFS.py)
 - [UCC(DFS version)](/6_graph/UCC_DFS.py)
-- DAG(TopoSort)[version A](/6_graph/TopoSort_DFS_A.py), [version B](/6_graph/TopoSort_DFS.py): based on DFS
-- [Strongly Connected Component(SCC)](/6_graph/SCC_DFS.py): based on DFS and 2 times TopoSort(exist only 1 time algorithms)
+- DAG(TopoSort)[version A](/6_graph/TopoSort_DFS_A.py), [version B](/6_graph/TopoSort_DFS.py): based on **DFS**
+- [Strongly Connected Component(SCC)](/6_graph/SCC_DFS.py): based on **DFS** and **2 times TopoSort**(exist only 1 time algorithms)
 ### Minimum Spanning Tree(MST)
 - [Kruskal's Algorithm](/6_graph/)
 - [Prim's Algorithm](/6_graph/)
 - [Prim's Algorithm(Min-Heap version)](/6_graph/)
 ### Single-Source Shortest Path
 - [Bellman-Ford Algorithm](/6_graph/)
-- [Dijkstra's Algorithm(Queue version)](/6_graph/Dijkstra.py): based on BFS
-- [Dijkstra's Algorithm(Heap version)](/6_graph/Dijkstra_heap.py): based on BFS
-- [DAG(TopoSort)](/6_graph/): based on DFS
+- [Dijkstra's Algorithm(Queue version)](/6_graph/Dijkstra.py): based on **BFS**
+- [Dijkstra's Algorithm(Heap version)](/6_graph/Dijkstra_heap.py): based on **BFS**
+- [DAG(TopoSort)](/6_graph/): based on **DFS**
 ### All-Pairs Shortest Path
 - [Floyd-Warshall Algorithm](/6_graph/)
 ## Searching Tree
@@ -1014,7 +1016,7 @@ class BpTree:
 ### 實現
 - [Hash Table(array+linear probing)](/8_table/HashTable.py)
 - [Bloom Filter](/8_table/BloomFilter.py)
-- [Skip List](/8_table/skiplist.py): based on Quadlist
+- [Skip List](/8_table/skiplist.py): based on **Quadlist**
 ### Hash Table結構
 主要由**Hash function** 和 **Collision 處理**組成
 - 處理Collision的方法:
@@ -1082,7 +1084,7 @@ def heappop():
 def heappush():
 ```
 ## String
-- [String](/10_string/String.c): based on char* and Dynamic Array(like Vector)
+- [String](/10_string/String.c): based on **char\*** and **Dynamic Array(like Vector)**
 - [Longest Common Subsequence, LCS](/10_string/LCS.cpp)
 ### String-matching Algorithm
 - [Naive(Brute Force)](/10_string/Naive.c)
