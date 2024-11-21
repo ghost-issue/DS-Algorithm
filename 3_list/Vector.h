@@ -44,7 +44,7 @@ class Vector{
         void insert(const int &pos, T x);
         void Delete(const T &x){ vec->Delete(x); }
         void erase(const int &pos); // position
-        void erase(int begin, int end); // (begin, end]
+        void erase(int begin, int end); // [begin, end)
         void push_back(const T &x){ vec->PushBack(x); }
         void push_front(const T &x){ vec->PushFront(x); }
         T pop_back(){ return vec->PopBack(); }
@@ -151,17 +151,21 @@ inline int Vector<T>::search(const T &x){ // prequisities sort
 
 template <typename T>
 inline void Vector<T>::insert(const int &pos, T x){
-    if(vec->isFull()){
-        vec->DoubleCapacity();
-    }
+    if(pos <= vec->length){
+        if(vec->isFull()){
+            vec->DoubleCapacity();
+        }
 
-    int len = vec->length;
-    while(len > pos){
-        vec->array[len] = vec->array[len-1];
-        len--;
+        int len = vec->length;
+        while(len > pos){
+            vec->array[len] = vec->array[len-1];
+            len--;
+        }
+        vec->array[pos] = x;
+        vec->length++;
+    } else{
+        cerr << "OutofRange: insert()" << endl;
     }
-    vec->array[pos] = x;
-    vec->length++;
 }
 
 template <typename T>
@@ -179,7 +183,7 @@ inline void Vector<T>::erase(const int &pos){
 }
 
 template <typename T>
-inline void Vector<T>::erase(int begin, int end){ // (begin, end]
+inline void Vector<T>::erase(int begin, int end){ // [begin, end)
     if(empty() || begin + 1 > end || end > vec->length){
         cout << "Nothing can erase!" << endl;
     } else{
