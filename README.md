@@ -1,5 +1,5 @@
 # 資料結構與算法 筆記 
-> Code written by C++ and python 3.10
+> Code written by C, C++(17) and python 3.10
 ## 從數學(Math)到計算科學(Computing Science)，都離不開一層層的抽象(Abstract)。
 ## Contents
 - [簡介(Intro)](#Introduction)
@@ -11,7 +11,7 @@
 - [搜索樹(Searching Tree)](#Searching-Tree)
 - [表(Table)](#Table)
 - [優先級隊列(Priority Queue)](#Priority-Queue)
-    - [堆(Heap)](#Priority-Queue)
+    - [堆(Heap)*](#Heap-vs-Heap)
 - [字符串(String)](#String)
 - [排序(Sorting)](#Sorting)
 - [Reference](#Reference)
@@ -143,6 +143,7 @@ int main(){
     > [pl-doc PTC](https://github.com/FrankHB/pl-docs/blob/master/zh-CN/why-i-dislike-apple.md#54-safari)
 
     > [PTC-wiki c2](https://wiki.c2.com/?ProperTailRecursion)
+
 - **Tail Call Optimization(Elimination)**: 優化Tail Call，來達到**節省stack(call) frame數量**
     > [python之父：搞不清**TCO**跟**PTR**](https://neopythonic.blogspot.com/2009/04/final-words-on-tail-calls.html)
 
@@ -151,7 +152,7 @@ int main(){
 
 - Why Tail Recursion? *
     - functional programming 當中並沒有for, while, loop...，但是如果recursion call太多會導致**stack overflow(前提是這個fp語言是stack-based language)**
-    - **tail recursion + TCO(declarative programming) == loop(imperative programming)**
+    - **tail recursion + TCO(如果有使用call stack) == loop(imperative programming)**
     - 上述在深入分析就是**重複修改arguments 對應 loop variant** `for(int i = 0; i < 10; i++); // i 就是variant`
     - 不變條件就是**base case 對應 loop Invariant**
 
@@ -1036,14 +1037,19 @@ class HashTable{
 }
 ```
 ## Priority Queue
+### Heap vs Heap
+- 資料結構: `Heap == Priority Queue`
+- Several authors began about 1975 to call **the pool of available memory** a **heap**. by Knuth
+    - malloc(), new 分配一塊記憶體空間
+    - free(), delete 取消分配一塊記憶體空間
 ### 實現(結構可以使用Binary Tree或是(通常)Array)
 - Binary Heap(!= [Binomial Heap](https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%A1%B9%E5%A0%86))
     - [Max-Heap](/9_priority_queue/MaxHeap.h)
         - root is max
     - [Min-Heap](/9_priority_queue/MinHeap.py)
         - root is mini
-- [Pairing Heap](/9_priority_queue/)
-- [Leftist Heap](/9_priority_queue/)
+- [Pairing Heap](/9_priority_queue/PairHeap.py)
+- [Leftist Heap](/9_priority_queue/LeftistHeap.py)
 - [Fibonacci Heap](/9_priority_queue/)
 
 > 如使用Binary Tree會需要更多空間存放指針。
@@ -1076,18 +1082,50 @@ def heappop():
 def heappush():
 ```
 ## String
-- [String](/10_string/): based on char*
+- [String](/10_string/String.c): based on char* and Dynamic Array(like Vector)
 - [Longest Common Subsequence, LCS](/10_string/LCS.cpp)
 ### String-matching Algorithm
-- [Naive(Brute Force)](/10_string/)
-- [Knuth–Morris–Pratt algorithm(KMP algorithm)](/10_string/)
-- [Boyer–Moore algorithm(BM algorithm)](/10_string/)
-### String ADT
-```C++
-class String{
-    protected:
-    public:
-}
+- [Naive(Brute Force)](/10_string/Naive.c)
+- [Knuth–Morris–Pratt algorithm(KMP algorithm)](/10_string/KMP.c)
+- [Boyer–Moore algorithm(BM algorithm)](/10_string/BM.c)
+### String ADT(C)
+```C
+typedef struct {
+    size_t capacity;
+    size_t length;
+    char *ch; // end of struct, why?
+} String;
+
+enum str_detected {
+    _kmp,
+    _bm,
+    _matchA,
+    _matchB,
+};
+
+// features
+void reserve(String *str);
+String* CreateString(const char *ch);
+void RemoveString(String **str);
+char begin(String *str);
+char end(String *str);
+bool empty(String *str);
+bool full(String *str);
+size_t length(String *str);
+void clear(String *str); 
+void print(const String *str);
+size_t find(const String *str, const char *ch, const int method); // match()
+size_t find_char(const String *str, const char c);
+void DoubleCapacity(String *str);
+void insert(String *str, const size_t pos, char c);
+void Delete(String *str, const char c);
+void erase(String *str, size_t begin, size_t end); // [begin ,end)
+void push_back(String *str, char c);
+char pop_back(String *str);
+void append(String *str1, char * ch2);
+void appendString(String *str1, String *str2);
+String* substr(String *str, size_t begin, size_t end); // [begin, begin+length)
+void replace(String* str, size_t begin, size_t length, char *ch); // [begin, begin+length)
 ```
 ## Sorting
 | Name | Code | Stable | Dependencies |
