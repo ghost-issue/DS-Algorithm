@@ -245,6 +245,9 @@ void test2(n){
 - [Circularly Linked list](/3_list/CircularLinkedlist.cpp)
   - **base case**: head
     > Random Core dumped
+- [Circularly Linked list(C)](/3_list/CircularList.c)
+  - [makefile](/3_list/makefile)
+  - **No Core dumped?**
 - [Doubly Circular list](/3_list/DoubleCircular.cpp)
   - **base case**: head
     > Random Core dumped
@@ -1077,9 +1080,10 @@ class HashTable{
         - root is max
     - [Min-Heap](/9_priority_queue/MinHeap.py)
         - root is mini
-- [Pairing Heap](/9_priority_queue/PairHeap.py)
-- [Leftist Heap](/9_priority_queue/LeftistHeap.py)
-- [Fibonacci Heap](/9_priority_queue/)
+- Mergeable Heap
+    - [Pairing Heap](/9_priority_queue/PairHeap.py)
+    - [Leftist Heap](/9_priority_queue/LeftistHeap.py)
+    - [Fibonacci Heap](/9_priority_queue/)
 
 > 如使用Binary Tree會需要更多空間存放指針。
 ### BST 和 Heap 的差異？*
@@ -1110,8 +1114,11 @@ def heapify(): # making list to heap
 def heappop():
 def heappush():
 ```
+
+> [time complexities of Heaps](https://en.wikipedia.org/wiki/Heap_(data_structure)#Comparison_of_theoretic_bounds_for_variants)
 ## String
 - [String](/10_string/String.c): based on **char\*** and **Dynamic Array(like Vector)**
+    - [makefile](/10_string/makefile)
 - [Longest Common Subsequence, LCS](/10_string/LCS.cpp)
 ### String-matching Algorithm
 - [Naive(Brute Force)](/10_string/Naive.c)
