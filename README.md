@@ -109,6 +109,15 @@ int main(){
 - **loop == recursion**
 - Recursive **base case** is equal to **loop Invariant.**
 
+[Hanoi Tower](/2_introalg/Hanoi.cpp)
+
+[reverse array](/2_introalg/reversearray_recursive.cpp)
+
+[reverse array(goto)](/2_introalg/reversearray_goto.cpp)
+
+[fact_TR](/2_introalg/fact.cpp)
+
+[fib_TR](/2_introalg/fib_TR.cpp)
 #### Recursive methods
 - **分而治之(divide-and-conquer)**: 把問題分成`n/c`的規模, `(n/c)/c` 依此類推
 - **減而治之(decrease-and-conquer)**: 把問題分成`n-c`的規模, `(n-c)-c` 依此類推
@@ -197,18 +206,15 @@ void test2(n){
 // sub esp 10H <- elimination
 // pop ebx <- elimination
 ```
-
-[reverse array](/2_introalg/reversearray_recursive.cpp),
-[reverse array(goto)](/2_introalg/reversearray_goto.cpp),
-[fact_TR](/2_introalg/fact.cpp)
-[fib_TR](/2_introalg/fib_TR.cpp)
-
 > [tail recursion and continuation](http://blog.zhaojie.me/2009/03/tail-recursion-and-continuation.html)
 >
 > [tail recursion elimination](http://blog.zhaojie.me/2009/04/tail-recursion-explanation.html)
 ### 回溯Back Tracking
 **DFS就是最典型的back tracking**
-- [n-Queen](): **回溯back tracking** + **剪枝pruning**
+- [n-Queen](/2_introalg/nqueen.cpp): **回溯back tracking** + **剪枝pruning**
+### Greedy Algorithm
+****
+- [CoinChange](/2_introalg/coinchange.cpp)
 ## Algorithm
 ### 什麼是算法？
 **找到問題的規律,提取出通用性方法，讓它可以被機械式執行, 這個通用性方法就稱為算法。**
