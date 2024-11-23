@@ -212,14 +212,21 @@ void test2(n){
 ### 回溯Back Tracking
 **DFS就是最典型的back tracking**
 - [n-Queen](/2_introalg/nqueen.cpp): **回溯back tracking** + **剪枝pruning**
-### Greedy Algorithm
-****
-- [CoinChange](/2_introalg/coinchange.cpp)
+### Greedy Algorithm vs Dynamic Programming *
+|Name | Greedy Algorithm | Dynamic Programming |
+|--|--|--|
+|Descript |**迭代的取得局部最佳的解，並希望最終可以得到全局最佳解(通常只能接近)**| **** |
+|前置條件 | **Optimal substructures** | **Optimal substructures** and **Overlapping subproblems** |
+|**Back Tracking** | No | Yes|
+|Complexity | Simpler and faster to implement | May be more complex and slower to implement |
+|Examples |[CoinChange](/2_introalg/coinchange.cpp), [Huffman Coding](), MST, Dijkstra Algorithm[goto Graph](#Graph) | Bellman-Ford algorithm, Floyd-Warshall algorithm[Goto Graph](#Graph) |
+
+**Greedy Algorithm 是一種弱化版的DP\***
+
+> [Greedy Algorithm vs DP](https://www.geeksforgeeks.org/greedy-approach-vs-dynamic-programming/)
 ## Algorithm
 ### 什麼是算法？
 **找到問題的規律,提取出通用性方法，讓它可以被機械式執行, 這個通用性方法就稱為算法。**
-
-**大多時候程式工程師，不是在寫算法，而是在寫業務邏輯程式。**
 ### 算法的特性
 - **輸入(input)**:0~無窮輸入
 - **輸出(output)**:1~無窮輸出(0個輸出是要解決什麼問題)
@@ -253,8 +260,9 @@ void test2(n){
     > Random Core dumped
 - [Circularly Linked list(C)](/3_list/CircularList.c)
   - [makefile](/3_list/makefile)
+  - **base case**: head
   - **No Core dumped?**
-- [Doubly Circular list](/3_list/DoubleCircular.cpp)
+- [Doubly Circular Linked list](/3_list/DoubleCircular.cpp)
   - **base case**: head
     > Random Core dumped
 
@@ -447,7 +455,7 @@ class Tree {
 - [UCC(DFS version)](/6_graph/UCC_DFS.py)
 - DAG(TopoSort)[version A](/6_graph/TopoSort_DFS_A.py), [version B](/6_graph/TopoSort_DFS.py): based on **DFS**
 - [Strongly Connected Component(SCC)](/6_graph/SCC_DFS.py): based on **DFS** and **2 times TopoSort**(exist only 1 time algorithms)
-### Minimum Spanning Tree(MST)
+### Minimum Spanning Tree(MST): based on Greedy Algorithm
 - [Kruskal's Algorithm](/6_graph/)
 - [Prim's Algorithm](/6_graph/)
 - [Prim's Algorithm(Min-Heap version)](/6_graph/)
