@@ -109,15 +109,15 @@ int main(){
 - **loop == recursion**
 - Recursive **base case** is equal to **loop Invariant.**
 
-[Hanoi Tower](/2_introalg/Hanoi.cpp)
-
-[reverse array](/2_introalg/reversearray_recursive.cpp)
-
-[reverse array(goto)](/2_introalg/reversearray_goto.cpp)
-
-[fact_TR](/2_introalg/fact.cpp)
-
-[fib_TR](/2_introalg/fib_TR.cpp)
+> [Hanoi Tower](/2_introalg/Hanoi.cpp)
+> 
+> [reverse array](/2_introalg/reversearray_recursive.cpp)
+> 
+> [reverse array(goto)](/2_introalg/reversearray_goto.cpp)
+> 
+> [fact_TR](/2_introalg/fact.cpp)
+> 
+> [fib_TR](/2_introalg/fib_TR.cpp)
 #### Recursive methods
 - **分而治之(divide-and-conquer)**: 把問題分成`n/c`的規模, `(n/c)/c` 依此類推
 - **減而治之(decrease-and-conquer)**: 把問題分成`n-c`的規模, `(n-c)-c` 依此類推
