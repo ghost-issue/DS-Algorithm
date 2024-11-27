@@ -1215,4 +1215,5 @@ void replace(String* str, size_t begin, size_t length, char *ch); // [begin, beg
 - [Algorithm illuminated, Some python programs](https://github.com/ITILLI/Algorithm-Illuminated)
 - [Algorithm Visualizations](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html)
 - [OI Wiki/Data Structure](https://oi-wiki.org/ds/)
+- [你所不知道的 C 語言-jserv](https://hackmd.io/@sysprog/c-programming): C語言必讀
 - 大話資料結構-程杰
