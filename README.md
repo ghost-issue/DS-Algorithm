@@ -211,7 +211,7 @@ void test2(n){
 > [tail recursion elimination](http://blog.zhaojie.me/2009/04/tail-recursion-explanation.html)
 ### 回溯Back Tracking
 **DFS就是最典型的back tracking**
-- [n-Queen](/2_introalg/nqueen.cpp): **回溯back tracking** + **剪枝pruning**
+- [n-Queen(undone)](/2_introalg/nqueen.cpp): **回溯back tracking** + **剪枝pruning**
 ### Greedy Algorithm vs Dynamic Programming *
 |Name | Greedy Algorithm | Dynamic Programming |
 |--|--|--|
@@ -219,7 +219,7 @@ void test2(n){
 |前置條件 | **Optimal substructures** | **Optimal substructures** and **Overlapping subproblems** |
 |**Back Tracking** | No | Yes|
 |Complexity | Simpler and faster to implement | May be more complex and slower to implement |
-|Examples |[CoinChange](/2_introalg/coinchange.cpp), [Huffman Coding](), MST, Dijkstra Algorithm[goto Graph](#Graph) | Bellman-Ford algorithm, Floyd-Warshall algorithm[Goto Graph](#Graph) |
+|Examples |[CoinChange](/2_introalg/coinchange.cpp), [Huffman Coding](), MST, Dijkstra Algorithm[(goto Graph)](#Graph) | Bellman-Ford algorithm, Floyd-Warshall algorithm[(goto Graph)](#Graph) |
 
 **Greedy Algorithm 是一種弱化版的DP\***
 
@@ -513,7 +513,7 @@ class Tree {
         >
         >   - **Pros**: 下限上升到(2//3)*m，node的重複利用律提高，減少創造新node
 
-    - [k-d Tree](/7_searchtree/kdTree.h)
+    - [k-d Tree(undo)](/7_searchtree/kdTree.h)
 
 - **multi-way search tree**: 基於記憶體訪問速度比硬碟速度快上5~6個數量級，**儘可能少訪問硬碟**，可以有效降低時間成本。
     - 結構為把**k** layers的Binary Tree節點結合成**大節點**
@@ -1060,7 +1060,9 @@ class BpTree:
 ### 實現
 - [Hash Table(array+linear probing)](/8_table/HashTable.py)
 - [Bloom Filter](/8_table/BloomFilter.py)
-- [Skip List](/8_table/skiplist.py): based on **Quadlist**
+- [Skip List](/8_table/skiplist.py): based on **multi-level Quadlists**
+    - **Quadlist**: 一般的linked list的node頂多只有prev和succ，**而Quadlist的node多出了above和below**
+    - 同一個key的node的高度由機率來判定(類似丟硬幣)
 ### Hash Table結構
 主要由**Hash function** 和 **Collision 處理**組成
 - 處理Collision的方法:
@@ -1095,9 +1097,9 @@ class HashTable{
     - [Min-Heap](/9_priority_queue/MinHeap.py)
         - root is mini
 - Mergeable Heap
-    - [Pairing Heap](/9_priority_queue/PairHeap.py)
-    - [Leftist Heap](/9_priority_queue/LeftistHeap.py)
-    - [Fibonacci Heap](/9_priority_queue/)
+    - [Pairing Heap](/9_priority_queue/PairHeap.py): based on **Linked list**
+    - [Leftist Heap](/9_priority_queue/LeftistHeap.py): 
+    - [Fibonacci Heap(undo)](/9_priority_queue/)
 
 > 如使用Binary Tree會需要更多空間存放指針。
 ### BST 和 Heap 的差異？*
@@ -1122,11 +1124,20 @@ class HashTable{
 #### 目標 *
 - BST: **更複雜的目標，像是快速搜索...**
 - Heap: **通常為了提供Min或是Max值為目的**
+#### 那Heap也需要盡可能的保持平衡嗎？ *
+- BST需要保持高度平衡，讓insert, delete, search來達到log(n)
+- **Heap正好相反反而需要維持不平衡，來讓效率提升？**
 ### Heap ADT
 ```python
 def heapify(): # making list to heap
+# heapify 2 ways:
+# 1. O(nlog(n)): up to down <- min-heap
+# 2. O(n): down to up <- min-heap
+def min()
 def heappop():
 def heappush():
+def decreasekey():
+def meld(): # merge 2 heaps to 1 heap
 ```
 
 > [time complexities of Heaps](https://en.wikipedia.org/wiki/Heap_(data_structure)#Comparison_of_theoretic_bounds_for_variants)
