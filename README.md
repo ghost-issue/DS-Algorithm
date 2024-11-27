@@ -1104,7 +1104,7 @@ class HashTable{
         - root is mini
 - Mergeable Heap
     - [Pairing Heap](/9_priority_queue/PairHeap.py): based on **Linked list**
-    - [Leftist Heap](/9_priority_queue/LeftistHeap.py): 
+    - [Leftist Heap(Binary Tree實現)](/9_priority_queue/LeftistHeap.py): 
     - [Fibonacci Heap(undo)](/9_priority_queue/)
 
 > 如使用Binary Tree會需要更多空間存放指針。
@@ -1132,7 +1132,7 @@ class HashTable{
 - Heap: **通常為了提供Min或是Max值為目的**
 #### 那Heap也需要盡可能的保持平衡嗎？ *
 - BST需要保持高度平衡，讓insert, delete, search來達到log(n)
-- **Heap正好相反反而需要維持不平衡，來提升效率？**
+- **Heap正好相反，反而需要維持不平衡，來提升效率？**
 ### Heap ADT
 ```python
 def heapify(): # making list to heap
