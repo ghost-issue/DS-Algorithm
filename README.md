@@ -123,6 +123,12 @@ int main(){
 - **減而治之(decrease-and-conquer)**: 把問題分成`n-c`的規模, `(n-c)-c` 依此類推
 
 > c: constant, 某個常數值
+#### How to think of recursive problem? *
+1. Provide many examples(as simple as possible)
+2. Provide more and more, and find out the relation
+3. construct recursive call
+4. construct recursive case
+5. construct base case(s)
 #### Recursive Analysis(分析算法正確性及時間複雜度)
 - **遞歸跟蹤(recursion trace)**: 畫圖推導
 - **遞歸方程式(recurrence equation)**: 公式推導(fib(n) = fib(n-1) + fib(n-2), ...)
