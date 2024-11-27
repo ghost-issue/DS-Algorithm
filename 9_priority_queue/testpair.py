@@ -1,5 +1,5 @@
 import unittest
-from PairHeap import Node, mini, find_parent, meld, insert, merge, mergeO, extractmin, decreasekey
+from PairHeap import Node, mini, find_parent, meld, insert, divide, divideO, extractmin, decreasekey
 
 
 class TestMinHeap(unittest.TestCase):
@@ -47,22 +47,22 @@ class TestMinHeap(unittest.TestCase):
         min_node = mini(self.node1)
         self.assertEqual(min_node.entry, [0, "z"])
 
-    def test_merge(self):
+    def test_divide(self):
         """Test merging two trees."""
         self.node1.child = self.node2
         self.node2.sibling = self.node3
 
-        merged_root = merge(self.node1)
-        min_node = mini(merged_root)
+        divided_root = divide(self.node1)
+        min_node = mini(divided_root)
         self.assertEqual(min_node.entry, [1, "a"])
 
-    def test_mergeO(self):
-        """Test the alternative merge implementation."""
+    def test_divideO(self):
+        """Test the alternative divide implementation."""
         self.node1.child = self.node2
         self.node2.sibling = self.node3
 
-        merged_root = mergeO(self.node1)
-        min_node = mini(merged_root)
+        divided_root = divideO(self.node1)
+        min_node = mini(divided_root)
         self.assertEqual(min_node.entry, [1, "a"])
 
     def test_extractmin(self):

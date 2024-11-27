@@ -60,7 +60,7 @@ def insert(node: Node, k, v):
     meld(node, new_node)
 
 
-def merge(node):
+def divide(node):
     if isinstance(node, Node) and isinstance(
         node.sibling, Node
     ):  # meld()前，要清除兩個node之間的關係
@@ -71,18 +71,18 @@ def merge(node):
         sibling.sibling = None
         if isinstance(other, Node):  # left sibling
             other.parent = None
-        return meld(merge(other), meld(node, sibling))
+        return meld(divide(other), meld(node, sibling))
     else:
         return node
 
 
-def mergeO(node):  # simple way?
+def divideO(node):  # simple way?
     if isinstance(node, Node):
         sibling = node.sibling
         node.sibling = None
         if isinstance(sibling, Node):  # left sibling
             sibling.parent = None
-        return meld(merge(sibling), node)
+        return meld(divide(sibling), node)
     else:
         return node
 
@@ -93,7 +93,7 @@ def extractmin(node: Node):
     node.child = None
     if isinstance(child, Node):
         child.parent = None
-    node = merge(child)  # why return root?
+    node = divide(child)  # why return root?
     return entry
 
 
