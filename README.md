@@ -1126,7 +1126,7 @@ class HashTable{
 - Heap: **通常為了提供Min或是Max值為目的**
 #### 那Heap也需要盡可能的保持平衡嗎？ *
 - BST需要保持高度平衡，讓insert, delete, search來達到log(n)
-- **Heap正好相反反而需要維持不平衡，來讓效率提升？**
+- **Heap正好相反反而需要維持不平衡，來提升效率？**
 ### Heap ADT
 ```python
 def heapify(): # making list to heap
