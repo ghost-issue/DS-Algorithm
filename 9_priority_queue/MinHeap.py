@@ -105,7 +105,7 @@ def precolateDown(ls: list, i: int):
 
 
 # heapify: down to top
-# BigO: O(n)
+# O(n)
 def heapifyN(ls: list):
     i = len(ls) - 1
 
