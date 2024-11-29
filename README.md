@@ -316,7 +316,7 @@ class LinkedList {
 #### 實現stack的方法
 - [Stack(LinkedList)](/4_stack_queue/stack.cpp)
   - **base case**: top
-- Stack(Array)
+- Stack(Dynamic Array)
 #### ADT
 ```C++
 template <typename T>
@@ -350,7 +350,7 @@ class Stack {
 #### Queue實作
 - [Queue(LinkedList)](/4_stack_queue/queue.cpp)
   - **base case**: first
-- Queue(Array)
+- Queue(Dynamic Array)
 #### ADT
 ```C++
 template <typename T>
@@ -498,26 +498,6 @@ class Tree {
             - **如果node為紅色，則它的子節點必為黑色**(p->q)，這也意味著**如果子節點為紅色，則父節點必為黑色**(not(q)->not(p))
             - 所有leaf到root的**black depth**都一樣
         - Balanced: **black height**
-    - [B-Tree](/7_searchtree/BTree.h): Based on **multi-way search tree**
-        - BTree: 
-            - **internal nodes 不會有子節點是null，只有leaves(external nodes)才會是子節點皆為null**
-            - 只有root的樹的成長方向是由下往上，當Insert到超出大節點的容量，就會向上建立新root
-        - Balanced: **扁平化分支**，降低層數，並且限制除了root以外的**節點的child(分支)數量的下限(m//2, m)**，像是3階樹又稱為(2, 3)樹， 8階樹又稱為(4, 8)樹...
-    - [B+Tree](/7_searchtree/BpTree.py): **A variant of B Tree**
-        - B+Tree:
-            - **所有key和value都放置在leaves上，且internal nodes只放置key**(B Tree是node帶有key跟value，且不會像B+Tree出現重複的key值)
-            - 每一個leaf node都帶有**next指針**指向下一個leaf
-            - 依照B+Tree的特性可以分成兩種實現(**跟internal node的key值配對的value要放在哪裡？**):
-                - **key值為其左子樹的最大值**
-                - **key值為其右子樹的最小值(範例是這一種)**
-        - Pros
-            - 可以更好地使用連續資料(leaf2->leaf3->leaf4...)，像是硬碟跟file system
-            - 搜尋時間固定(資料都在葉子上)
-
-        > B*Tree: **A variant of B+Tree**
-        >   - B*Tree: 連internal nodes(except root)也帶有next指針指向下一個leaf
-        >
-        >   - **Pros**: 下限上升到(2//3)*m，node的重複利用律提高，減少創造新node
 
     - [k-d Tree(undo)](/7_searchtree/kdTree.h): based on **binary tree** and **每一層x, y, z切換比對**
         - [kd-tree nearest neighbor](https://www.youtube.com/watch?v=Glp7THUpGow)
@@ -526,6 +506,7 @@ class Tree {
     - ![](/img/kd.png)
     - ![](/img/kd1.png)
 
+-----
 - **multi-way search tree**: 基於記憶體訪問速度比硬碟速度快上5~6個數量級，**儘可能少訪問硬碟**，可以有效降低時間成本。
     - 結構為把**k** layers的Binary Tree節點結合成**大節點**
     - 提供一次訪問(大)節點，即可獲取到連續資料。例如2層結合成四路(4 children)的大節點，3層結合成八路(8 children)的大節點... **k層**結合成**2^k階的大節點**
@@ -534,6 +515,27 @@ class Tree {
     > 前提是資料量大到記憶體放不下，且會頻繁的訪問硬碟的前提下
 
     > ps: 這裡的 `路` `階` 都代表一個節點帶有多少children
+
+- [B-Tree](/7_searchtree/BTree.h): Based on **multi-way search tree**
+    - BTree: 
+        - **internal nodes 不會有子節點是null，只有leaves(external nodes)才會是子節點皆為null**
+        - 只有root的樹的成長方向是由下往上，當Insert到超出大節點的容量，就會向上建立新root
+    - Balanced: **扁平化分支**，降低層數，並且限制除了root以外的**節點的child(分支)數量的下限(m//2, m)**，像是3階樹又稱為(2, 3)樹， 8階樹又稱為(4, 8)樹...
+- [B+Tree](/7_searchtree/BpTree.py): **A variant of B Tree**
+    - B+Tree:
+        - **所有key和value都放置在leaves上，且internal nodes只放置key**(B Tree是node帶有key跟value，且不會像B+Tree出現重複的key值)
+        - 每一個leaf node都帶有**next指針**指向下一個leaf
+        - 依照B+Tree的特性可以分成兩種實現(**跟internal node的key值配對的value要放在哪裡？**):
+            - **key值為其左子樹的最大值**
+            - **key值為其右子樹的最小值(範例是這一種)**
+    - Pros
+        - 可以更好地使用連續資料(leaf2->leaf3->leaf4...)，像是硬碟跟file system
+        - 搜尋時間固定(資料都在葉子上)
+
+    > B*Tree: **A variant of B+Tree**
+    >   - B*Tree: 連internal nodes(except root)也帶有next指針指向下一個leaf
+    >
+    >   - **Pros**: 下限上升到(2//3)*m，node的重複利用律提高，減少創造新node
 ### Rules*
 
 `root` **>** `left child`
@@ -852,6 +854,8 @@ class RedBlack : public BST<T> {
         bool Delete(const int &key) override;
 };
 ```
+### kd-Tree ADT
+------
 ### B-Tree ADT
 ```C++
 template <typename K, typename V=void>
@@ -1066,7 +1070,6 @@ class BpTree:
     def Insert(self, key, value):
     def Delete(self, key):
 ```
-### kd-Tree ADT
 ## Table
 ### 實現
 - [Hash Table(array+linear probing)](/8_table/HashTable.py)
@@ -1102,12 +1105,12 @@ class HashTable{
     - malloc(), new 分配一塊記憶體空間
     - free(), delete 取消分配一塊記憶體空間
 ### 實現(結構可以使用Binary Tree或是(通常)Array)
-- Binary Heap(!= [Binomial Heap](https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%A1%B9%E5%A0%86)): based on **概念上的Complete Binary Tree**
+- **Binary Heap**(!= [Binomial Heap](https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%A1%B9%E5%A0%86)): based on **概念上的Complete Binary Tree**
     - [Max-Heap](/9_priority_queue/MaxHeap.h)
         - root is max
     - [Min-Heap](/9_priority_queue/MinHeap.py)
         - root is mini
-- Mergeable Heap
+- **Mergeable Heap**: Binary Heap也是可以merge，不過是不斷的insert和extract
     - [Pairing Heap](/9_priority_queue/PairHeap.py): based on **Linked list of Linked list**
         - 不論是insert, 還是extract都是最後基於meld合併回Pairing Heap
     - [Leftist Heap(Binary Tree實現)](/9_priority_queue/LeftistHeap.py): based on **Unbalanced**
@@ -1119,6 +1122,8 @@ class HashTable{
         - [Great Explaination](https://www.youtube.com/watch?v=6JxvKfSV9Ns)
 
 > 如使用Binary Tree會需要更多空間存放指針(因為Leftist Heap的特性，所以使用Binary Tree會比較簡單)。
+>
+> [time complexities of Heaps](https://en.wikipedia.org/wiki/Heap_(data_structure)#Comparison_of_theoretic_bounds_for_variants)
 ### BST 和 Heap 的差異？*
 #### BST rules:
 
@@ -1156,8 +1161,6 @@ def heappush():
 def decreasekey():
 def meld(): # merge 2 heaps to 1 heap
 ```
-
-> [time complexities of Heaps](https://en.wikipedia.org/wiki/Heap_(data_structure)#Comparison_of_theoretic_bounds_for_variants)
 ## String
 - [String](/10_string/String.c): based on **char\*** and **Dynamic Array(like Vector)**
     - [makefile](/10_string/makefile)
@@ -1168,6 +1171,7 @@ def meld(): # merge 2 heaps to 1 heap
     - [簡單易懂的KMP講解](https://www.youtube.com/watch?v=af1oqpnH1vA)
 - [Boyer–Moore algorithm(BM algorithm)](/10_string/BM.c): based on **bad character of match** or **good suffix of substring**
 
+> [time complexities of String-matching](https://en.wikipedia.org/wiki/String-searching_algorithm#Single-pattern_algorithms)
 #### prefix(前綴) and suffix(後綴)*
 - ex:
     - prefix of ABA: A, AB, ABA 
@@ -1223,7 +1227,7 @@ void replace(String* str, size_t begin, size_t length, char *ch); // [begin, beg
 | Quick Sort | [python](/11_sort/QuickSort.py) [Syntactic sugar by python](/11_sort/QuickSort-clean.py) | No | Recursive and Probability |
 | Heap Sort | [python](/11_sort/HeapSort.py) | No | Heap |
 
-> [Comparison Sorts](https://sortingalgos.miraheze.org/wiki/Sorting_algorithm)
+> [time complexities of Sorting](https://sortingalgos.miraheze.org/wiki/Sorting_algorithm)
 ### Stability
 ![](/img/Stability.png)
 
@@ -1235,4 +1239,5 @@ void replace(String* str, size_t begin, size_t length, char *ch); // [begin, beg
 - [Algorithm Visualizations](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html)
 - [OI Wiki/Data Structure](https://oi-wiki.org/ds/)
 - [你所不知道的 C 語言-jserv](https://hackmd.io/@sysprog/c-programming): C語言必讀
+- [Big-O Cheat Sheet](https://www.bigocheatsheet.com)
 - 大話資料結構-程杰
