@@ -491,8 +491,8 @@ class Tree {
             - 剛被訪問的資料可能會被再次訪問
             - 將被訪問的資料可能跟前不久訪問的資料很接近
         - Balanced factor: **搜索，插入，刪除的節點與節點附近的節點, 都會被往上移到root附近**
-    - [Red-Black Tree](/7_searchtree/RedBlack.h): 放寬AVL的avlBalanced標準為**左右子樹不相差兩倍**，**紅黑樹等價4階B Tree**
-        - Red-Black Tree:
+    - [Red-Black Tree](/7_searchtree/RedBlack.h)
+        - Red-Black Tree:放寬AVL的avlBalanced標準為**左右子樹不相差兩倍**，**紅黑樹等價4階B Tree**
             - **把null都視為leaf**
             - **root和leaves都始終是黑色**
             - **如果node為紅色，則它的子節點必為黑色**(p->q)，這也意味著**如果子節點為紅色，則父節點必為黑色**(not(q)->not(p))
