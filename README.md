@@ -519,7 +519,12 @@ class Tree {
         >
         >   - **Pros**: 下限上升到(2//3)*m，node的重複利用律提高，減少創造新node
 
-    - [k-d Tree(undo)](/7_searchtree/kdTree.h)
+    - [k-d Tree(undo)](/7_searchtree/kdTree.h): based on **binary tree** and **每一層x, y, z切換比對**
+        - [kd-tree nearest neighbor](https://www.youtube.com/watch?v=Glp7THUpGow)
+        - [kd-trees](https://www.youtube.com/watch?v=BK5x7IUTIyU)
+
+    - ![](/img/kd.png)
+    - ![](/img/kd1.png)
 
 - **multi-way search tree**: 基於記憶體訪問速度比硬碟速度快上5~6個數量級，**儘可能少訪問硬碟**，可以有效降低時間成本。
     - 結構為把**k** layers的Binary Tree節點結合成**大節點**
@@ -1103,11 +1108,17 @@ class HashTable{
     - [Min-Heap](/9_priority_queue/MinHeap.py)
         - root is mini
 - Mergeable Heap
-    - [Pairing Heap](/9_priority_queue/PairHeap.py): based on **Linked list**
-    - [Leftist Heap(Binary Tree實現)](/9_priority_queue/LeftistHeap.py): 
-    - [Fibonacci Heap(undo)](/9_priority_queue/)
+    - [Pairing Heap](/9_priority_queue/PairHeap.py): based on **Linked list of Linked list**
+        - 不論是insert, 還是extract都是最後基於meld合併回Pairing Heap
+    - [Leftist Heap(Binary Tree實現)](/9_priority_queue/LeftistHeap.py): based on **Unbalanced**
+        - **null path length(npl)**: 與height相似(height(x)取左右最高者+1, npl則相反), `npl(x) = 1 + min(npl(x.left), npl(x.right))`
+        - **Unbalanced factor**: `npl(x.left) >= npl(x.right)`
+        - 結合上面兩個公式，得出每個節點都應該滿足此公式: `npl(x) = 1 + npl(x.right)`
+        - 右節點的npl小，不代表高度就低於左節點
+    - [Fibonacci Heap(undo)](/9_priority_queue/): based on **Binomial Heap**, **Doubly Circular Linked list**, **Fibonacci(max degree)** ...
+        - [Great Explaination](https://www.youtube.com/watch?v=6JxvKfSV9Ns)
 
-> 如使用Binary Tree會需要更多空間存放指針。
+> 如使用Binary Tree會需要更多空間存放指針(因為Leftist Heap的特性，所以使用Binary Tree會比較簡單)。
 ### BST 和 Heap 的差異？*
 #### BST rules:
 
@@ -1153,8 +1164,16 @@ def meld(): # merge 2 heaps to 1 heap
 - [Longest Common Subsequence, LCS](/10_string/LCS.cpp)
 ### String-matching Algorithm
 - [Naive(Brute Force)](/10_string/Naive.c)
-- [Knuth–Morris–Pratt algorithm(KMP algorithm)](/10_string/KMP.c)
-- [Boyer–Moore algorithm(BM algorithm)](/10_string/BM.c)
+- [Knuth–Morris–Pratt algorithm(KMP algorithm)](/10_string/KMP.c): based on **Longest Prefix suffix of substring**
+    - [簡單易懂的KMP講解](https://www.youtube.com/watch?v=af1oqpnH1vA)
+- [Boyer–Moore algorithm(BM algorithm)](/10_string/BM.c): based on **bad character of match** or **good suffix of substring**
+
+#### prefix(前綴) and suffix(後綴)*
+- ex:
+    - prefix of ABA: A, AB, ABA 
+    - suffix of ABA: A, BA, ABA
+- 上面這種稱為**trivial substring(trivial prefix/suffix)**
+- 不包含原string的稱為**proper substring(proper prefix/suffix)**
 ### String ADT(C)
 ```C
 typedef struct {
