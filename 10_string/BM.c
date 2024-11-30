@@ -1,6 +1,7 @@
 #include "BM.h"
 #include "../lib/clib.h"
 #include <stdlib.h>
+#include <string.h>
 #include <strings.h>
 
 size_t BM(const char *str1, const char *str2){
@@ -47,6 +48,9 @@ size_t* buildBC(const char *sub){ // build Bad Char Shift Table
     }
 
     return bc;
+}
+
+size_t* buildSS(const char *sub){
 }
 
 size_t* buildGS(const char *sub){ // build Good Suffix
