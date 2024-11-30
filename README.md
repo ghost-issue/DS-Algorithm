@@ -233,6 +233,13 @@ void test2(n){
 ## Algorithm
 ### 什麼是算法？
 **找到問題的規律,提取出通用性方法，讓它可以被機械式執行, 這個通用性方法就稱為算法。**
+
+#### 通常把算法分成幾大類 *
+- **Recursion**
+- **Greedy Algorithm**
+- **Dynamic Programming(包含Backtracking)**
+- **Graph**
+- **NP-Problem**
 ### 算法的特性
 - **輸入(input)**:0~無窮輸入
 - **輸出(output)**:1~無窮輸出(0個輸出是要解決什麼問題)
@@ -245,8 +252,8 @@ void test2(n){
 - **健壯性(robustness)**:在極端的輸入情況下，異常處理能力。
 - **高效率(performance)**:滿足時間效率和空間儲存
 ### 算法分析方法
-- **Big-O**:最壞情況
-- **Big-theta**:平均情況
+- **Big-O**:最壞情況 *
+- **Big-theta**:普遍情況 *
 - **Big-Omega**:最佳情況
 ### 漸近線分析的重點 *
 - **省略了係數**，因為太依賴系統
