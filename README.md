@@ -1176,7 +1176,7 @@ def meld(): # merge 2 heaps to 1 heap
 - [Naive(Brute Force)](/10_string/Naive.c)
 - [Knuth–Morris–Pratt algorithm(KMP algorithm)](/10_string/KMP.c): based on **Longest Prefix suffix of substring**
     - [簡單易懂的KMP講解](https://www.youtube.com/watch?v=af1oqpnH1vA)
-- [Boyer–Moore algorithm(BM algorithm)](/10_string/BM.c): based on **bad character of match** or **good suffix of substring**
+- [Boyer–Moore algorithm(BM algorithm)](/10_string/BM.c): based on **bad character of match** and **good suffix of substring**
 
 > [time complexities of String-matching](https://en.wikipedia.org/wiki/String-searching_algorithm#Single-pattern_algorithms)
 #### prefix(前綴) and suffix(後綴)*
