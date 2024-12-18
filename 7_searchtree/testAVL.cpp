@@ -70,4 +70,8 @@ int main() {
     BST<string>* dragonball4 = new AVL<string>(66, "大魔王");
     dragonball4->Levelorder();
     cout << endl;
+
+    delete dragonball;
+    delete dragonball2;
+    delete dragonball4;
 }

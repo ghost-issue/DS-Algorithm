@@ -18,6 +18,9 @@ class Stack{
         int size = 0;
     public:
         Stack() : top(nullptr){};
+        ~Stack() {
+            Clear();
+        }
         
         bool isEmpty() {return top == nullptr;};
 
@@ -114,5 +117,4 @@ int main(){
     a2.Push('d');
     a2.Push('e');
     cout << a2.Top() << endl;
-    a2.Clear();
 }

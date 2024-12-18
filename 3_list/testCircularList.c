@@ -86,16 +86,18 @@ void test_append_ShouldCombineTwoLists(void) {
     CircularList *list2 = NULL;
     init(&list2, _int);
 
-    int val1 = 10, val2 = 20, val3 = 30;
+    int val1 = 10, val2 = 20, val3 = 40, val4 = 30;
     push_back(test_list, &val1, sizeof(int));
     push_back(test_list, &val2, sizeof(int));
     push_back(list2, &val3, sizeof(int));
+    push_front(list2 , &val4, sizeof(int));
 
     append(test_list, list2);
 
     TEST_ASSERT_EQUAL(10, *(int *)test_list->head->next->data);
     TEST_ASSERT_EQUAL(20, *(int *)test_list->head->next->next->data);
     TEST_ASSERT_EQUAL(30, *(int *)test_list->head->next->next->next->data);
+    TEST_ASSERT_EQUAL(40, *(int *)test_list->head->next->next->next->next->data);
 
     destroy(&list2);
 }

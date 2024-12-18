@@ -17,6 +17,9 @@ class LinkedList {
 
   public:
     LinkedList() : first(nullptr){};
+    ~LinkedList(){
+        Clear();
+    }
 
     bool isEmpty() { return first == nullptr; }
 
@@ -73,7 +76,7 @@ class LinkedList {
         } else if (first->next == nullptr) {
             value = first->data;
             delete first;
-            //first = nullptr;
+            first = nullptr;
         } else {
             while (previous->next->next != nullptr) {
                 previous = previous->next;

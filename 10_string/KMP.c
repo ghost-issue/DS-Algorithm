@@ -22,6 +22,7 @@ size_t KMP(const char *str1, const char *str2) {
             }
         }
 
+        free(next);
         return j == m ? i - j : -1;
     }
 }

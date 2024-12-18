@@ -23,6 +23,7 @@ struct BNode{
         if(lchild != nullptr){ lchild->parent = this; }
         if(rchild != nullptr){ rchild->parent = this; }
     }
+    ~BNode(){};
 };
 
 template <typename T>
@@ -111,6 +112,9 @@ class BTree{
             root->child.push_back(nullptr); // 跟child比key多一，所以預設0key, 1 null child
             prev = nullptr;
         };
+        ~BTree() {
+            Clear();
+        };
 
 
         virtual void Levelorder(); // level0->leveln, left->right
@@ -123,7 +127,8 @@ class BTree{
         BNode<T> *Max(BNode<T> *current);
         BNode<T> *Search(const T &e);
         void Insert(const T &e);
-        virtual bool Delete(const T &e);
+        bool Delete(const T &e);
+        void Clear();
 };
 
 template <typename T> 
@@ -384,4 +389,32 @@ inline void BTree<T>::solveUnderflow(BNode<T> *current){
     }
 }
 
+template <typename T>
+inline void BTree<T>::Clear(){
+    if(isBNode(root)){
+        queue<BNode<T> *> q;
+        q.push(root);
+
+        size = 0;
+        order = 0;
+
+        while(!q.empty()){
+            BNode<T> *tmp = q.front();
+            q.pop();
+
+            for(auto child : tmp->child){
+                if(child){
+                    q.push(child);
+                }
+            }
+
+            delete tmp;
+        }
+
+        root = nullptr;
+        prev = nullptr;
+    } else{
+        cout << "Node is NULL!!" << endl;
+    }
+}
 #endif

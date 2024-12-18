@@ -18,6 +18,10 @@ class Vector{
         Vector(){
             vec = new ArrayList<T>();
         }
+        ~Vector(){
+            delete vec;
+        }
+
         T vbegin(){ return &(vec->array[0]); } 
         T vend(){ return &(vec->array[vec->length]); } // as same as std::vector
         T& operator[](int index){
@@ -49,7 +53,7 @@ class Vector{
         void push_front(const T &x){ vec->PushFront(x); }
         T pop_back(){ return vec->PopBack(); }
         T pop_front(){ return vec->PopFront(); }
-        void append(Vector other){ vec->Append(other.vec); } // other still alive, after append
+        void append(Vector &other){ vec->Append(other.vec); } // other still alive, after append
         void printvec(){ vec->PrintList(); }
 };
 

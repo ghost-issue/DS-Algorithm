@@ -29,6 +29,7 @@ struct Node {
     Node(int key, T data, int size = 1, int height = 0, bool color = _red)
         : parent(nullptr), left(nullptr), right(nullptr), key(key), size(size),
           height(height), data(data), color(color){};
+    ~Node(){};
 };
 
 template <typename T> 
@@ -81,6 +82,10 @@ class BST {
     BST() : root(nullptr), p_c(nullptr){};
     BST(Node<T> *a) : root(a), p_c(nullptr){};
     BST(int key, T data) : p_c(nullptr){ root = new Node<T>(key, data); }
+    virtual ~BST(){
+        p_c = nullptr;
+        Remove(root);
+    }
 
     bool isEmpty() { return root == nullptr; };
     Node<T> *Root() { return root; };
@@ -430,6 +435,9 @@ inline void BST<T>::AttachAsLS(Node<T> *current, BST<T> *&subtree){
 
         updateSize(current);
         updateHeight(current);
+        
+        delete subtree;
+        subtree = nullptr;
     } else{
         if(!isNode(current)){
             cout << "Node is not exist!!" << endl;
@@ -448,6 +456,9 @@ inline void BST<T>::AttachAsRS(Node<T> *current, BST<T> *&subtree){
 
         updateSize(current);
         updateHeight(current);
+
+        delete subtree;
+        subtree = nullptr;
     } else{
         if(!isNode(current)){
             cout << "Node is not exist!!" << endl;
@@ -496,7 +507,6 @@ inline BST<T>* BST<T>::Secede(Node<T> *current){
         updateSize(current->parent);
         updateHeight(current->parent);
         current->parent = nullptr;
-
     } else{
         cout << "Node is NULL!!" << endl;
     }

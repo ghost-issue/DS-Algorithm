@@ -243,11 +243,6 @@ int main() {
     String *str1 = CreateString("Hello, World!");
     assert(strcmp(str1->str, "Hello, World!") == 0);
     
-    // Modify and test again
-    clear(str1);
-    str1->str = strdup("Hello, C Language!");
-    assert(strcmp(str1->str, "Hello, C Language!") == 0);
-    
     // Edge case: Empty string
     String *str2 = CreateString("");
     assert(strcmp(str2->str, "") == 0);

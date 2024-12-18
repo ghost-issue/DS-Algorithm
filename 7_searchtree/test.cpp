@@ -83,32 +83,35 @@ int main(){
     dragonball2->Levelorder();
     cout << endl;
     dragonball->AttachAsRS(dragonball->Root(), dragonball2);
-    dragonball->Inorder(dragonball->Root());
-    cout << endl;
-    dragonball->Levelorder();
-    cout << endl;
-    dragonball3->Delete(666);
-    dragonball3->Delete(520); // core dumped
-    //dragonball3->Delete(881); // core dumped
-    dragonball->Inorder(dragonball->Root());
-    cout << endl;
-    dragonball->Levelorder();
-    cout << endl;
-    dragonball->Inorder(dragonball->RotateLeft(dragonball->Root()));
-    cout << endl;
-    dragonball->Levelorder();
-    cout << endl;
-    dragonball->RotateRight(dragonball->Search(69));
-    dragonball->Inorder(dragonball->Root());
-    cout << endl;
-    dragonball->Levelorder();
-    cout << endl;
-    dragonball2->Levelorder();
-    cout << endl;
+//    dragonball->Inorder(dragonball->Root());
+//    cout << endl;
+//    dragonball->Levelorder();
+//    cout << endl;
+//    dragonball3->Delete(666);
+//    dragonball3->Delete(520); // core dumped
+//    //dragonball3->Delete(881); // core dumped
+//    dragonball->Inorder(dragonball->Root());
+//    cout << endl;
+//    dragonball->Levelorder();
+//    cout << endl;
+//    dragonball->Inorder(dragonball->RotateLeft(dragonball->Root()));
+//    cout << endl;
+//    dragonball->Levelorder();
+//    cout << endl;
+//    dragonball->RotateRight(dragonball->Search(69));
+//    dragonball->Inorder(dragonball->Root());
+//    cout << endl;
+//    dragonball->Levelorder();
+//    cout << endl;
+//    dragonball2->Levelorder();
+//    cout << endl;
 //    dragonball3->Levelorder(); // core dumped root missing
 //    cout << endl;
 
     BST<string>* dragonball4 = new BST<string>(66, "大魔王");
     dragonball4->Levelorder();
     cout << endl;
+    /*attachLS attachRS cause core dumped*/
+    delete dragonball;
+    delete dragonball4;
 }

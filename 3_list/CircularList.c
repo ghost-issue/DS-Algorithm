@@ -176,6 +176,7 @@ void append(CircularList *ls1, CircularList *ls2){
         size = ls2->head->next->size;
         data = pop_front(ls2);
         push_back(ls1, data, size);
+        free(data); // loss free
     }
 }
 

@@ -16,6 +16,9 @@ class ArrayList{
         ArrayList<T>() : capacity(5), length(0){
             array = new T[capacity]();
         };
+        ~ArrayList<T>(){
+            delete [] array;
+        }
 
         bool isEmpty();
         bool isFull();

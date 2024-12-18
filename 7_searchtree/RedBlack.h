@@ -61,6 +61,7 @@ class RedBlack : public BST<T> {
         RedBlack() : BST<T>(){};
         RedBlack(Node<T> *a) : BST<T>(a){ this->root->color = _black; };
         RedBlack(int key, T data) : BST<T>(key, data){ this->root->color = _black; };
+        ~RedBlack(){};
 
         void Insert(const int &key, const T &data) override;
         bool Delete(const int &key) override;

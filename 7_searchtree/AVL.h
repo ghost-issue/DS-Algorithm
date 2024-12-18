@@ -28,6 +28,7 @@ class AVL : public BST<T> {
     AVL() : BST<T>(){};
     AVL(Node<T> *a) : BST<T>(a){};
     AVL(int key, T data) : BST<T>(key, data){};
+    ~AVL(){};
 
     void Insert(const int &key, const T &data) override;
     bool Delete(const int &key) override;

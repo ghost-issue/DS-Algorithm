@@ -19,9 +19,16 @@ class DoubleCircular {
 
   public:
     DoubleCircular() {
-        head->next = head; // error: core dumped(missing ? No. if construct more obj, core dumped)
-        head->prev = head; // error: core dumped(missing ?)
+        head = new ListNode<T>(); // without this line, then core dumped
+        head->next = head; 
+        head->prev = head; 
     };
+    ~DoubleCircular(){
+        Clear();
+        head->next = nullptr;
+        head->prev = nullptr;
+        delete head;
+    }
 
     bool isEmpty() { return head->next == head && head->prev == head; }
 

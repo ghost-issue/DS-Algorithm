@@ -22,6 +22,9 @@ class Queue {
     Queue() : first(nullptr), length(0){
         last = first;
     };
+    ~Queue() {
+        Clear();
+    }
 
     bool isEmpty() { return first == nullptr; };
 
@@ -155,8 +158,4 @@ int main(void) {
     cout << q1.Dequeue() << endl;
     cout << "After Dequeue, Queue: ";
     q1.PrintQueue();
-
-    // Test Clear()
-    q1.Clear();
-    cout << "After Clear, Queue is empty: " << (q.isEmpty() ? "True" : "False") << endl;
 }

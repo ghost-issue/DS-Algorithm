@@ -72,4 +72,8 @@ int main() {
     BST<string>* dragonball4 = new RedBlack<string>(66, "大魔王");
     dragonball4->Levelorder();
     cout << endl;
+
+    delete dragonball;
+    delete dragonball1;
+    delete dragonball4;
 }

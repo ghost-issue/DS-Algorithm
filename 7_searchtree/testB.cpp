@@ -60,4 +60,7 @@ int main(){
     cout << tree2->Min(tree2->Root())->key[0] << endl;
     cout << tree2->Min(tree2->Search(77))->key[0] << endl;
     cout << endl;
+
+    delete tree1;
+    delete tree2;
 }

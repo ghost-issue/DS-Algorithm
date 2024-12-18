@@ -1,4 +1,5 @@
 #include "Vector.h"
+#include <cstdio>
 using namespace std;
 
 // test

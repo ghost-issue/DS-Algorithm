@@ -1,4 +1,5 @@
 #include "../lib/clib.h"
+#include <string.h>
 #include "String.h"
 
 void reserve(String *str){
@@ -35,14 +36,6 @@ char end(String *str){ return str->str[str->length]; } // '\0'
 bool empty(String *str){ return str->length == 0; }
 bool full(String *str){ return str->length + 1 == str->capacity; }
 size_t length(String *str){ return str->length; }
-
-void clear(String *str){ 
-    str->capacity = 5;
-    str->length = 0;
-    free(str->str);
-    str->str = (char *)safe_calloc(str->capacity, sizeof(char));
-    str->str = "\0";
-}
 
 void print(const String *str){
     printf("%s\n", str->str);
@@ -88,6 +81,7 @@ void insert(String *str, const size_t pos, char c){
         }
 
         size_t len = str->length;
+        str->str[len+1] = '\0';
         while(len > pos){
             str->str[len] = str->str[len-1];
             len--;
@@ -133,6 +127,7 @@ void push_back(String *str, char c){
         DoubleCapacity(str);
     }
     str->str[str->length] = c;
+    str->str[str->length+1] = '\0';
     str->length++;
 }
 
@@ -161,6 +156,7 @@ void append(String *str1, char *ch2){ // append char*
         str1->length++;
         i++;
     }
+    str1->str[str1->length] = '\0';
 }
 
 void appendString(String *str1, String *str2){
@@ -174,6 +170,7 @@ void appendString(String *str1, String *str2){
         str1->length++;
         i++;
     }
+    str1->str[str1->length] = '\0';
 
 }
 
