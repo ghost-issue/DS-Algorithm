@@ -106,7 +106,8 @@ int main(){
 ------
 
 ### Recursive Call *
-- **loop == recursion**
+- 廣義上 **loop(goto) == recursion function**
+- 不管多複雜的遞歸最終都可以在實體機器上執行
 - Recursive **base case** is equal to **loop Invariant.**
 
 > [Hanoi Tower](/2_introalg/Hanoi.cpp)
@@ -225,7 +226,7 @@ void test2(n){
 |前置條件 | **Optimal substructures** | **Optimal substructures** and **Overlapping subproblems** |
 |**Back Tracking** | No | Yes|
 |Complexity | Simpler and faster to implement | May be more complex and slower to implement |
-|Examples |[CoinChange](/2_introalg/coinchange.cpp), [Huffman Coding](), MST, Dijkstra Algorithm[(goto Graph)](#Graph) | Bellman-Ford algorithm, Floyd-Warshall algorithm[(goto Graph)](#Graph) |
+|Examples |[CoinChange](/2_introalg/coinchange.cpp), [Huffman Coding](), MST, [fractional Knapsack Problem](/2_introalg/fkp.py) [Maximum Flow](/2_introalg/maxflow.py), Dijkstra Algorithm[(goto Graph)](#Graph) | Bellman-Ford algorithm, Floyd-Warshall algorithm[(goto Graph)](#Graph) |
 
 **Greedy Algorithm 是一種弱化版的DP\***
 
@@ -270,14 +271,14 @@ void test2(n){
   - **base case**: nullptr
 - [Circularly Linked list](/3_list/CircularLinkedlist.cpp)
   - **base case**: head
-    > Random Core dumped
 - [Circularly Linked list(C)](/3_list/CircularList.c)
   - [makefile](/3_list/makefile)
   - **base case**: head
-  - **No Core dumped?**
+  - **No Core dumped**
 - [Doubly Circular Linked list](/3_list/DoubleCircular.cpp)
   - **base case**: head
-    > Random Core dumped
+
+> [fix core dumped(memory leak)? with valgrind](https://github.com/search?q=repo%3AITILLI%2FDS-Algorithm+memory+leak&type=commits)
 
 ------
 
@@ -668,7 +669,7 @@ class BST {
     virtual bool Delete(int key); // for override
     //注意: DeleteAT會導致dangling pointer, 執行完DeleteAt要current=nullptr     *
     Node<T> *DeleteAt(Node<T> *current); // succ of deleted node
-    //注意: 如果有樹中樹(使用了AttachAs), 刪除到小樹的root, 再使用小樹會造成core dumped
+    //不需注意: 如果有樹中樹(使用了AttachAs), 刪除到小樹的root, 再使用小樹會造成core dumped
     void AttachAsLS(Node<T> *current, BST<T> *&subtree); // only * copy pointer value(address)
     void AttachAsRS(Node<T> *current, BST<T> *&subtree); // *& reference to pointer, can modify pointer itself
     virtual void Remove(Node<T> *current); // Remove subtree
@@ -1185,6 +1186,8 @@ def meld(): # merge 2 heaps to 1 heap
     - suffix of ABA: A, BA, ABA
 - 上面這種稱為**trivial substring(trivial prefix/suffix)**
 - 不包含原string的稱為**proper substring(proper prefix/suffix)**
+
+> 在set theory 中 **subset** 也有相關的名稱，不包含原集合的稱為**proper subset**，反之稱為**improper subset**
 ### String ADT(C)
 ```C
 typedef struct {
@@ -1246,5 +1249,7 @@ void replace(String* str, size_t begin, size_t length, char *ch); // [begin, beg
 - [Algorithm Visualizations](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html)
 - [OI Wiki/Data Structure](https://oi-wiki.org/ds/)
 - [你所不知道的 C 語言-jserv](https://hackmd.io/@sysprog/c-programming): C語言必讀
+- [Valgrind](https://valgrind.org): C/C++ 必備神器分析undefined, memory leak, profiler, data-race detection
+- [Valgrind 介紹-jserv](https://hackmd.io/@sysprog/linux2023-lab0/%2F%40sysprog%2Flinux2023-lab0-b)
 - [Big-O Cheat Sheet](https://www.bigocheatsheet.com)
 - 大話資料結構-程杰
