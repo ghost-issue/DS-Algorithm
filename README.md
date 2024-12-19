@@ -1249,7 +1249,7 @@ void replace(String* str, size_t begin, size_t length, char *ch); // [begin, beg
 - [Algorithm Visualizations](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html)
 - [OI Wiki/Data Structure](https://oi-wiki.org/ds/)
 - [你所不知道的 C 語言-jserv](https://hackmd.io/@sysprog/c-programming): C語言必讀
-- [Valgrind](https://valgrind.org): C/C++ 必備神器分析undefined, memory leak, profiler, data-race detection
+- [Valgrind](https://valgrind.org): C/C++ 必備神器, 分析undefined, memory leak, profiler, data-race detection
 - [Valgrind 介紹-jserv](https://hackmd.io/@sysprog/linux2023-lab0/%2F%40sysprog%2Flinux2023-lab0-b)
 - [Big-O Cheat Sheet](https://www.bigocheatsheet.com)
 - 大話資料結構-程杰
