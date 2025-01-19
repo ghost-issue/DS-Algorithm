@@ -150,7 +150,6 @@ int main(){
 
 - **Proper Tail Call**(**PTC**):
     - 也有人叫它**Proper Tail Recursion/PTR**, 但是會跟tail recursion搞混, 因為**PTR**並沒有一定是**recursion**
-    - 簡單來說就是**任何函數呼叫預設就滿足PTC**
     - **不是 TCO(tail call optimization)** ，因為它是一種保證，而不是最佳化。 
     - **思維定勢1**: 但凡function call就得push/pop stack frame ，這其實是毫無道理的實現細節，因為function call根本是語法上的東西，是不是會對應運行時狀態改變的動作這點都不確定，更別說對應到具體什麼操作了。
     - **思維定勢2**: 1980 年代初期對「function call一定對效能有害」的迷信也是類似的大腦短路混淆function call這種抽象機制和它在典型本機語言中的實現的結果——這個假象後來被 Scheme Compiler打破。現在的用戶來看這可能顯然很蠢：連內聯都想像不出來？(不現在也有些人覺得function call對效能有害)
@@ -161,18 +160,21 @@ int main(){
 
     > [wiki c2: PTR](https://wiki.c2.com/?ProperTailRecursion)
 
+    > [Why Object-Oriented Languages Need Tail Calls, Guy Steele](https://www.eighty-twenty.org/2011/10/01/oo-tail-calls)
+
 - **Tail Call Optimization(Elimination)**: 優化Tail Call，來達到**節省stack(call) frame數量**
     > [python之父：搞不清**TCO**跟**PTR**](https://neopythonic.blogspot.com/2009/04/final-words-on-tail-calls.html)
 
     > [wiki c2: TCO](https://wiki.c2.com/?TailCallOptimization)
 
 
-- **Why Tail Recursion? \***
+- **Why Proper Tail Recursion? \***
     - functional programming 當中並沒有for, while, loop...，但是太多recursion call會導致**stack overflow**
         - (前提是這個fp語言使用call stack)
     - **tail recursion + TCO(如果有使用call stack) == loop(imperative programming)**
     - 上述在深入分析就是**重複修改arguments** 對應 **loop variant** 
         - `for(int i = 0; i < 10; i++); // i 就是variant`
+        - `fact(n-1, n * ans); // n 就是variant`
     - 不變條件就是**base case** 對應 **loop Invariant**
 
 ```C++
@@ -398,7 +400,31 @@ class Queue {
 
     > [If you are given 2 traversal sequences, can you construct the binary tree?](https://request.geeksforgeeks.org/?p=657/)
 - [Prefix-free codes(prefix codes)](/5_tree/PFC.py)
-- [Huffman Codes](/5_tree/): based on **prefix-free codes**
+- [Huffman Codes](/5_tree/): based on **prefix-free codes** and **min-queue(出現頻率:小 -> 大)**
+    - 規則: 左子樹0 右子樹1
+    - 每次從queue中pop出兩個頻率小的字，組合成一個成一個樹，且把root設成加總值，最後再把這顆樹跟節點放入min-queue中
+    - ex: min-queue: 3, 5, 9, 11
+        ```
+            8
+          3   5
+
+          min-queue: 8, 9, 11
+            17
+          8   9
+
+          min-queue: 11, 17
+            28
+          11  17
+
+
+          ## final
+                -
+              11  -
+                 -  9
+                3 5
+
+        11: '0', 3: '100', 5: '101', 9: '11'
+        ```
 ### Complete Binary Tree vs Full Binary Tree vs Perfect Binary Tree
 - **Complete Binary Tree**:
     - **Levelorder Sequence**
