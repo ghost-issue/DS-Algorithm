@@ -1,6 +1,11 @@
 # 資料結構與算法 筆記 
 > Code written by C, C++(17) and python 3.10
-## 從數學(Math)到計算科學(Computing Science)，都離不開一層層的抽象(Abstract)。
+## Sequential vs. Concurrent(Software) + Serial vs. Parallel(Hardware)
+![](/img/process_circuit.png)
+
+- 設計程式與設計電路是相似的(圖中的x跟y都是實數軸)
+
+> [Serial vs Parallel, Sequential vs Concurrent](https://s1l3n0.blogspot.com/2013/04/serial-vs-parallel-sequential-vs.html)
 ## Contents
 - [簡介(Intro)](#Introduction)
 - [算法(Algorithm)](#Algorithm)
@@ -150,7 +155,7 @@ int main(){
 
 - **Proper Tail Call**(**PTC**):
     - 也有人叫它**Proper Tail Recursion/PTR**, 但是會跟tail recursion搞混, 因為**PTR**並沒有一定是**recursion**
-    - **不是 TCO(tail call optimization)** ，因為它是一種保證，而不是最佳化。 
+    - **不是 TCO(tail call optimization)** ，因為它是一種**保證**，而不是**最佳化**。 
     - **思維定勢1**: 但凡function call就得push/pop stack frame ，這其實是毫無道理的實現細節，因為function call根本是語法上的東西，是不是會對應運行時狀態改變的動作這點都不確定，更別說對應到具體什麼操作了。
     - **思維定勢2**: 1980 年代初期對「function call一定對效能有害」的迷信也是類似的大腦短路混淆function call這種抽象機制和它在典型本機語言中的實現的結果——這個假象後來被 Scheme Compiler打破。現在的用戶來看這可能顯然很蠢：連內聯都想像不出來？(不現在也有些人覺得function call對效能有害)
 
