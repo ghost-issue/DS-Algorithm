@@ -3,8 +3,6 @@
 ## Sequential vs. Concurrent(Software) + Serial vs. Parallel(Hardware)
 ![](/img/process_circuit.png)
 
-- 設計程式與設計電路是相似的(圖中的x跟y都是實數軸)
-
 > [Serial vs Parallel, Sequential vs Concurrent](https://s1l3n0.blogspot.com/2013/04/serial-vs-parallel-sequential-vs.html)
 ## Contents
 - [簡介(Intro)](#Introduction)
